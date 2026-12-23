@@ -1,42 +1,49 @@
 # AGENTS.md
 
-## Entorno local
+## Entorno local (Mac con Docker/OrbStack)
 
-- Odoo **15.0** en `http://localhost:8071`, base de datos `home-glass-dev`, contenedor `home-glass-web-1` (DB: `home-glass-db-1`).
-- Credenciales locales: usuario `admin`, password `admin`. Nunca reutilizarlas fuera de local. El master password de Odoo es `admin1234` (en `config/odoo.conf`, fuera del repo).
-- El repo se monta en `/mnt/extra-addons-extra`; el compose y `odoo.conf` viven en `/home/jhonnyc/Dev/work/containers/home-glass/`, **no** en este repo.
-- Fuente Odoo 15 en `/home/jhonnyc/Dev/work/source_odoo/15` (`odoo/` + `addons/`). Leerla antes de asumir comportamiento del core o de la API (es Odoo 15, no 16+).
-- Actualizar un módulo tras cambiar código:
+- Odoo **15.0** en `http://localhost:8071`, base de datos `home-glass-dev`, contenedor `home-glass-web-1` (BD: `home-glass-db-1`, PostgreSQL 16). Correo saliente en mailpit: `http://localhost:8028`.
+- Es una **copia neutralizada de producción**: crons, pagos, SMS y servidores de correo apagados. Contiene datos reales de clientes: no sacarlos de la máquina.
+- Credenciales locales: usuario `admin`, password `admin`. Nunca reutilizarlas fuera de local.
+- El stack vive en `server/`, que es **local y no se sube al repo** (`.git/info/exclude`). El repo se monta en `/mnt/extra-addons-extra` (solo lectura).
+- Desde `server/`:
 
   ```bash
-  podman exec -it home-glass-web-1 odoo -d home-glass-dev -u selector_packs --stop-after-init
+  ./ctl.sh up | down | restart      # restart basta para cambios solo en Python
+  ./ctl.sh update selector_packs    # -u; varios: selector_packs,product_combo_pack
+  ./ctl.sh logs | shell | psql | status
+  ./ctl.sh backup                   # copia de la BD local
+  ./ctl.sh restore [carpeta] --force  # recarga una copia: borra los cambios de la BD local
   ```
 
-  Varios módulos: `-u selector_packs,product_combo_pack`.
+- `server/prod.sh` (`history`, `inspect`, `backup`) se conecta a **producción** y pide la contraseña por terminal: lo ejecuta el usuario.
+- La imagen `odoo:15.0` es amd64 y va emulada en Mac ARM. Por eso `limit_memory_soft` y `limit_memory_hard` están a 0 en `server/config/odoo.conf`: con límite, Odoo se reinicia en bucle.
+- El código de Odoo está dentro del contenedor, en `/usr/lib/python3/dist-packages/odoo`. Leerlo antes de asumir comportamiento del core o de la API (es Odoo 15, no 16+).
 
 ## Interactuar con la instancia
 
 - Navegador en `http://localhost:8071` (backend `/web`, web `/reformas/packs`).
-- Shell Odoo (para consultar modelos/datos en vivo sin adivinar desde el código):
+- Sin terminal interactiva (agentes), desde `server/`:
 
   ```bash
-  podman exec -it home-glass-web-1 odoo shell -d home-glass-dev
+  docker compose exec -T db psql -U odoo -d home-glass-dev -c "select ..."
+  docker compose exec -T web odoo shell -c /etc/odoo/odoo.conf -d home-glass-dev --no-http < script.py
   ```
-
-- SQL directo: `podman exec -it home-glass-db-1 psql -U odoo -d home-glass-dev`.
 
 ## Gotcha: `noupdate="1"` en los datos
 
-- Todos los `selector_packs/data/*.xml` usan `<data noupdate="1">` salvo `06_pack_reforma.xml`. Por eso `-u` **no** reaplica precios, imágenes, atributos ni variantes ya creados.
+- Todos los `selector_packs/data/*.xml` usan `<data noupdate="1">`. Por eso `-u` **no** reaplica precios, imágenes, atributos ni variantes ya creados.
+- Los cambios sobre registros existentes van en `selector_packs/migrations/<versión>/`, subiendo la versión del manifiesto.
 - Para forzar la reaplicación hay que reinicializar (`-i selector_packs`) o actualizar el registro a mano. No basta con `-u`.
 
 ## Estructura y arquitectura
 
-- `selector_packs`: capa custom. No tiene modelos (`models/__init__.py` vacío); son controller + vistas QWeb + datos + assets.
+- `selector_packs`: capa custom. Controller + vistas QWeb + datos + assets, y modelos en `models/`.
   - Controller único: `controller/main.py`. Web `/reformas/packs` y `/reformas/packs/<id>`; API JSON `/homeglass/selector/api` (POST, `csrf=False`) que despacha por `action` (`get_packs`, `get_pack_products`, `get_product_attributes`, `get_pack_categories`, `get_category_products`, `validate_selections`, `create_lead`); PDF `/print/presupuesto/<sale_order_id>`.
   - Todo va con `sudo()` y `auth='public'`: el portal es público y crea `crm.lead` + `sale.order` (no factura).
-  - La categoría de producto (`plato`, `mampara`, `grifo`, `azulejo`, `mueble`, `sanitario`) se deduce **por palabras del nombre**, no por `product.category` (`_get_product_category`). Renombrar un producto puede romper la agrupación del selector.
-  - Preselección y restricciones de atributos están **hardcodeadas por XML ID externo** (`pack_reforma_basic`, `plato_nature`, `mampara_a20`, `mueble_sansa`...). Cambiar un `id=` de `data/*.xml` rompe el comportamiento.
+  - Los pasos del selector se definen por pack: `hg.step` (tipos de paso), `hg.pack.step` (paso de un pack, con orden) y `pack.products.hg_pack_step_id`. Se editan en Ventas > Packs web. Una línea sin paso, o un paso vacío, no sale en la web.
+  - Restricciones y preselecciones de atributos: `PACK_ALLOWED_VALUES` y `PACK_DEFAULT_VALUES` en el controller, por XML ID de pack, producto y valor. Cambiar un `id=` de `data/*.xml` rompe el comportamiento.
+  - Nada debe depender de nombres de productos o atributos: están traducidos a 3 idiomas.
 - `product_combo_pack`: módulo vendorizado de Cybrosys (AGPL-3, v15.0.1.0.1). Define `product.template.is_pack`, `pack.products`, `pack_products_ids`. Evitar tocarlo; las personalizaciones van en `selector_packs`.
 - `DESIGN.md` es el sistema de diseño (MiniMax) que aplican tanto `website.css` como el reporte PDF QWeb. Leerlo antes de cambiar estilos.
 - i18n en `selector_packs/i18n/*.po` (es/ca/en); `translate_modules = ['all']` en `odoo.conf`.
