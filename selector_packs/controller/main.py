@@ -13,10 +13,7 @@ class SelectorPacksController(http.Controller):
 
     @http.route('/reformas/packs', type='http', auth='public', website=True)
     def list_packs(self, **kwargs):
-        packs = request.env['product.template'].sudo().search([
-            ('is_pack', '=', True),
-            ('type', '=', 'service'),
-        ])
+        packs = self._get_web_packs()
 
         values = {
             'packs': packs,
@@ -31,7 +28,6 @@ class SelectorPacksController(http.Controller):
             return request.redirect('/reformas/packs')
 
         products = self._get_pack_products(pack_id)
-        categories = self._get_categories_mapping()
         categories_data = self._get_pack_categories(pack_id)
 
         labour_products = [
@@ -47,7 +43,6 @@ class SelectorPacksController(http.Controller):
             'pack': pack,
             'products': products,
             'labour_products': labour_products,
-            'categories': categories,
             'categories_data': categories_data,
             'total_steps': len(categories_data),
         }
@@ -91,6 +86,11 @@ class SelectorPacksController(http.Controller):
         params = json_body.get('params', {}) if isinstance(json_body, dict) else json_body
         action = params.get('action')
 
+        # Idioma de la página: esta ruta no pasa por website y usaría el del navegador
+        lang = params.get('lang')
+        if lang and lang in dict(request.env['res.lang'].get_installed()):
+            request.context = dict(request.context, lang=lang)
+
         if not action:
             return {'error': 'Missing action'}
 
@@ -124,10 +124,7 @@ class SelectorPacksController(http.Controller):
     # ============================================
 
     def _get_packs(self, payload):
-        packs = request.env['product.template'].sudo().search([
-            ('is_pack', '=', True),
-            ('type', '=', 'service'),
-        ])
+        packs = self._get_web_packs()
 
         return {
             'packs': [
@@ -169,7 +166,6 @@ class SelectorPacksController(http.Controller):
         if not product.exists():
             return {'error': 'Product not found'}
 
-        category = self._get_product_category(product)
         is_preselected = self._is_product_preselected(pack_id, product_tmpl_id)
         preselected_values = self._get_preselected_values(pack_id, product_tmpl_id, product)
 
@@ -192,15 +188,12 @@ class SelectorPacksController(http.Controller):
                     ]
                 }
 
-                if category == 'mueble':
-                    attr_info['depends_on'] = self._get_attribute_dependency(attr.name)
-                    attr_info['order'] = self._get_attribute_order(attr.name)
-                    attr_info['preselected'] = preselected_values.get(attr.name)
+                attr_info.update(self._get_attribute_cascade(attr))
 
                 if is_preselected:
                     attr_info['is_preselected'] = True
-                    if preselected_values.get(attr.name):
-                        attr_info['default_value'] = preselected_values[attr.name]
+                    if preselected_values.get(attr.id):
+                        attr_info['default_value'] = preselected_values[attr.id]
 
                 attributes.append(attr_info)
 
@@ -211,7 +204,6 @@ class SelectorPacksController(http.Controller):
             'product_name': product.name,
             'price': product.list_price,
             'image': f'/homeglass/image/{product.id}/image_1024',
-            'category': category,
             'is_preselected': is_preselected,
             'preselected_values': preselected_values,
             'attributes': attributes,
@@ -321,6 +313,12 @@ class SelectorPacksController(http.Controller):
     # MÉTODOS AUXILIARES
     # ============================================
 
+    def _get_web_packs(self):
+        return request.env['product.template'].sudo().search([
+            ('is_pack', '=', True),
+            ('type', '=', 'service'),
+        ], order='sequence, id')
+
     def _get_xml_name(self, record):
         """Nombre del XML ID sin prefijo de módulo ('selector_packs.plato_nature' -> 'plato_nature')"""
         return (record.get_external_id().get(record.id) or '').split('.')[-1]
@@ -355,10 +353,8 @@ class SelectorPacksController(http.Controller):
         if not pack.exists():
             return []
 
-        pack_products = request.env['pack.products'].sudo().search([
-            ('product_tmpl_id', '=', pack_id),
-            ('is_labour', '=', False)
-        ])
+        # En el orden de los pasos del pack. Las líneas sin paso no se muestran en la web
+        pack_products = pack.hg_pack_step_ids.sorted(lambda s: (s.sequence, s.id)).mapped('line_ids')
 
         pack_key = self._get_xml_name(pack)
 
@@ -376,7 +372,8 @@ class SelectorPacksController(http.Controller):
             if base_product.image_1024:
                 image_url = f'/homeglass/image/{base_product.id}/image_1024'
 
-            category = self._get_product_category(base_product)
+            if not base_product.active:
+                continue
 
             product_key = self._get_xml_name(base_product)
             is_preselected = product_key in pack_preselected
@@ -385,7 +382,7 @@ class SelectorPacksController(http.Controller):
                 'id': pp.id,
                 'name': base_product.name,
                 'base_product_id': base_product.id,
-                'category': category,
+                'category': str(pp.hg_pack_step_id.step_id.id),
                 'price': base_product.list_price or 0.0,
                 'image': image_url,
                 'is_preselected': is_preselected,
@@ -393,135 +390,66 @@ class SelectorPacksController(http.Controller):
 
         return products
 
-    def _get_product_category(self, product):
-        product_name_lower = product.name.lower()
-
-        if 'plato' in product_name_lower:
-            return 'plato'
-        elif 'mampara' in product_name_lower:
-            return 'mampara'
-        elif 'grifo' in product_name_lower or 'columna' in product_name_lower:
-            return 'grifo'
-        elif 'azulejo' in product_name_lower or 'revestimiento' in product_name_lower:
-            return 'azulejo'
-        elif 'mueble' in product_name_lower:
-            return 'mueble'
-        elif 'inodoro' in product_name_lower or 'sanitario' in product_name_lower:
-            return 'sanitario'
-        else:
-            return 'otro'
-
-    def _get_categories_mapping(self):
-        return {
-            'plato': 'Plato de Ducha',
-            'mampara': 'Mampara',
-            'grifo': 'Grifo',
-            'azulejo': 'Azulejos',
-            'mueble': 'Mueble de Baño',
-            'sanitario': 'Sanitario',
-        }
-
     def _get_pack_categories(self, pack_id):
-        products = self._get_pack_products(pack_id)
-        if not products:
-            return []
-
-        category_order = ['plato', 'azulejo', 'mampara', 'mueble', 'grifo', 'sanitario']
-
+        """Pasos del pack en su orden, solo los que tienen productos"""
         grouped = {}
-        for p in products:
-            cat = p['category']
-            if cat not in grouped:
-                grouped[cat] = []
-            grouped[cat].append(p)
+        for product in self._get_pack_products(pack_id):
+            grouped.setdefault(product['category'], []).append(product)
 
-        steps = []
-        for cat_key in category_order:
-            if cat_key in grouped:
-                steps.append({
-                    'key': cat_key,
-                    'name': self._get_categories_mapping().get(cat_key, cat_key),
-                    'products': grouped[cat_key],
-                    'single_product': len(grouped[cat_key]) == 1,
-                })
+        steps = request.env['hg.step'].sudo().with_context(active_test=False)
+        return [
+            {
+                'key': key,
+                'name': steps.browse(int(key)).name,
+                'products': products,
+                'single_product': len(products) == 1,
+            }
+            for key, products in grouped.items()
+        ]
 
-        return steps
+    # Valores que se ofrecen en cada pack: {pack: {producto: [valores]}}, todo por XML ID para
+    # que no dependa del idioma. Los atributos sin ningún valor en la lista no se restringen.
+    PACK_ALLOWED_VALUES = {
+        'pack_reforma_basic': {
+            'plato_nature': ['attr_color_plato_blanco'],
+            'mampara_a20': ['attr_color_mampara_blanco', 'attr_vidrio_transparente'],
+        },
+        'pack_reforma_basic_plus': {
+            # Gris Cemento = Gris Perla y Gris Antracita = Grafito en el catálogo
+            'plato_nature': ['attr_color_plato_blanco', 'attr_color_plato_gris_perla', 'attr_color_plato_grafito'],
+            'mampara_a20': ['attr_color_mampara_blanco', 'attr_color_mampara_negro',
+                            'attr_color_mampara_aluminio_brillo', 'attr_vidrio_transparente'],
+        },
+        'pack_reforma_integral_basic': {
+            'plato_nature': ['attr_color_plato_blanco', 'attr_color_plato_gris_perla', 'attr_color_plato_grafito'],
+            'mampara_a40': ['attr_color_mampara_blanco', 'attr_color_mampara_negro',
+                            'attr_color_mampara_aluminio_brillo', 'attr_vidrio_transparente'],
+        },
+    }
+
+    # Valores marcados de entrada: {pack: {producto: [valores]}}
+    PACK_DEFAULT_VALUES = {
+        'pack_reforma_integral_basic': {
+            'mueble_sansa': ['attr_modelo_mueble_set_80_2c', 'attr_tipo_mueble_conjunto_completo'],
+        },
+    }
+
+    def _get_pack_config_values(self, config, pack_id, product):
+        """Valores de atributo que la configuración da a un producto dentro de un pack"""
+        values = request.env['product.attribute.value'].sudo()
+        pack = request.env['product.template'].sudo().browse(pack_id).exists()
+        if not pack:
+            return values
+        names = config.get(self._get_xml_name(pack), {}).get(self._get_xml_name(product), [])
+        for name in names:
+            values |= request.env.ref(f'selector_packs.{name}', raise_if_not_found=False) or values.browse()
+        return values
 
     def _filter_attributes_by_pack(self, pack_id, product_tmpl_id, attribute, values):
-        pack = request.env['product.template'].sudo().browse(pack_id)
-        if not pack.exists():
-            return values
-
-        pack_key = self._get_xml_name(pack)
-
         product = request.env['product.template'].sudo().browse(product_tmpl_id)
-        product_key = self._get_xml_name(product)
-
-        color_restrictions = {
-            'pack_reforma_basic': {
-                'plato_nature': ['Blanco'],
-                'mampara_a20': ['Blanco'],
-            },
-            'pack_reforma_basic_plus': {
-                'plato_nature': ['Blanco', 'Gris Cemento', 'Gris Antracita'],
-                'mampara_a20': ['Blanco', 'Negro', 'Aluminio Brillo'],
-            },
-            'pack_reforma_integral_basic': {
-                'plato_nature': ['Blanco', 'Gris Cemento', 'Gris Antracita'],
-                'mampara_a40': ['Blanco', 'Negro', 'Aluminio Brillo'],
-            },
-            'pack_reforma_integral_premium': {},
-        }
-
-        vidrio_restrictions = {
-            'pack_reforma_basic': {
-                'mampara_a20': ['Transparente'],
-            },
-            'pack_reforma_basic_plus': {
-                'mampara_a20': ['Transparente'],
-            },
-            'pack_reforma_integral_basic': {
-                'mampara_a40': ['Transparente'],
-            },
-            'pack_reforma_integral_premium': {},
-        }
-
-        azulejo_restrictions = {
-            'pack_reforma_basic': {
-                'all': ['Blanco Brillo', 'Blanco Mate'],
-            },
-            'pack_reforma_basic_plus': {
-                'all': ['Blanco Brillo', 'Blanco Mate'],
-            },
-            'pack_reforma_integral_basic': {
-                'all': ['Blanco Brillo', 'Blanco Mate'],
-            },
-            'pack_reforma_integral_premium': {},
-        }
-
-        attr_name_lower = attribute.name.lower()
-
-        if 'color' in attr_name_lower:
-            restrictions = color_restrictions.get(pack_key, {})
-            allowed_colors = restrictions.get(product_key, None)
-            if allowed_colors is not None:
-                return values.filtered(lambda v: v.name in allowed_colors)
-
-        if 'vidrio' in attr_name_lower:
-            restrictions = vidrio_restrictions.get(pack_key, {})
-            allowed_vidrio = restrictions.get(product_key, None)
-            if allowed_vidrio is not None:
-                return values.filtered(lambda v: v.name in allowed_vidrio)
-
-        if 'acabado' in attr_name_lower:
-            category = self._get_product_category(product)
-            if category == 'azulejo':
-                restrictions = azulejo_restrictions.get(pack_key, {})
-                allowed_azulejos = restrictions.get('all', None)
-                if allowed_azulejos is not None:
-                    return values.filtered(lambda v: v.name in allowed_azulejos)
-
-        return values
+        allowed = self._get_pack_config_values(self.PACK_ALLOWED_VALUES, pack_id, product)
+        allowed = allowed.filtered(lambda v: v.attribute_id == attribute)
+        return values.filtered(lambda v: v in allowed) if allowed else values
 
     def _is_product_preselected(self, pack_id, product_tmpl_id):
         pack = request.env['product.template'].sudo().browse(pack_id)
@@ -549,69 +477,20 @@ class SelectorPacksController(http.Controller):
         return pack_preselected.get(product_key, False)
 
     def _get_preselected_values(self, pack_id, product_tmpl_id, product):
-        pack = request.env['product.template'].sudo().browse(pack_id)
-        if not pack.exists():
+        """{id de atributo: id de valor}, solo con valores que el producto tiene de verdad"""
+        defaults = self._get_pack_config_values(self.PACK_DEFAULT_VALUES, pack_id, product)
+        product_values = product.attribute_line_ids.mapped('value_ids')
+        return {v.attribute_id.id: v.id for v in defaults if v in product_values}
+
+    def _get_attribute_cascade(self, attribute):
+        """En los muebles se elige primero el modelo, luego el acabado y por último el tipo"""
+        cascade = ['attr_modelo_mueble', 'attr_acabado_mueble', 'attr_tipo_mueble']
+        name = self._get_xml_name(attribute)
+        if name not in cascade:
             return {}
-
-        pack_key = self._get_xml_name(pack)
-        product_key = self._get_xml_name(product)
-
-        preselected_values = {}
-
-        if pack_key == 'pack_reforma_integral_basic':
-            if product_key == 'mueble_sansa':
-                modelo_attr = request.env['product.attribute'].sudo().search([
-                    ('name', '=', 'Modelo')
-                ], limit=1)
-                if modelo_attr:
-                    modelo_value = request.env['product.attribute.value'].sudo().search([
-                        ('attribute_id', '=', modelo_attr.id),
-                        ('name', '=', 'Set 80 1C')
-                    ], limit=1)
-                    if modelo_value:
-                        preselected_values['Modelo'] = modelo_value.id
-
-                tipo_attr = request.env['product.attribute'].sudo().search([
-                    ('name', '=', 'Tipo')
-                ], limit=1)
-                if tipo_attr:
-                    tipo_value = request.env['product.attribute.value'].sudo().search([
-                        ('attribute_id', '=', tipo_attr.id),
-                        ('name', 'ilike', 'Integrado')
-                    ], limit=1)
-                    if tipo_value:
-                        preselected_values['Tipo'] = tipo_value.id
-
-        # Solo valores que el producto tiene de verdad: una preselección que no existe
-        # en el producto se ignora en vez de dejar una selección inválida
-        product_value_ids = set(product.attribute_line_ids.mapped('value_ids').ids)
-        return {
-            attr_name: value_id
-            for attr_name, value_id in preselected_values.items()
-            if value_id in product_value_ids
-        }
-
-    def _get_attribute_dependency(self, attr_name):
-        if attr_name == 'Modelo':
-            return None
-        elif attr_name == 'Acabado':
-            return 'Modelo'
-        elif attr_name == 'Tipo':
-            return 'Acabado'
-        return None
-
-    def _get_attribute_order(self, attr_name):
-        order_map = {
-            'Modelo': 1,
-            'Acabado': 2,
-            'Tipo': 3,
-            'Color': 1,
-            'Ancho': 2,
-            'Largo': 3,
-            'Vidrio': 2,
-            'Medida': 3,
-        }
-        return order_map.get(attr_name, 999)
+        position = cascade.index(name)
+        previous = position and request.env.ref(f'selector_packs.{cascade[position - 1]}', raise_if_not_found=False)
+        return {'order': position + 1, 'depends_on': previous.id if previous else None}
 
     def _create_or_get_partner(self, email, name, phone):
         """Reutiliza un contacto solo si coinciden email, nombre y teléfono; si no, crea otro.

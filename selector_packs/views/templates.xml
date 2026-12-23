@@ -75,6 +75,7 @@
                      class="hg-selector"
                      t-att-data-pack-id="pack.id"
                      t-att-data-pack-name="pack.name"
+                     t-att-data-lang="request.env.context.get('lang')"
                      t-att-data-total-steps="total_steps">
                     <aside class="hg-stepper">
                         <div class="hg-stepper-header">

@@ -1,7 +1,7 @@
 {
     'name': 'Home Glass Selector Packs',
-    'version': '1.0',
-    'depends': ['base', 'web', 'website', 'product', 'product_combo_pack', 'crm', 'portal'],
+    'version': '15.0.1.1.0',
+    'depends': ['base', 'web', 'website', 'product', 'product_combo_pack', 'crm', 'sale', 'portal'],
     'author': 'GSATEK',
     'category': 'Customizations',
     'description': """
@@ -9,6 +9,8 @@
     """,
     'license': 'GPL-3',
     'data': [
+        'security/ir.model.access.csv',
+        'data/00_pasos.xml',
         'data/01_atributos.xml',
         'data/02_mamparas.xml',
         'data/03_platos_ducha.xml',

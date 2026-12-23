@@ -11,13 +11,13 @@ Que la persona encargada en la empresa gestione los packs sin ayuda técnica.
 
 ## Proposed change
 `docs/guia-packs.md`, en español, con pasos cortos y capturas:
-1. Dónde están los packs y qué es cada parte (líneas, opciones, conceptos).
+1. La pantalla «Packs web»: pasos, productos, opciones y conceptos fijos.
 2. Cambiar un precio o un texto del presupuesto.
 3. Cambiar las opciones de un pack (colores, medidas, acabados).
-4. Duplicar un pack, crear uno desde cero, y publicarlo o retirarlo.
-5. Añadir un producto: categoría, foto y tarifa por medida.
+4. Duplicar un pack, crear uno desde cero, ordenar sus pasos, y publicarlo o retirarlo.
+5. Añadir un producto o un tipo de paso: foto, tarifa por medida y traducción.
 6. Cambiar las fotos, el logo y la cuenta bancaria.
-7. Qué requiere desarrollo (por ejemplo, un paso nuevo) y errores frecuentes.
+7. Qué requiere desarrollo y errores frecuentes.
 
 ## Technical decision
 - **Un solo documento Markdown** en el repo, fácil de mantener y exportable a PDF para la clienta.

@@ -23,7 +23,7 @@ Dos packs creados solo con datos, sobre las specs 03 y 04:
 
 - Importes por concepto: tabla de la spec 03.
 - Producto de mano de obra «Reforma Premium» (1.440 €), común a los dos.
-- Orden en `/reformas/packs`: Basic, Basic Plus, Premium, Premium Plus, Integral Basic, Integral Premium. Se fija con el campo `sequence` del producto, editable.
+- Orden en `/reformas/packs`: Basic, Basic Plus, Premium, Premium Plus, Integral Basic, Integral Premium. Se cambia arrastrando en «Packs web».
 - Descripciones cortas de las tarjetas y traducciones a catalán e inglés.
 
 ## Technical decision
@@ -32,8 +32,7 @@ Dos packs creados solo con datos, sobre las specs 03 y 04:
 
 ## Affected files
 - `selector_packs/data/05_productos_simples.xml`, `data/06_pack_reforma.xml`, `data/08_conceptos_pack.xml`
-- `selector_packs/controller/main.py` (solo el orden de la lista)
-- `selector_packs/i18n/*.po`, `migrations/15.0.1.1/post-migrate.py` (orden de los 4 actuales)
+- `selector_packs/i18n/*.po`, `migrations/<versión>/post-migrate.py` (orden de los 4 actuales)
 - `docs/presupuestos/premium.md` y `premium_plus.md` (nuevos)
 
 ## Tests

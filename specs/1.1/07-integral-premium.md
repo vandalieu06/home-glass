@@ -43,7 +43,7 @@ Que plato, mampara y mueble se cobren al precio del catálogo según medida, vid
 - `selector_packs/models/hg_catalog_price.py` (nuevo), `security/ir.model.access.csv`
 - `selector_packs/controller/main.py`, `static/src/js/selector.js`, `views/product_pack_views.xml`
 - `selector_packs/data/09_tarifas_catalogo.xml` (nuevo), `data/01_atributos.xml`, `data/06_pack_reforma.xml`, `data/08_conceptos_pack.xml`
-- `selector_packs/migrations/15.0.1.1/post-migrate.py`
+- `selector_packs/migrations/<versión>/post-migrate.py`
 
 ## Tests
 1. Comparación automática de todas las tarifas cargadas con las tablas de `docs/productos/catalogo`: mismo número de filas e importes.

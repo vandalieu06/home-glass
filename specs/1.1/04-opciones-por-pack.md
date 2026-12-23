@@ -6,18 +6,17 @@
 Que las opciones de cada pack sean las acordadas y que la clienta pueda crear o cambiar packs sin desarrollo.
 
 ## Context
-- Colores, vidrios y preselecciones están escritos en `controller/main.py` por XML ID de pack y producto (`_filter_attributes_by_pack`, `_get_preselected_values`, `_is_product_preselected`).
-- Un pack creado o duplicado desde el backoffice no tiene XML ID conocido. Comprobado en local: funciona, pero **pierde las restricciones**. Una copia de Basic ofrece los 6 colores de plato, 3 de mampara y el vidrio decorado.
+- Colores, vidrios y preselecciones están escritos en `controller/main.py` por XML ID de pack y producto (`PACK_ALLOWED_VALUES`, `PACK_DEFAULT_VALUES`, `_is_product_preselected`).
+- Un pack creado o duplicado desde el backoffice no tiene XML ID conocido y **no lleva restricciones**: una copia de Basic ofrece los 6 colores de plato, 3 de mampara y el vidrio decorado.
 - Un pack nuevo se publica en la web en cuanto se guarda.
-- «Gris Cemento» y «Gris Antracita» no existen en el catálogo (son «Gris Perla» y «Grafito»), así que el plato solo sale en blanco.
-- La preselección del mueble busca «Set 80 1C», que Sansa no tiene.
+- «Gris Cemento» y «Gris Antracita» se llaman «Gris Perla» y «Grafito» en el catálogo. Desde la spec 02 salen con el nombre del catálogo.
 
 ## Proposed change
-1. En cada línea del pack (`pack.products`):
+1. Dentro de cada paso, en **Packs web**, por cada producto (`pack.products`):
    - `hg_allowed_value_ids`: valores que se ofrecen. Si no se marca ninguno de un atributo, se ofrecen todos.
    - `hg_default_value_ids`: valores preseleccionados.
 2. `hg_pack_label` en el valor de atributo: nombre alternativo en packs cerrados (Gris Perla → «Gris Cemento», Grafito → «Gris Antracita»).
-3. `hg_published` en el pack: los nuevos y los duplicados empiezan sin publicar. La migración publica los 4 actuales.
+3. `hg_published` en el pack, visible en la lista de «Packs web»: los nuevos y los duplicados empiezan sin publicar. La migración publica los 4 actuales.
 4. `hg_ask_text` en el producto: muestra un campo de texto cuyo contenido va al lead y al PDF.
 5. Se eliminan las restricciones y preselecciones del código, y la migración las carga como datos.
 6. Productos nuevos o ampliados:
@@ -43,10 +42,10 @@ Que las opciones de cada pack sean las acordadas y que la clienta pueda crear o 
 - Los acabados no permitidos de Sansa se restringen en el pack, no se borran del producto: pueden estar en presupuestos anteriores.
 
 ## Affected files
-- `selector_packs/models/pack_products.py`, `models/product_attribute_value.py` (nuevos), `models/product_template.py`
+- `selector_packs/models/product_attribute_value.py` (nuevo), `models/pack_products.py`, `models/product_template.py`
 - `selector_packs/controller/main.py`, `static/src/js/selector.js`, `views/product_pack_views.xml`
 - `selector_packs/data/05_productos_simples.xml`, `data/06_pack_reforma.xml`
-- `selector_packs/migrations/15.0.1.1/post-migrate.py`
+- `selector_packs/migrations/<versión>/post-migrate.py`
 
 ## Tests
 1. Cada pack ofrece exactamente las opciones de la tabla, en los 3 idiomas.

@@ -1951,3 +1951,33 @@ msgstr "Ready to get started?"
 #: model_terms:ir.ui.view,arch_db:selector_packs.custom_homepage
 msgid "¿Por qué elegirnos?"
 msgstr "Why choose us?"
+
+#. module: selector_packs
+#: model:hg.step,name:selector_packs.step_plato
+msgid "Plato de Ducha"
+msgstr "Shower Tray"
+
+#. module: selector_packs
+#: model:hg.step,name:selector_packs.step_azulejo
+msgid "Azulejos"
+msgstr "Tiles"
+
+#. module: selector_packs
+#: model:hg.step,name:selector_packs.step_mampara
+msgid "Mampara"
+msgstr "Shower Screen"
+
+#. module: selector_packs
+#: model:hg.step,name:selector_packs.step_mueble
+msgid "Mueble de Baño"
+msgstr "Bathroom Furniture"
+
+#. module: selector_packs
+#: model:hg.step,name:selector_packs.step_grifo
+msgid "Grifo"
+msgstr "Tap"
+
+#. module: selector_packs
+#: model:hg.step,name:selector_packs.step_sanitario
+msgid "Sanitario"
+msgstr "Toilet"

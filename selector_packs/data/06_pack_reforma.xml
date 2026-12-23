@@ -1,5 +1,6 @@
 <odoo>
-    <data>
+    <!-- noupdate: los packs se editan en Ventas > Packs web y -u no debe pisar esos cambios -->
+    <data noupdate="1">
         <!-- ========== PACKS DE REFORMA ========== -->
 
         <!-- Reforma BASIC -->
@@ -10,19 +11,52 @@
             <field name="list_price">0.00</field>
             <field name="description_sale">Cambio de bañera por plato de ducha - Modelo básico</field>
         </record>
+        <record id="pack_reforma_basic_step_plato" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic"/>
+            <field name="step_id" ref="step_plato"/>
+            <field name="sequence">10</field>
+        </record>
+        <record id="pack_reforma_basic_step_azulejo" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic"/>
+            <field name="step_id" ref="step_azulejo"/>
+            <field name="sequence">20</field>
+        </record>
+        <record id="pack_reforma_basic_step_mampara" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic"/>
+            <field name="step_id" ref="step_mampara"/>
+            <field name="sequence">30</field>
+        </record>
+        <record id="pack_reforma_basic_step_mueble" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic"/>
+            <field name="step_id" ref="step_mueble"/>
+            <field name="sequence">40</field>
+        </record>
+        <record id="pack_reforma_basic_step_grifo" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic"/>
+            <field name="step_id" ref="step_grifo"/>
+            <field name="sequence">50</field>
+        </record>
+        <record id="pack_reforma_basic_step_sanitario" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic"/>
+            <field name="step_id" ref="step_sanitario"/>
+            <field name="sequence">60</field>
+        </record>
         <record id="pack_reforma_basic_line_1" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_basic"/>
             <field name="base_product_id" ref="plato_nature"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_basic_step_plato"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_basic_line_2" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_basic"/>
             <field name="base_product_id" ref="azulejo_30x60_brillo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_basic_step_azulejo"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_basic_line_3" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_basic"/>
             <field name="base_product_id" ref="mampara_a20"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_basic_step_mampara"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_basic_line_4" model="pack.products">
@@ -34,6 +68,7 @@
         <record id="pack_reforma_basic_line_5" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_basic"/>
             <field name="base_product_id" ref="azulejo_30x60_mate"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_basic_step_azulejo"/>
             <field name="quantity">1</field>
         </record>
 
@@ -45,24 +80,58 @@
             <field name="list_price">0.00</field>
             <field name="description_sale">Cambio de bañera por plato de ducha con grifo</field>
         </record>
+        <record id="pack_reforma_basic_plus_step_plato" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic_plus"/>
+            <field name="step_id" ref="step_plato"/>
+            <field name="sequence">10</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_azulejo" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic_plus"/>
+            <field name="step_id" ref="step_azulejo"/>
+            <field name="sequence">20</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_mampara" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic_plus"/>
+            <field name="step_id" ref="step_mampara"/>
+            <field name="sequence">30</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_mueble" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic_plus"/>
+            <field name="step_id" ref="step_mueble"/>
+            <field name="sequence">40</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_grifo" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic_plus"/>
+            <field name="step_id" ref="step_grifo"/>
+            <field name="sequence">50</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_sanitario" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_basic_plus"/>
+            <field name="step_id" ref="step_sanitario"/>
+            <field name="sequence">60</field>
+        </record>
         <record id="pack_reforma_basic_plus_line_1" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_basic_plus"/>
             <field name="base_product_id" ref="plato_nature"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_basic_plus_step_plato"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_basic_plus_line_2" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_basic_plus"/>
             <field name="base_product_id" ref="azulejo_30x60_brillo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_basic_plus_step_azulejo"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_basic_plus_line_3" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_basic_plus"/>
             <field name="base_product_id" ref="mampara_a20"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_basic_plus_step_mampara"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_basic_plus_line_4" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_basic_plus"/>
             <field name="base_product_id" ref="grifo_star"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_basic_plus_step_grifo"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_basic_plus_line_5" model="pack.products">
@@ -80,34 +149,70 @@
             <field name="list_price">0.00</field>
             <field name="description_sale">Reforma de baño integral hasta 5m2</field>
         </record>
+        <record id="pack_reforma_integral_basic_step_plato" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_basic"/>
+            <field name="step_id" ref="step_plato"/>
+            <field name="sequence">10</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_azulejo" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_basic"/>
+            <field name="step_id" ref="step_azulejo"/>
+            <field name="sequence">20</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_mampara" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_basic"/>
+            <field name="step_id" ref="step_mampara"/>
+            <field name="sequence">30</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_mueble" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_basic"/>
+            <field name="step_id" ref="step_mueble"/>
+            <field name="sequence">40</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_grifo" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_basic"/>
+            <field name="step_id" ref="step_grifo"/>
+            <field name="sequence">50</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_sanitario" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_basic"/>
+            <field name="step_id" ref="step_sanitario"/>
+            <field name="sequence">60</field>
+        </record>
         <record id="pack_reforma_integral_basic_line_1" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_basic"/>
             <field name="base_product_id" ref="plato_nature"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_basic_step_plato"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_basic_line_2" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_basic"/>
             <field name="base_product_id" ref="grifo_kappa"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_basic_step_grifo"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_basic_line_3" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_basic"/>
             <field name="base_product_id" ref="mampara_a40"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_basic_step_mampara"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_basic_line_4" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_basic"/>
             <field name="base_product_id" ref="mueble_sansa"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_basic_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_basic_line_5" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_basic"/>
             <field name="base_product_id" ref="inodoro_sanitario"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_basic_step_sanitario"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_basic_line_6" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_basic"/>
             <field name="base_product_id" ref="azulejo_30x60_brillo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_basic_step_azulejo"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_basic_line_7" model="pack.products">
@@ -125,260 +230,340 @@
             <field name="list_price">0.00</field>
             <field name="description_sale">Reforma integral con todos los materiales a elegir</field>
         </record>
+        <record id="pack_reforma_integral_premium_step_plato" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_premium"/>
+            <field name="step_id" ref="step_plato"/>
+            <field name="sequence">10</field>
+        </record>
+        <record id="pack_reforma_integral_premium_step_azulejo" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_premium"/>
+            <field name="step_id" ref="step_azulejo"/>
+            <field name="sequence">20</field>
+        </record>
+        <record id="pack_reforma_integral_premium_step_mampara" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_premium"/>
+            <field name="step_id" ref="step_mampara"/>
+            <field name="sequence">30</field>
+        </record>
+        <record id="pack_reforma_integral_premium_step_mueble" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_premium"/>
+            <field name="step_id" ref="step_mueble"/>
+            <field name="sequence">40</field>
+        </record>
+        <record id="pack_reforma_integral_premium_step_grifo" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_premium"/>
+            <field name="step_id" ref="step_grifo"/>
+            <field name="sequence">50</field>
+        </record>
+        <record id="pack_reforma_integral_premium_step_sanitario" model="hg.pack.step">
+            <field name="pack_id" ref="pack_reforma_integral_premium"/>
+            <field name="step_id" ref="step_sanitario"/>
+            <field name="sequence">60</field>
+        </record>
         <!-- Platos de ducha -->
         <record id="pack_reforma_integral_premium_line_1" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="plato_nature"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_plato"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_2" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="plato_hermes"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_plato"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_3" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="plato_marco"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_plato"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_4" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="plato_premium"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_plato"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_5" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="plato_neo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_plato"/>
             <field name="quantity">1</field>
         </record>
         <!-- Mamparas -->
         <record id="pack_reforma_integral_premium_line_6" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mampara_a20"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_7" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mampara_a40"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_8" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mampara_a25"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_9" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mampara_a90"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_10" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mampara_b20"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_11" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mampara_b40"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_12" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mampara_b90"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
             <field name="quantity">1</field>
         </record>
         <!-- Grifos -->
         <record id="pack_reforma_integral_premium_line_13" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="grifo_star"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_grifo"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_14" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="grifo_kappa"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_grifo"/>
             <field name="quantity">1</field>
         </record>
         <!-- Azulejos -->
         <record id="pack_reforma_integral_premium_line_15" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="azulejo_30x60_brillo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_azulejo"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_16" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="azulejo_30x60_mate"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_azulejo"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_17" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="revestimiento_30x90_brillo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_azulejo"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_18" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="revestimiento_30x90_mate"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_azulejo"/>
             <field name="quantity">1</field>
         </record>
         <!-- Muebles -->
         <record id="pack_reforma_integral_premium_line_19" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_vora_enzo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_20" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_vora_cairo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_21" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_win"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_22" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_vora_encimera"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_23" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_win_1c2p"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_24" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_logika"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_25" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_logika_encimera"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_26" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_econic"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_27" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_econic_encimera"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_28" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_vitale_enzo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_29" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_vitale_cairo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_30" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_vitale_suelo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_31" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_alfa"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_32" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_dai"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_33" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_urban"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_34" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_sansa"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_35" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_niwa"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_36" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_mio"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_37" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_vida"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_38" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_wave"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_39" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_street"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_40" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_enjoy"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_41" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_elegance"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_42" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_vitale_reducido"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_43" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_dai_encimera"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_44" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_urban_suelo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_45" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_sansa_encimera"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_46" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_sansa_suelo"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_47" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_sansa_reducido"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_48" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_essence"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <record id="pack_reforma_integral_premium_line_49" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="mueble_bassi"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="quantity">1</field>
         </record>
         <!-- Sanitarios -->
         <record id="pack_reforma_integral_premium_line_50" model="pack.products">
             <field name="product_tmpl_id" ref="pack_reforma_integral_premium"/>
             <field name="base_product_id" ref="inodoro_sanitario"/>
+            <field name="hg_pack_step_id" ref="pack_reforma_integral_premium_step_sanitario"/>
             <field name="quantity">1</field>
         </record>
         <!-- Mano de obra -->

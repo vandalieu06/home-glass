@@ -7,8 +7,9 @@
     // ============================================
     // CONSTANTES
     // ============================================
-    const STORAGE_KEY = "hg_selector_state";
-    const SESSION_KEY = "hg_selector_session";
+    // v2: selecciones por id de atributo. Cambiar la versión descarta los estados guardados antes
+    const STORAGE_KEY = "hg_selector_state_v2";
+    const SESSION_KEY = "hg_selector_session_v2";
     const API_TIMEOUT = 15000;
     const DEBUG = true;
 
@@ -68,6 +69,12 @@
     function escapeAttr(str) {
         if (str == null) return '';
         return String(str).replace(/["'&<>`]/g, "");
+    }
+
+    // Idioma de la página, para que la API responda en el mismo
+    function pageLang() {
+        const root = document.getElementById('hg-selector');
+        return (root && root.dataset.lang) || undefined;
     }
 
     function parseNumber(val, fallback = 0) {
@@ -196,7 +203,7 @@
         const jsonrpcBody = {
             jsonrpc: '2.0',
             method: 'call',
-            params: { action, ...payload },
+            params: { action, lang: pageLang(), ...payload },
             id: Math.floor(Math.random() * 1000000),
         };
 
@@ -364,12 +371,12 @@
         let changed = false;
         attributes.forEach(attr => {
             const values = attr.values || [];
-            const current = state.selections[intProductId] && state.selections[intProductId][attr.name];
+            const current = state.selections[intProductId] && state.selections[intProductId][attr.id];
             if (values.length === 1 && !current) {
                 if (!state.selections[intProductId]) {
                     state.selections[intProductId] = {};
                 }
-                state.selections[intProductId][attr.name] = values[0].id;
+                state.selections[intProductId][attr.id] = values[0].id;
                 changed = true;
             }
         });
@@ -396,9 +403,9 @@
         const isPreselected = product.is_preselected || false;
 
         if (isPreselected && product.preselected_values && Object.keys(product.preselected_values).length > 0) {
-            Object.entries(product.preselected_values).forEach(([attrName, valueId]) => {
-                if (!selection[attrName]) {
-                    selectAttribute(product.base_product_id, attrName, valueId);
+            Object.entries(product.preselected_values).forEach(([attrId, valueId]) => {
+                if (!selection[attrId]) {
+                    selectAttribute(product.base_product_id, attrId, valueId);
                 }
             });
         }
@@ -426,7 +433,7 @@
                 <div class="hg-attributes">
                     ${attributes.length === 0 ?
                         '<div class="hg-no-variants"><p>Este producto no tiene variantes configuradas.</p></div>' :
-                        renderAttributesCascade(productId, attributes, selection, step.key)
+                        renderAttributesCascade(productId, attributes, selection)
                     }
                 </div>
 
@@ -453,9 +460,9 @@
             const attributes = selectedProduct.attributes || [];
 
             if (selectedProduct.is_preselected && selectedProduct.preselected_values && Object.keys(selectedProduct.preselected_values).length > 0) {
-                Object.entries(selectedProduct.preselected_values).forEach(([attrName, valueId]) => {
-                    if (!selection[attrName]) {
-                        selectAttribute(selectedProduct.base_product_id, attrName, valueId);
+                Object.entries(selectedProduct.preselected_values).forEach(([attrId, valueId]) => {
+                    if (!selection[attrId]) {
+                        selectAttribute(selectedProduct.base_product_id, attrId, valueId);
                     }
                 });
             }
@@ -489,7 +496,7 @@
                     <div class="hg-attributes">
                         ${attributes.length === 0 ?
                             '<div class="hg-no-variants"><p>Este producto no tiene variantes configuradas.</p></div>' :
-                            renderAttributesCascade(selectedId, attributes, selection, step.key)
+                            renderAttributesCascade(selectedId, attributes, selection)
                         }
                     </div>
 
@@ -546,8 +553,8 @@
     function renderPreselectedInfo(product, data) {
         const preselectedNames = [];
         if (data.preselected_values) {
-            for (const [attrName, valueId] of Object.entries(data.preselected_values)) {
-                const attr = data.attributes.find(a => a.name === attrName);
+            for (const [attrId, valueId] of Object.entries(data.preselected_values)) {
+                const attr = data.attributes.find(a => a.id === parseInt(attrId));
                 if (attr) {
                     const value = attr.values.find(v => v.id === valueId);
                     if (value) {
@@ -567,11 +574,7 @@
         `;
     }
 
-    function renderAttributesCascade(productId, attributes, selection, category) {
-        if (category !== 'mueble') {
-            return attributes.map(attr => renderAttributeSelector(productId, attr, selection)).join('');
-        }
-
+    function renderAttributesCascade(productId, attributes, selection) {
         const sortedAttrs = [...attributes].sort((a, b) => (a.order || 999) - (b.order || 999));
 
         const rendered = [];
@@ -586,11 +589,11 @@
 
             rendered.push(renderAttributeSelector(productId, attr, selectionCopy));
 
-            const selectedValueId = selectionCopy[attr.name];
+            const selectedValueId = selectionCopy[attr.id];
             if (selectedValueId) {
                 const selectedValue = attr.values.find(v => v.id === selectedValueId);
                 if (selectedValue) {
-                    selectionCopy[attr.name] = selectedValueId;
+                    selectionCopy[attr.id] = selectedValueId;
                 }
             }
         }
@@ -599,7 +602,7 @@
     }
 
     function renderAttributeSelector(productId, attribute, selection) {
-        const selectedValue = selection[attribute.name] || attribute.default_value || null;
+        const selectedValue = selection[attribute.id] || attribute.default_value || null;
         const values = attribute.values || [];
 
         if (values.length === 0) return '';
@@ -608,9 +611,9 @@
 
         return `
             <div class="hg-attribute ${isDisabled ? 'hg-attribute-disabled' : ''}">
-                <label class="hg-attribute-label">${escapeHtml(attribute.name)}${isDisabled ? ' <span class="text-muted">(selecciona primero ${attribute.depends_on})</span>' : ''}</label>
+                <label class="hg-attribute-label">${escapeHtml(attribute.name)}</label>
                 <select class="hg-attribute-select"
-                        onchange="selectAttribute('${escapeAttr(productId)}', '${escapeAttr(attribute.name)}', this.value)"
+                        onchange="selectAttribute('${escapeAttr(productId)}', ${attribute.id}, this.value)"
                         ${isDisabled ? 'disabled' : ''}>
                     <option value="">Seleccionar...</option>
                     ${values.map(v => `
@@ -662,7 +665,7 @@
                     if (prodAttrs && prodAttrs.attributes) {
                         const parts = [];
                         for (const attr of prodAttrs.attributes) {
-                            const valueId = selection[attr.name];
+                            const valueId = selection[attr.id];
                             if (valueId) {
                                 const value = attr.values.find(v => v.id === valueId);
                                 if (value) parts.push(value.name);
@@ -799,13 +802,13 @@
     // ============================================
     // INTERACCIÓN
     // ============================================
-    function selectAttribute(productId, attributeName, valueId) {
+    function selectAttribute(productId, attributeId, valueId) {
         const intProductId = parseInt(productId);
         if (!state.selections[intProductId]) {
             state.selections[intProductId] = {};
         }
-        state.selections[intProductId][attributeName] = valueId ? parseInt(valueId) : null;
-        log('Attribute selected', { productId: intProductId, attributeName, valueId });
+        state.selections[intProductId][attributeId] = valueId ? parseInt(valueId) : null;
+        log('Attribute selected', { productId: intProductId, attributeId, valueId });
         saveState();
 
         const container = document.getElementById('hg-content');
@@ -826,9 +829,9 @@
             const product = categoryProducts.find(p => p.base_product_id === intProductId);
             if (product && product.preselected_values && Object.keys(product.preselected_values).length > 0) {
                 const selection = state.selections[intProductId] || {};
-                Object.entries(product.preselected_values).forEach(([attrName, valueId]) => {
-                    if (!selection[attrName]) {
-                        selectAttribute(intProductId, attrName, valueId);
+                Object.entries(product.preselected_values).forEach(([attrId, valueId]) => {
+                    if (!selection[attrId]) {
+                        selectAttribute(intProductId, attrId, valueId);
                     }
                 });
             }
@@ -912,8 +915,6 @@
             const selectedProductId = state.selected_product[step.key];
             if (!selectedProductId) return false;
 
-            if (step.key === 'azulejo') return true;
-
             const cached = productAttributesCache[step.key];
             if (cached && Array.isArray(cached)) {
                 const prodAttrs = cached.find(p => p.base_product_id === selectedProductId);
@@ -922,7 +923,7 @@
                     if (!selection) return false;
                     for (const attr of prodAttrs.attributes) {
                         if (attr.depends_on && !selection[attr.depends_on]) continue;
-                        if (!selection[attr.name]) return false;
+                        if (!selection[attr.id]) return false;
                     }
                 }
             }
@@ -1019,9 +1020,9 @@
             state.total_steps = totalSteps;
         }
 
-        // Cargar productos planos (compatibilidad con renderizado antiguo)
+        // Productos y pasos, siempre desde el DOM: mandan los datos y el idioma del servidor, no lo guardado
         const productsContainer = document.getElementById('hg-products-data');
-        if (productsContainer && (!state.products || state.products.length === 0)) {
+        if (productsContainer) {
             const productItems = productsContainer.querySelectorAll('.hg-product-item');
             const flatProducts = [];
             productItems.forEach(item => {
@@ -1054,7 +1055,7 @@
 
         // Construir steps desde categories_data del servidor
         const categoriesContainer = document.getElementById('hg-categories-data');
-        if (categoriesContainer && (!state.steps || state.steps.length === 0)) {
+        if (categoriesContainer) {
             const categoryItems = categoriesContainer.querySelectorAll('.hg-category-item');
             state.steps = [];
             categoryItems.forEach(item => {
@@ -1082,6 +1083,14 @@
         if (state.current_step < 1) {
             state.current_step = 1;
         }
+
+        // Descartar productos elegidos que ya no están en el pack
+        Object.keys(state.selected_product).forEach(key => {
+            const step = state.steps.find(s => s.key === key);
+            if (!step || !step.products.some(p => p.base_product_id === state.selected_product[key])) {
+                delete state.selected_product[key];
+            }
+        });
 
         // Auto-seleccionar productos en categorías con un solo producto
         state.steps.forEach(step => {
