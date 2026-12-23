@@ -19,16 +19,22 @@
                 </field>
                 <p class="text-muted">El cliente elige uno. Si el paso está vacío, no sale en la web ni suma.</p>
                 <group string="En el presupuesto">
-                    <group>
+                    <group colspan="2">
+                        <field name="included_concept_id" options="{'no_create': True, 'no_open': True}"
+                               domain="[('pack_id', '=', parent.id)]"
+                               placeholder="Vacío: el paso tiene su propia línea"/>
+                    </group>
+                    <group attrs="{'invisible': [('included_concept_id', '!=', False)]}">
                         <field name="quote_title" placeholder="Vacío: nombre del producto"/>
                         <field name="quote_reference"/>
                     </group>
-                    <group>
+                    <group attrs="{'invisible': [('included_concept_id', '!=', False)]}">
                         <field name="amount"/>
                         <field name="discount"/>
                         <field name="tax_id" options="{'no_create': True, 'no_open': True}"/>
                     </group>
-                    <field name="quote_description" nolabel="1" colspan="2" placeholder="Descripción"/>
+                    <field name="quote_description" nolabel="1" colspan="2" attrs="{'invisible': [('included_concept_id', '!=', False)]}"
+                           placeholder="Descripción: un renglón por cada cosa incluida. Sale en el presupuesto y en la factura."/>
                 </group>
                 <p class="text-muted">El importe solo se aplica si el pack tiene «Precio cerrado». Sin IVA indicado, se usa el del producto.</p>
             </form>
@@ -41,7 +47,8 @@
         <field name="arch" type="xml">
             <form string="Concepto fijo">
                 <group>
-                    <field name="product_tmpl_id" options="{'no_create': True}" domain="[('type', '=', 'service')]"/>
+                    <field name="product_tmpl_id" options="{'no_quick_create': True}" domain="[('type', '=', 'service')]"
+                           context="{'default_detailed_type': 'service'}"/>
                     <field name="quantity"/>
                 </group>
                 <group string="En el presupuesto">
@@ -54,7 +61,7 @@
                         <field name="discount"/>
                         <field name="tax_id" options="{'no_create': True, 'no_open': True}"/>
                     </group>
-                    <field name="quote_description" nolabel="1" colspan="2" placeholder="Descripción"/>
+                    <field name="quote_description" nolabel="1" colspan="2" placeholder="Descripción: un renglón por cada cosa incluida. Sale en el presupuesto y en la factura."/>
                 </group>
                 <p class="text-muted">El importe solo se aplica si el pack tiene «Precio cerrado». Sin IVA indicado, se usa el del producto.</p>
             </form>
@@ -85,6 +92,7 @@
                             <field name="sequence" widget="handle"/>
                             <field name="step_id"/>
                             <field name="products_summary"/>
+                            <field name="included_concept_id" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
                             <field name="amount" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
                             <field name="discount" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
                             <field name="tax_id" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>

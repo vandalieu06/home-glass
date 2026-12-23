@@ -1,6 +1,6 @@
 from psycopg2 import IntegrityError
 
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import Form, TransactionCase, tagged
 from odoo.tools import mute_logger
 
@@ -37,6 +37,15 @@ class TestPack(TransactionCase):
         self.assertEqual(self._content(self.pack), before)
         self.assertFalse(copy.step_ids & self.pack.step_ids)
         self.assertNotEqual(copy.name, self.pack.name)
+
+    def test_copy_points_to_its_own_concepts(self):
+        step, concept = self.pack.step_ids[1], self.pack.concept_ids
+        step.included_concept_id = concept
+        copy = self.pack.copy()
+        self.assertEqual(copy.step_ids[1].included_concept_id, copy.concept_ids)
+        self.assertEqual(step.included_concept_id, concept)
+        with self.assertRaises(ValidationError):
+            copy.step_ids[1].included_concept_id = concept
 
     @mute_logger('odoo.sql_db')
     def test_repeated_product_is_rejected(self):

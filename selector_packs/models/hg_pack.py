@@ -34,7 +34,11 @@ class HgPack(models.Model):
     def copy(self, default=None):
         default = dict(default or {})
         default.setdefault('name', _('%s (copia)') % self.name)
-        return super().copy(default)
+        pack = super().copy(default)
+        new_concepts = dict(zip(self.concept_ids, pack.concept_ids))
+        for old_step, step in zip(self.step_ids, pack.step_ids):
+            step.included_concept_id = new_concepts.get(old_step.included_concept_id)
+        return pack
 
     def _compute_currency_id(self):
         self.currency_id = self.env.company.currency_id
@@ -42,6 +46,7 @@ class HgPack(models.Model):
     @api.depends(
         'fixed_price',
         'step_ids.amount', 'step_ids.discount', 'step_ids.tax_id', 'step_ids.line_ids.product_tmpl_id',
+        'step_ids.included_concept_id',
         'concept_ids.amount', 'concept_ids.discount', 'concept_ids.tax_id', 'concept_ids.quantity',
         'concept_ids.product_tmpl_id',
     )
@@ -50,7 +55,8 @@ class HgPack(models.Model):
             lines = []
             if pack.fixed_price:
                 items = [(c, c.product_tmpl_id, c.quantity) for c in pack.concept_ids]
-                items += [(s, s._get_products()[:1], 1) for s in pack._get_visible_steps()]
+                items += [(s, s._get_products()[:1], 1) for s in pack._get_visible_steps()
+                          if not s.included_concept_id]
                 lines = [{
                     'quantity': quantity,
                     'price_unit': item.amount,
@@ -71,12 +77,21 @@ class HgPack(models.Model):
         :param choices: lista de (hg.pack.step, product.product, product.attribute.value)
         """
         self.ensure_one()
+        included = {}
+        own_line = []
+        for step, variant, values in choices:
+            if self.fixed_price and step.included_concept_id:
+                included.setdefault(step.included_concept_id, []).append(step._get_choice_text(variant, values))
+            else:
+                own_line.append((step, variant, values))
+
         lines = []
         for concept in self.concept_ids:
             # También si el servicio está archivado: sin su línea, el pack cambiaría de precio
             variant = concept.product_tmpl_id.with_context(active_test=False).product_variant_ids[:1]
-            lines.append(concept._prepare_quote_line(variant, concept.quantity, self.fixed_price))
-        for step, variant, values in choices:
+            lines.append(concept._prepare_quote_line(variant, concept.quantity, self.fixed_price,
+                                                     included=included.get(concept)))
+        for step, variant, values in own_line:
             lines.append(step._prepare_quote_line(variant, 1, self.fixed_price, values))
         return lines
 

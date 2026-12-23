@@ -36,6 +36,9 @@
             <field name="amount">60.00</field>
             <field name="tax_id" eval="ref('l10n_es.1_account_tax_template_s_iva10s', raise_if_not_found=False)"/>
         </record>
+        <record id="pack_reforma_basic_step_azulejo" model="hg.pack.step" forcecreate="0">
+            <field name="included_concept_id" ref="pack_reforma_basic_materiales"/>
+        </record>
         <record id="pack_reforma_basic_step_plato" model="hg.pack.step" forcecreate="0">
             <field name="amount">285.00</field>
         </record>
@@ -56,6 +59,9 @@
             <field name="product_tmpl_id" ref="concepto_materiales_varios"/>
             <field name="sequence">20</field>
             <field name="amount">110.00</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_azulejo" model="hg.pack.step" forcecreate="0">
+            <field name="included_concept_id" ref="pack_reforma_basic_plus_materiales"/>
         </record>
         <record id="pack_reforma_basic_plus_step_plato" model="hg.pack.step" forcecreate="0">
             <field name="amount">360.00</field>
@@ -87,6 +93,9 @@
             <field name="product_tmpl_id" ref="concepto_iluminacion_perimetral"/>
             <field name="sequence">30</field>
             <field name="amount">150.00</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_azulejo" model="hg.pack.step" forcecreate="0">
+            <field name="included_concept_id" ref="pack_reforma_integral_basic_materiales"/>
         </record>
         <record id="pack_reforma_integral_basic_step_plato" model="hg.pack.step" forcecreate="0">
             <field name="amount">325.00</field>

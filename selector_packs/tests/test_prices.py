@@ -59,6 +59,25 @@ class TestPrices(SelectorCase):
         for value in line.with_context(lang='en_US').product_id.product_template_attribute_value_ids:
             self.assertIn(f'{value.attribute_id.name}: {value.name}', line.name)
 
+    def test_step_included_in_a_concept_has_no_own_line(self):
+        pack = self._fixed_pack('pack_reforma_basic')
+        concept = self.env.ref('selector_packs.pack_reforma_basic_materiales')
+        concept.quote_description = 'Primer renglón\nSegundo renglón'
+        step = self.env.ref('selector_packs.pack_reforma_basic_step_azulejo')
+        self.assertEqual(step.included_concept_id, concept)
+        order = self._order(self._create_lead(pack))
+        tile = step.line_ids.product_tmpl_id
+        self.assertFalse(order.order_line.product_id.product_tmpl_id & tile)
+        text = order.order_line.filtered(lambda l: l.product_id.product_tmpl_id == concept.product_tmpl_id).name
+        self.assertEqual(len(text.split('\n')), 4)
+        self.assertIn('30x60', text.split('\n')[1])
+        self.assertEqual(self._amounts(order), AMOUNTS['pack_reforma_basic'])
+        # Su importe no cuenta mientras esté incluido, y sí al quitarlo
+        step.amount = 100
+        self.assertEqual(self._amounts(pack), AMOUNTS['pack_reforma_basic'])
+        step.included_concept_id = False
+        self.assertAlmostEqual(pack.amount_untaxed, AMOUNTS['pack_reforma_basic'][0] + 100, 2)
+
     def test_price_sent_by_the_browser_is_ignored(self):
         pack = self._fixed_pack('pack_reforma_basic')
         pack.concept_ids[0].amount += 100

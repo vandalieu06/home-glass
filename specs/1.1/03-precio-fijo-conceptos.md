@@ -67,7 +67,8 @@ IVA del 21% en todo, salvo Reforma y Materiales de **Basic**, al 10% (provisiona
 
 ## Notas de implementación
 - Los importes iniciales están en `data/08_conceptos_pack.xml`. La migración `15.0.1.1.1` carga ese mismo archivo en las bases ya instaladas, así que no se escriben dos veces.
-- **El azulejo es una línea a 0 €:** en las plantillas va incluido en «Materiales varios».
+- **Campo «Incluido en» en cada paso:** lo elegido sale como texto dentro de un concepto fijo («Incluye: Azulejo Blanco Brillo 30x60»), sin línea ni importe propios. Se usa para el azulejo, dentro de «Materiales varios». Ese producto no llega al pedido ni al albarán.
+- La descripción de cada concepto admite varios renglones y sale en el presupuesto y en la factura. Un servicio nuevo se puede crear desde el propio concepto.
 - **El resumen de la web pide el total al servidor** (`validate_selections`): muestra base, IVA y total. En los packs cerrados desaparecen los precios por producto, previsto en la 06, porque ya no sumaban el total.
 - Cada línea del pedido lleva el color y la medida elegidos, y ese texto pasa a la factura.
 - El origen del precio «catálogo» se deja para la spec 07, la única que lo usa.

@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import _, fields, models
 
 
 class HgQuoteItem(models.AbstractModel):
@@ -8,7 +8,9 @@ class HgQuoteItem(models.AbstractModel):
     quote_title = fields.Char('Título en el presupuesto', translate=True,
                               help='Si se deja vacío, se usa el nombre del producto.')
     quote_reference = fields.Char('Referencia')
-    quote_description = fields.Text('Descripción en el presupuesto', translate=True)
+    quote_description = fields.Text('Descripción en el presupuesto', translate=True,
+                                    help='Sale debajo del título, en el presupuesto y en la factura. '
+                                         'Se respetan los saltos de línea.')
     amount = fields.Float('Importe sin IVA', digits='Product Price')
     discount = fields.Float('Descuento (%)', digits='Discount')
     tax_id = fields.Many2one('account.tax', string='IVA', ondelete='restrict',
@@ -25,20 +27,28 @@ class HgQuoteItem(models.AbstractModel):
         self.ensure_one()
         return self.tax_id or product.taxes_id.filtered(lambda t: t.company_id == self.env.company)
 
-    def _prepare_quote_line(self, variant, quantity, fixed_price, values=None):
+    def _get_choice_text(self, variant, values, with_product=True):
+        """'Plato Nature. Color: Blanco, Largo: 160'"""
+        options = ', '.join(f'{v.attribute_id.name}: {v.name}' for v in values)
+        return '. '.join(filter(None, [with_product and variant.product_tmpl_id.name, options]))
+
+    def _prepare_quote_line(self, variant, quantity, fixed_price, values=None, included=None):
         """Línea de presupuesto de este concepto o paso.
         :param values: product.attribute.value elegidos por el cliente
+        :param included: textos de lo elegido en los pasos incluidos en este concepto
         """
         self.ensure_one()
-        choice = ', '.join(f'{v.attribute_id.name}: {v.name}' for v in values or [])
         name = self.quote_title or variant.product_tmpl_id.name
-        if self.quote_title and values is not None:
-            choice = f'{variant.product_tmpl_id.name}. {choice}' if choice else variant.product_tmpl_id.name
+        detail = ''
+        if values is not None:
+            detail = self._get_choice_text(variant, values, with_product=bool(self.quote_title))
+        elif included:
+            detail = _('Incluye: %s', '; '.join(included))
         if self.quote_reference:
             name = f'{name} ({self.quote_reference})'
         return {
             'product': variant,
-            'name': '\n'.join(filter(None, [name, choice, self.quote_description])),
+            'name': '\n'.join(filter(None, [name, detail, self.quote_description])),
             'quantity': quantity,
             'price_unit': self.amount if fixed_price else variant.lst_price,
             'discount': self.discount if fixed_price else 0.0,

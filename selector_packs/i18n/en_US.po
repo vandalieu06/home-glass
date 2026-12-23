@@ -2018,3 +2018,9 @@ msgstr "This combination of “%s” is not available."
 #, python-format
 msgid "Este pack todavía no tiene productos."
 msgstr "This pack has no products yet."
+
+#. module: selector_packs
+#: code:addons/selector_packs/models/hg_quote_item.py:0
+#, python-format
+msgid "Incluye: %s"
+msgstr "Includes: %s"
