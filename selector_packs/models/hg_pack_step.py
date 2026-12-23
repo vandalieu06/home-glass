@@ -3,6 +3,7 @@ from odoo import _, api, fields, models
 
 class HgPackStep(models.Model):
     _name = 'hg.pack.step'
+    _inherit = ['hg.quote.item']
     _description = 'Paso de un pack web'
     _order = 'sequence, id'
     _rec_name = 'step_id'
@@ -16,6 +17,9 @@ class HgPackStep(models.Model):
     _sql_constraints = [
         ('pack_step_uniq', 'unique(pack_id, step_id)', 'Este pack ya tiene ese paso.'),
     ]
+
+    def _get_products(self):
+        return self.line_ids.product_tmpl_id.filtered('active')
 
     @api.depends('line_ids.product_tmpl_id.name')
     def _compute_products_summary(self):

@@ -198,12 +198,6 @@
                         }
 
                         /* Empty variant label */
-                        .hg-no-variant {
-                            color: #a8aab2;
-                            font-size: 8pt;
-                            font-style: italic;
-                        }
-
                         /* Footer */
                         .hg-report-footer {
                             margin-top: 40px;
@@ -256,15 +250,13 @@
                                         <tr>
                                             <td>
                                                 <span class="hg-prod-name" t-field="line.name"/>
-                                                <t t-if="product.product_template_attribute_value_ids">
+                                                <!-- En los pedidos de la web, la elección ya va en el texto de la línea -->
+                                                <t t-if="not o.hg_pack_id and product.product_template_attribute_value_ids">
                                                     <span class="hg-prod-variant">
                                                         <t t-foreach="product.product_template_attribute_value_ids.sudo()" t-as="ptav">
                                                             <span t-field="ptav.name"/><t t-if="not ptav_last">, </t>
                                                         </t>
                                                     </span>
-                                                </t>
-                                                <t t-else="">
-                                                    <span class="hg-no-variant">Sin variantes</span>
                                                 </t>
                                             </td>
                                             <td class="hg-text-right"><span t-field="line.product_uom_qty"/></td>

@@ -1,7 +1,7 @@
-from odoo import http
+from odoo import _, http
 from odoo.http import request
-from odoo.exceptions import AccessError
-from odoo.tools import consteq, email_normalize, html_escape, plaintext2html
+from odoo.exceptions import AccessError, UserError
+from odoo.tools import consteq, email_normalize, formatLang, html_escape, plaintext2html
 import json
 
 
@@ -30,12 +30,8 @@ class SelectorPacksController(http.Controller):
         categories_data = self._get_pack_categories(pack_id)
 
         labour_products = [
-            {
-                'name': line['name'],
-                'base_product_id': line['base_product_id'],
-                'price': line['subtotal'],
-            }
-            for line in self._get_labour_lines(pack_id)
+            {'name': line['name'], 'price': line['price_unit'] * line['quantity']}
+            for line in pack._get_quote_lines([])
         ]
 
         values = {
@@ -218,43 +214,26 @@ class SelectorPacksController(http.Controller):
         return category_products
 
     def _validate_selections(self, payload):
-        pack_id = payload.get('pack_id')
-        selections = payload.get('selections', [])
-
-        total_price = 0.0
-        for sel in selections:
-            product_tmpl_id = sel.get('product_tmpl_id')
-            if product_tmpl_id:
-                product = request.env['product.template'].sudo().browse(product_tmpl_id)
-                if product.exists():
-                    total_price += product.list_price or 0.0
-
-        return {
-            'valid': True,
-            'total_price': total_price,
-        }
+        """Comprueba lo elegido y devuelve los totales, sin crear nada"""
+        pack = self._get_pack(payload.get('pack_id'))
+        try:
+            choices = self._get_choices(pack, payload.get('selected_product'), payload.get('selections'))
+        except UserError as error:
+            return {'error': str(error)}
+        return dict(pack._get_quote_totals(pack._get_quote_lines(choices)), valid=True)
 
     def _create_lead(self, payload):
-        pack_id = payload.get('pack_id')
-        selections = payload.get('selections', {})
-        selected_product = payload.get('selected_product', {})
-        contact = payload.get('contact', {})
-
+        contact = payload.get('contact') or {}
         if not contact.get('name') or not contact.get('email'):
-            return {'error': 'Nombre y email son requeridos'}
+            return {'error': _('Nombre y email son requeridos')}
 
-        pack = self._get_pack(pack_id)
-        if not pack:
-            return {'error': 'El pack no existe'}
+        pack = self._get_pack(payload.get('pack_id'))
+        try:
+            choices = self._get_choices(pack, payload.get('selected_product'), payload.get('selections'))
+        except UserError as error:
+            return {'error': str(error)}
 
-        partner = self._create_or_get_partner(
-            contact.get('email'),
-            contact.get('name'),
-            contact.get('phone')
-        )
-
-        contact_msg = (contact.get('message') or '').strip()
-        description = self._build_description(pack, selections, selected_product, contact_msg)
+        partner = self._create_or_get_partner(contact.get('email'), contact.get('name'), contact.get('phone'))
 
         lead = request.env['crm.lead'].sudo().create({
             'name': f'Presupuesto {pack.name} - {contact.get("name")}',
@@ -262,7 +241,6 @@ class SelectorPacksController(http.Controller):
             # Los de la ficha: Odoo copia al contacto el email y el teléfono del lead si difieren
             'email_from': partner.email,
             'phone': partner.phone,
-            'description': description,
             'team_id': self._get_sales_team(),
             'user_id': request.env.ref('base.user_admin').id,
         })
@@ -271,35 +249,21 @@ class SelectorPacksController(http.Controller):
             'partner_id': partner.id,
             'opportunity_id': lead.id,
             'origin': lead.name,
+            'hg_pack_id': pack.id,
         })
-
-        for line in self._get_labour_lines(pack_id):
-            request.env['sale.order.line'].sudo().create({
-                'order_id': sale_order.id,
-                'product_id': line['variant'].id,
-                'product_uom_qty': line['quantity'],
-                'price_unit': line['unit_price'],
+        sale_order.order_line = [
+            (0, 0, {
+                'sequence': (index + 1) * 10,
+                'product_id': line['product'].id,
                 'name': line['name'],
+                'product_uom_qty': line['quantity'],
+                'price_unit': line['price_unit'],
+                'discount': line['discount'],
+                'tax_id': [(6, 0, sale_order.fiscal_position_id.map_tax(line['taxes']).ids)],
             })
-
-        for product_tmpl_id in selected_product.values():
-            product_tmpl_id = int(product_tmpl_id)
-            template = request.env['product.template'].sudo().browse(product_tmpl_id)
-            if not template.exists():
-                continue
-
-            attribute_selections = selections.get(str(product_tmpl_id), {})
-            variant = self._resolve_variant(template, attribute_selections)
-            if not variant:
-                continue
-
-            request.env['sale.order.line'].sudo().create({
-                'order_id': sale_order.id,
-                'product_id': variant.id,
-                'product_uom_qty': 1,
-                'price_unit': variant.lst_price or 0.0,
-                'name': template.name,
-            })
+            for index, line in enumerate(pack._get_quote_lines(choices))
+        ]
+        lead.description = self._build_description(sale_order, (contact.get('message') or '').strip())
 
         return {
             'lead_id': lead.id,
@@ -326,26 +290,6 @@ class SelectorPacksController(http.Controller):
     def _get_xml_name(self, record):
         """Nombre del XML ID sin prefijo de módulo ('selector_packs.plato_nature' -> 'plato_nature')"""
         return (record.get_external_id().get(record.id) or '').split('.')[-1]
-
-    def _get_labour_lines(self, pack_id):
-        """Conceptos fijos del pack con precio unitario y subtotal (precio * cantidad)"""
-        lines = []
-        for concept in self._get_pack(pack_id).concept_ids:
-            template = concept.product_tmpl_id
-            variant = template.product_variant_ids[:1]
-            if not variant:
-                continue
-            quantity = concept.quantity
-            unit_price = variant.lst_price or 0.0
-            lines.append({
-                'name': template.name,
-                'base_product_id': template.id,
-                'variant': variant,
-                'quantity': quantity,
-                'unit_price': unit_price,
-                'subtotal': unit_price * quantity,
-            })
-        return lines
 
     def _get_pack_products(self, pack_id):
         pack = self._get_pack(pack_id)
@@ -515,30 +459,43 @@ class SelectorPacksController(http.Controller):
             'phone': phone,
         })
 
-    def _resolve_variant(self, template, attribute_selections):
-        """Resuelve product.product desde un template + selección de atributos"""
-        if not template.exists():
-            return None
+    def _get_choices(self, pack, selected_product, selections):
+        """Lo elegido en cada paso, comprobado contra lo que ofrece el pack: lo envía el navegador.
+        :return: lista de (hg.pack.step, product.product, product.attribute.value)
+        """
+        if not pack:
+            raise UserError(_('El pack no existe.'))
+        selected_product = selected_product if isinstance(selected_product, dict) else {}
+        selections = selections if isinstance(selections, dict) else {}
 
-        if not attribute_selections or not any(attribute_selections.values()):
-            return template.product_variant_id
+        choices = []
+        for step in pack._get_visible_steps():
+            chosen = str(selected_product.get(str(step.step_id.id)) or '')
+            template = step._get_products().filtered(lambda p: str(p.id) == chosen)
+            if not template:
+                raise UserError(_('Elige un producto en el paso «%s».', step.step_id.name))
 
-        attr_value_ids = set()
-        for value_id in attribute_selections.values():
-            if value_id:
-                attr_value_ids.add(int(value_id))
+            selection = selections.get(chosen)
+            selection = selection if isinstance(selection, dict) else {}
+            combination = request.env['product.template.attribute.value'].sudo()
+            for line in template.attribute_line_ids:
+                offered = self._filter_attributes_by_pack(pack.id, template.id, line.attribute_id, line.value_ids)
+                value_id = str(selection.get(str(line.attribute_id.id)) or '')
+                value = line.product_template_value_ids.filtered(
+                    lambda v: v.ptav_active and v.product_attribute_value_id in offered
+                    and str(v.product_attribute_value_id.id) == value_id)
+                if not value:
+                    raise UserError(_('Elige una opción de «%(option)s» en «%(product)s».',
+                                      option=line.attribute_id.name, product=template.name))
+                combination |= value
 
-        if not attr_value_ids:
-            return template.product_variant_id
-
-        for variant in template.product_variant_ids:
-            variant_attr_ids = set(
-                variant.product_template_attribute_value_ids.mapped('product_attribute_value_id').ids
-            )
-            if variant_attr_ids == attr_value_ids:
-                return variant
-
-        return template.product_variant_id
+            variant = template._get_variant_for_combination(combination)
+            if not variant.active:
+                raise UserError(_('Esa combinación de «%s» no está disponible.', template.name))
+            choices.append((step, variant, combination.product_attribute_value_id))
+        if not choices:
+            raise UserError(_('Este pack todavía no tiene productos.'))
+        return choices
 
     def _get_sales_team(self):
         team = request.env['crm.team'].sudo().search([], limit=1)
@@ -581,52 +538,27 @@ class SelectorPacksController(http.Controller):
             return False
         return True
 
-    def _build_description(self, pack, selections, selected_product, contact_msg=''):
-        description = f"<b>PRESUPUESTO - {html_escape(pack.name or '')}</b><br/><br/>"
-        description += "<b>SELECCIONES:</b><br/>"
-        description += "<ul>"
+    def _build_description(self, order, contact_msg=''):
+        """Resumen del presupuesto para la oportunidad. Los importes son los del pedido"""
+        def amount(value):
+            return html_escape(formatLang(request.env, value, currency_obj=order.currency_id))
 
-        for product_tmpl_id in selected_product.values():
-            product_tmpl_id = int(product_tmpl_id)
-            product = request.env['product.template'].sudo().browse(product_tmpl_id)
-            if not product.exists():
-                continue
+        rows = ''
+        for line in order.order_line:
+            title, *detail = line.name.split('\n')
+            rows += f'<li><b>{html_escape(title)}</b>'
+            if detail:
+                rows += f': {html_escape(detail[0])}'
+            if not order.hg_pack_id.fixed_price:
+                rows += f' - {amount(line.price_subtotal)}'
+            rows += '</li>'
 
-            selection_data = selections.get(str(product_tmpl_id), {})
-            line = f"<li><b>{html_escape(product.name)}</b>: "
-
-            if isinstance(selection_data, dict):
-                attrs = []
-                for attr_name, attr_value in selection_data.items():
-                    if attr_value:
-                        attr_val = request.env['product.attribute.value'].sudo().browse(attr_value)
-                        if attr_val.exists():
-                            attrs.append(attr_val.name)
-                line += f"{html_escape(', '.join(attrs))}" if attrs else 'Sin seleccionar'
-            else:
-                line += 'Sin variantes'
-
-            variant = self._resolve_variant(product, selection_data)
-            price = variant.lst_price if variant else product.list_price
-            line += f" - {price or 0:.2f}€</li>"
-            description += line
-
-        description += "</ul>"
-
-        total_price = sum(
-            self._resolve_variant(
-                request.env['product.template'].sudo().browse(int(pid)),
-                selections.get(str(pid), {})
-            ).lst_price or 0
-            for pid in selected_product.values()
-            if request.env['product.template'].sudo().browse(int(pid)).exists()
+        description = (
+            f"<b>PRESUPUESTO - {html_escape(order.hg_pack_id.name)}</b><br/><br/>"
+            f"<b>SELECCIONES:</b><br/><ul>{rows}</ul>"
+            f"Base: {amount(order.amount_untaxed)}<br/>IVA: {amount(order.amount_tax)}<br/>"
+            f"<b>TOTAL CON IVA: {amount(order.amount_total)}</b>"
         )
-
-        total_price += sum(line['subtotal'] for line in self._get_labour_lines(pack.id))
-
-        description += f"<b>PRECIO ESTIMADO: {total_price:.2f}€ (sin IVA)</b>"
-
         if contact_msg:
             description += f"<br/><br/><b>MENSAJE CLIENTE:</b><br/>{plaintext2html(contact_msg)}"
-
         return description

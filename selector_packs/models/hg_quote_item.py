@@ -1,0 +1,46 @@
+from odoo import fields, models
+
+
+class HgQuoteItem(models.AbstractModel):
+    _name = 'hg.quote.item'
+    _description = 'Datos de una línea de presupuesto: comunes a pasos y conceptos fijos'
+
+    quote_title = fields.Char('Título en el presupuesto', translate=True,
+                              help='Si se deja vacío, se usa el nombre del producto.')
+    quote_reference = fields.Char('Referencia')
+    quote_description = fields.Text('Descripción en el presupuesto', translate=True)
+    amount = fields.Float('Importe sin IVA', digits='Product Price')
+    discount = fields.Float('Descuento (%)', digits='Discount')
+    tax_id = fields.Many2one('account.tax', string='IVA', ondelete='restrict',
+                             domain="[('type_tax_use', '=', 'sale')]",
+                             help='Si se deja vacío, se usa el del producto.')
+
+    _sql_constraints = [
+        ('amount_positive', 'check(coalesce(amount, 0) >= 0)', 'El importe no puede ser negativo.'),
+        ('discount_range', 'check(coalesce(discount, 0) between 0 and 100)',
+         'El descuento debe estar entre 0 y 100.'),
+    ]
+
+    def _get_quote_taxes(self, product):
+        self.ensure_one()
+        return self.tax_id or product.taxes_id.filtered(lambda t: t.company_id == self.env.company)
+
+    def _prepare_quote_line(self, variant, quantity, fixed_price, values=None):
+        """Línea de presupuesto de este concepto o paso.
+        :param values: product.attribute.value elegidos por el cliente
+        """
+        self.ensure_one()
+        choice = ', '.join(f'{v.attribute_id.name}: {v.name}' for v in values or [])
+        name = self.quote_title or variant.product_tmpl_id.name
+        if self.quote_title and values is not None:
+            choice = f'{variant.product_tmpl_id.name}. {choice}' if choice else variant.product_tmpl_id.name
+        if self.quote_reference:
+            name = f'{name} ({self.quote_reference})'
+        return {
+            'product': variant,
+            'name': '\n'.join(filter(None, [name, choice, self.quote_description])),
+            'quantity': quantity,
+            'price_unit': self.amount if fixed_price else variant.lst_price,
+            'discount': self.discount if fixed_price else 0.0,
+            'taxes': self._get_quote_taxes(variant),
+        }

@@ -1,7 +1,7 @@
 {
     'name': 'Home Glass Selector Packs',
-    'version': '15.0.1.1.0',
-    'depends': ['base', 'web', 'website', 'product', 'crm', 'sale_management', 'stock', 'portal'],
+    'version': '15.0.1.1.1',
+    'depends': ['base', 'web', 'website', 'product', 'account', 'crm', 'sale_management', 'stock', 'portal'],
     'author': 'GSATEK',
     'category': 'Customizations',
     'description': """
@@ -18,8 +18,10 @@
         'data/05_productos_simples.xml',
         'data/06_pack_reforma.xml',
         'data/07_limpieza_menus.xml',
+        'data/08_conceptos_pack.xml',
         'views/templates.xml',
         'views/hg_pack_views.xml',
+        'views/sale_order_views.xml',
         'views/website_pages.xml',
         'views/report_views.xml',
     ],

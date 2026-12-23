@@ -1,31 +1,10 @@
-import json
+from odoo.tests import tagged
 
-from odoo.tests import HttpCase, tagged
-
-from .common import create_pack, create_user
-
-API = '/homeglass/selector/api'
+from .common import SelectorCase, create_user
 
 
 @tagged('post_install', '-at_install')
-class TestSelectorHttp(HttpCase):
-
-    def setUp(self):
-        super().setUp()
-        self.pack = create_pack(self.env)
-
-    def _api(self, action, headers=None, **params):
-        response = self.url_open(
-            API, data=json.dumps({'jsonrpc': '2.0', 'params': dict(params, action=action)}),
-            headers=dict({'Content-Type': 'application/json'}, **(headers or {})))
-        return response.json()['result']
-
-    def _create_lead(self, **contact):
-        contact = dict({'name': 'Cliente Prueba', 'email': 'hg-test@example.com', 'phone': '612345678'}, **contact)
-        plato = self.pack.step_ids[0]
-        return self._api(
-            'create_lead', pack_id=self.pack.id, selections={}, contact=contact,
-            selected_product={str(plato.step_id.id): plato.line_ids.product_tmpl_id.id})
+class TestSelectorHttp(SelectorCase):
 
     def test_steps_follow_pack_order_and_skip_empty_ones(self):
         plato, azulejo = self.pack.step_ids[:2]
@@ -57,10 +36,13 @@ class TestSelectorHttp(HttpCase):
                 self.assertEqual(options(pack, lang), reference, f'{pack.name} en {lang}')
 
     def test_quote_contains_concepts_and_selected_products(self):
-        order = self.env['sale.order'].browse(self._create_lead()['sale_order_id'])
-        self.assertEqual(
-            order.order_line.product_id.product_tmpl_id,
-            self.pack.concept_ids.product_tmpl_id | self.pack.step_ids[0].line_ids.product_tmpl_id)
+        choice = self._choose(self.pack)
+        order = self._order(self._create_lead(choice=choice))
+        products = self.pack.concept_ids.product_tmpl_id.ids + list(choice['selected_product'].values())
+        self.assertEqual(order.order_line.product_id.product_tmpl_id.ids, products)
+        self.assertEqual(order.hg_pack_id, self.pack)
+        # Sin precio cerrado, suma de los productos
+        self.assertAlmostEqual(order.amount_untaxed, sum(order.order_line.product_id.mapped('lst_price')), 2)
 
     def test_unknown_or_archived_pack_is_rejected(self):
         self.assertIn('error', self._api('create_lead', pack_id=0, contact={'name': 'x', 'email': 'x@example.com'}))

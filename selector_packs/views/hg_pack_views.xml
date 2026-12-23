@@ -17,7 +17,46 @@
                                domain="[('type', '!=', 'service')]"/>
                     </tree>
                 </field>
-                <p class="text-muted">El cliente elige uno. Si el paso está vacío, no sale en la web.</p>
+                <p class="text-muted">El cliente elige uno. Si el paso está vacío, no sale en la web ni suma.</p>
+                <group string="En el presupuesto">
+                    <group>
+                        <field name="quote_title" placeholder="Vacío: nombre del producto"/>
+                        <field name="quote_reference"/>
+                    </group>
+                    <group>
+                        <field name="amount"/>
+                        <field name="discount"/>
+                        <field name="tax_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                    <field name="quote_description" nolabel="1" colspan="2" placeholder="Descripción"/>
+                </group>
+                <p class="text-muted">El importe solo se aplica si el pack tiene «Precio cerrado». Sin IVA indicado, se usa el del producto.</p>
+            </form>
+        </field>
+    </record>
+
+    <record id="hg_pack_concept_form" model="ir.ui.view">
+        <field name="name">hg.pack.concept.form</field>
+        <field name="model">hg.pack.concept</field>
+        <field name="arch" type="xml">
+            <form string="Concepto fijo">
+                <group>
+                    <field name="product_tmpl_id" options="{'no_create': True}" domain="[('type', '=', 'service')]"/>
+                    <field name="quantity"/>
+                </group>
+                <group string="En el presupuesto">
+                    <group>
+                        <field name="quote_title" placeholder="Vacío: nombre del producto"/>
+                        <field name="quote_reference"/>
+                    </group>
+                    <group>
+                        <field name="amount"/>
+                        <field name="discount"/>
+                        <field name="tax_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                    <field name="quote_description" nolabel="1" colspan="2" placeholder="Descripción"/>
+                </group>
+                <p class="text-muted">El importe solo se aplica si el pack tiene «Precio cerrado». Sin IVA indicado, se usa el del producto.</p>
             </form>
         </field>
     </record>
@@ -38,6 +77,7 @@
                     <group>
                         <field name="description"
                                placeholder="Texto corto de la tarjeta del pack"/>
+                        <field name="fixed_price"/>
                     </group>
                     <separator string="Pasos (arrastra para ordenar)"/>
                     <field name="step_ids" nolabel="1">
@@ -45,17 +85,30 @@
                             <field name="sequence" widget="handle"/>
                             <field name="step_id"/>
                             <field name="products_summary"/>
+                            <field name="amount" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
+                            <field name="discount" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
+                            <field name="tax_id" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
                             <field name="line_ids" invisible="1"/>
                         </tree>
                     </field>
                     <separator string="Conceptos fijos (siempre incluidos, el cliente no los elige)"/>
                     <field name="concept_ids" nolabel="1">
-                        <tree editable="bottom">
+                        <tree>
                             <field name="sequence" widget="handle"/>
-                            <field name="product_tmpl_id" options="{'no_create': True}" domain="[('type', '=', 'service')]"/>
+                            <field name="product_tmpl_id"/>
                             <field name="quantity"/>
+                            <field name="amount" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
+                            <field name="discount" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
+                            <field name="tax_id" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
                         </tree>
                     </field>
+                    <group class="oe_subtotal_footer oe_right" attrs="{'invisible': [('fixed_price', '=', False)]}">
+                        <field name="currency_id" invisible="1"/>
+                        <field name="amount_untaxed"/>
+                        <field name="amount_tax"/>
+                        <field name="amount_total" class="oe_subtotal_footer_separator"/>
+                    </group>
+                    <div class="oe_clear"/>
                 </sheet>
             </form>
         </field>
@@ -69,6 +122,9 @@
                 <field name="sequence" widget="handle"/>
                 <field name="name" string="Pack"/>
                 <field name="description"/>
+                <field name="fixed_price"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="amount_total"/>
             </tree>
         </field>
     </record>

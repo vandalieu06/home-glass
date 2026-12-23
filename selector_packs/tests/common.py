@@ -1,4 +1,8 @@
-from odoo.tests import new_test_user
+import json
+
+from odoo.tests import HttpCase, new_test_user
+
+API = '/homeglass/selector/api'
 
 
 def create_pack(env, name='Pack de prueba'):
@@ -16,3 +20,35 @@ def create_pack(env, name='Pack de prueba'):
 
 def create_user(env, login, group):
     return new_test_user(env, login=login, password=login, groups=group)
+
+
+class SelectorCase(HttpCase):
+
+    def setUp(self):
+        super().setUp()
+        self.pack = create_pack(self.env)
+
+    def _api(self, action, headers=None, **params):
+        response = self.url_open(
+            API, data=json.dumps({'jsonrpc': '2.0', 'params': dict(params, action=action)}),
+            headers=dict({'Content-Type': 'application/json'}, **(headers or {})))
+        return response.json()['result']
+
+    def _choose(self, pack, index=0):
+        """Primer (index=0) o último (index=-1) producto y valores que la web ofrece en cada paso"""
+        selected, selections = {}, {}
+        for step in self._api('get_pack_categories', pack_id=pack.id):
+            product = self._api('get_category_products', pack_id=pack.id, category_key=step['key'])[index]
+            selected[step['key']] = product['base_product_id']
+            selections[str(product['base_product_id'])] = {
+                str(a['id']): a['values'][index]['id'] for a in product['attributes']}
+        return {'selected_product': selected, 'selections': selections}
+
+    def _create_lead(self, pack=None, choice=None, **contact):
+        pack = pack or self.pack
+        contact = dict({'name': 'Cliente Prueba', 'email': 'hg-test@example.com', 'phone': '612345678'}, **contact)
+        return self._api('create_lead', pack_id=pack.id, contact=contact, **(choice or self._choose(pack)))
+
+    def _order(self, result):
+        self.assertNotIn('error', result)
+        return self.env['sale.order'].browse(result['sale_order_id'])

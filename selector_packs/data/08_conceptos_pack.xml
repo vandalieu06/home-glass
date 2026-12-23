@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Importes de los packs de precio cerrado, sin IVA. Se editan en Ventas > Packs web y -u no los pisa.
+         En bases ya instaladas los carga una vez la migración 15.0.1.1.1.
+         Sin el plan contable español, el IVA queda vacío y se usa el del producto. -->
+    <data noupdate="1">
+        <!-- IVA sobre el total y no línea a línea: si no, Integral BASIC da 6.659,12 en vez de 6.659,11 -->
+        <record id="base.main_company" model="res.company">
+            <field name="tax_calculation_rounding_method">round_globally</field>
+        </record>
+
+        <record id="concepto_materiales_varios" model="product.template">
+            <field name="name">Materiales varios</field>
+            <field name="type">service</field>
+            <field name="list_price">0.00</field>
+        </record>
+        <record id="concepto_iluminacion_perimetral" model="product.template">
+            <field name="name">Iluminación perimetral</field>
+            <field name="type">service</field>
+            <field name="list_price">0.00</field>
+        </record>
+
+        <!-- BASIC: reforma y materiales al 10% (provisional, pendiente de la clienta). El azulejo va incluido en los materiales -->
+        <record id="pack_reforma_basic" model="hg.pack" forcecreate="0">
+            <field name="fixed_price" eval="True"/>
+        </record>
+        <record id="pack_reforma_basic_line_4" model="hg.pack.concept" forcecreate="0">
+            <field name="sequence">10</field>
+            <field name="amount">750.00</field>
+            <field name="tax_id" eval="ref('l10n_es.1_account_tax_template_s_iva10s', raise_if_not_found=False)"/>
+        </record>
+        <record id="pack_reforma_basic_materiales" model="hg.pack.concept" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_basic"/>
+            <field name="product_tmpl_id" ref="concepto_materiales_varios"/>
+            <field name="sequence">20</field>
+            <field name="amount">60.00</field>
+            <field name="tax_id" eval="ref('l10n_es.1_account_tax_template_s_iva10s', raise_if_not_found=False)"/>
+        </record>
+        <record id="pack_reforma_basic_step_plato" model="hg.pack.step" forcecreate="0">
+            <field name="amount">285.00</field>
+        </record>
+        <record id="pack_reforma_basic_step_mampara" model="hg.pack.step" forcecreate="0">
+            <field name="amount">399.00</field>
+        </record>
+
+        <!-- BASIC PLUS. El azulejo va incluido en los materiales -->
+        <record id="pack_reforma_basic_plus" model="hg.pack" forcecreate="0">
+            <field name="fixed_price" eval="True"/>
+        </record>
+        <record id="pack_reforma_basic_plus_line_5" model="hg.pack.concept" forcecreate="0">
+            <field name="sequence">10</field>
+            <field name="amount">865.00</field>
+        </record>
+        <record id="pack_reforma_basic_plus_materiales" model="hg.pack.concept" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_basic_plus"/>
+            <field name="product_tmpl_id" ref="concepto_materiales_varios"/>
+            <field name="sequence">20</field>
+            <field name="amount">110.00</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_plato" model="hg.pack.step" forcecreate="0">
+            <field name="amount">360.00</field>
+            <field name="discount">18</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_mampara" model="hg.pack.step" forcecreate="0">
+            <field name="amount">431.00</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_grifo" model="hg.pack.step" forcecreate="0">
+            <field name="amount">182.00</field>
+        </record>
+
+        <!-- Integral BASIC. El azulejo va incluido en los materiales -->
+        <record id="pack_reforma_integral_basic" model="hg.pack" forcecreate="0">
+            <field name="fixed_price" eval="True"/>
+        </record>
+        <record id="pack_reforma_integral_basic_line_7" model="hg.pack.concept" forcecreate="0">
+            <field name="sequence">10</field>
+            <field name="amount">2700.00</field>
+        </record>
+        <record id="pack_reforma_integral_basic_materiales" model="hg.pack.concept" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_integral_basic"/>
+            <field name="product_tmpl_id" ref="concepto_materiales_varios"/>
+            <field name="sequence">20</field>
+            <field name="amount">895.00</field>
+        </record>
+        <record id="pack_reforma_integral_basic_iluminacion" model="hg.pack.concept" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_integral_basic"/>
+            <field name="product_tmpl_id" ref="concepto_iluminacion_perimetral"/>
+            <field name="sequence">30</field>
+            <field name="amount">150.00</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_plato" model="hg.pack.step" forcecreate="0">
+            <field name="amount">325.00</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_mampara" model="hg.pack.step" forcecreate="0">
+            <field name="amount">480.50</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_mueble" model="hg.pack.step" forcecreate="0">
+            <field name="amount">418.00</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_grifo" model="hg.pack.step" forcecreate="0">
+            <field name="amount">245.90</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_sanitario" model="hg.pack.step" forcecreate="0">
+            <field name="amount">289.00</field>
+        </record>
+    </data>
+</odoo>

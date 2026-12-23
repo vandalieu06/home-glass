@@ -1,6 +1,6 @@
 # 03 — Precio fijo por conceptos, IVA y validación
 
-**Estado:** Confirmada
+**Estado:** Implementada
 
 ## Purpose
 Que cada pack cerrado cueste exactamente lo acordado, sin depender de lo que elija el cliente, y que la clienta pueda cambiar importes desde el backoffice.
@@ -64,3 +64,12 @@ IVA del 21% en todo, salvo Reforma y Materiales de **Basic**, al 10% (provisiona
 ## Acceptance criteria
 - Web, lead, pedido y PDF dan el mismo total.
 - Los importes se editan sin tocar código.
+
+## Notas de implementación
+- Los importes iniciales están en `data/08_conceptos_pack.xml`. La migración `15.0.1.1.1` carga ese mismo archivo en las bases ya instaladas, así que no se escriben dos veces.
+- **El azulejo es una línea a 0 €:** en las plantillas va incluido en «Materiales varios».
+- **El resumen de la web pide el total al servidor** (`validate_selections`): muestra base, IVA y total. En los packs cerrados desaparecen los precios por producto, previsto en la 06, porque ya no sumaban el total.
+- Cada línea del pedido lleva el color y la medida elegidos, y ese texto pasa a la factura.
+- El origen del precio «catálogo» se deja para la spec 07, la única que lo usa.
+- Un pack duplicado copia también sus importes. Un paso vacío no suma, aunque tenga importe.
+- Las líneas usan el IVA del concepto o, si está vacío, el del producto.

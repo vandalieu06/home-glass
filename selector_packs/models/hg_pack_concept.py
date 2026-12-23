@@ -3,6 +3,7 @@ from odoo import fields, models
 
 class HgPackConcept(models.Model):
     _name = 'hg.pack.concept'
+    _inherit = ['hg.quote.item']
     _description = 'Concepto siempre incluido en un pack'
     _order = 'sequence, id'
     _rec_name = 'product_tmpl_id'

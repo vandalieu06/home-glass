@@ -1,12 +1,13 @@
-# 06 — Precios en la web, y textos y desglose en el PDF
+# 06 — Precios en la web, y diseño y textos del presupuesto y la factura
 
 **Estado:** Confirmada
 
 ## Purpose
-Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos de las plantillas de la clienta y tenga su imagen de marca.
+Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos de las plantillas de la clienta y tenga su imagen de marca. La factura comparte ese diseño.
 
 ## Context
-- La web muestra el total sin IVA y sin avisar; el PDF, con IVA. Para el mismo Basic: 1.295,57 € y 1.567,64 €.
+- Desde la spec 03, el resumen de la web ya muestra base, IVA y total, y los packs cerrados no enseñan precios por producto. Falta el precio en las tarjetas.
+- La factura conserva las líneas del presupuesto, pero usa la plantilla estándar de Odoo.
 - El precio de las tarjetas está comentado en `views/templates.xml`.
 - El PDF no tiene descripciones, referencias, desglose de IVA ni condiciones, y usa `o.origin` (que incluye el nombre del cliente) como nombre del pack.
 - El total del PDF sale con el símbolo repetido («1.567,64 € €») y el comercial aparece como «Public user». Ambos se corrigen.
@@ -14,9 +15,7 @@ Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos 
 ## Proposed change
 **Web**
 1. Tarjeta: total con IVA en packs cerrados y «Desde X €» en Integral Premium.
-2. Pasos de un pack cerrado: sin precio por producto.
-3. Resumen: opciones elegidas y total, con «IVA incluido». En packs cerrados, sin importe por línea.
-4. Texto del IVA reducido bajo el total, en el resumen.
+2. Texto del IVA reducido bajo el total, en el resumen.
 
 **PDF**
 1. Datos de la empresa y del cliente, nombre del pack, número y fecha.
@@ -33,7 +32,14 @@ Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos 
 2. Verdes del logo como colores del documento: cabeceras de tabla y total. Se quitan el naranja y los grises actuales.
 3. Misma estructura que los originales (datos, conceptos, impuestos, importes y condiciones), con mejor espaciado, jerarquía y alineación de importes.
 4. Pie con los datos de la empresa y «Pág. X de Y».
-5. Antes de darlo por bueno, se enseña al usuario un PDF de Basic y otro de Integral Basic.
+5. Antes de darlo por bueno, se enseñan al usuario un presupuesto y una factura de Basic y de Integral Basic.
+
+**Factura**
+1. Mismo diseño que el presupuesto: cabecera, colores, tabla de conceptos, IVA por tipo, total y pie. Las piezas comunes se escriben una sola vez.
+2. Se aplica a las facturas y abonos de cliente, vengan o no de la web. Las de proveedor no cambian.
+3. Conserva lo propio de una factura: número, fecha, vencimiento, NIF del cliente, plazo, forma y referencia de pago, importe pendiente y factura rectificada.
+4. No lleva los textos de aceptación ni de financiación, que son del presupuesto.
+5. Una factura de anticipo muestra su única línea, y la final, todas las líneas menos lo ya cobrado.
 
 **Ajustes sobre las plantillas**
 
@@ -54,10 +60,11 @@ Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos 
 - **Aviso de protección de datos:** no se copia el de las plantillas, que cita una ley sustituida. Queda preparado el bloque para el texto que envíe la clienta.
 - **Basic y el texto del IVA reducido:** este pack ya lleva un 10% parcial. Se imprime igualmente, porque la clienta lo pide en todos.
 - **El PDF sigue la marca de los presupuestos originales, no los colores de `DESIGN.md`**, que se mantiene para la web. Se anota esta excepción en `DESIGN.md`.
+- **La factura hereda de la plantilla estándar** (`account.report_invoice_document`) en vez de sustituirla: así se conservan los datos legales y lo que añadan otros módulos, como el código QR.
 - El logo sale de la empresa en Odoo, para poder cambiarlo sin desarrollo.
 
 ## Affected files
-- `selector_packs/views/report_views.xml`, `views/templates.xml`
+- `selector_packs/views/report_views.xml`, `views/report_invoice.xml` (nuevo), `views/templates.xml`
 - `selector_packs/static/src/js/selector.js`, `static/src/css/selector.css`
 - `DESIGN.md`
 - `selector_packs/controller/main.py`, `data/08_conceptos_pack.xml`, `i18n/*.po`
@@ -68,7 +75,9 @@ Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos 
 3. Basic muestra dos tipos de IVA: 81,00 € al 10% y 143,64 € al 21%.
 4. PDF sin cortes de fila entre páginas en Integral Basic, que es el más largo.
 5. Sin cuenta bancaria configurada, el PDF se genera sin esa frase.
-6. Los presupuestos anteriores se siguen pudiendo imprimir.
+6. Los presupuestos y facturas anteriores se siguen pudiendo imprimir.
+7. Factura de Basic y de Integral Basic: mismas líneas, IVA y total que su presupuesto. También un anticipo del 50%, su factura final, un abono y una factura hecha a mano.
+8. Una factura de proveedor no cambia.
 
 ## Acceptance criteria
 - El cliente ve el mismo precio en todo el proceso y siempre sabe si lleva IVA.

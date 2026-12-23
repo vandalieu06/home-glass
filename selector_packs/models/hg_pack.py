@@ -14,6 +14,14 @@ class HgPack(models.Model):
     step_ids = fields.One2many('hg.pack.step', 'pack_id', string='Pasos', copy=True,
                                default=lambda self: self._default_step_ids())
     concept_ids = fields.One2many('hg.pack.concept', 'pack_id', string='Conceptos fijos', copy=True)
+    fixed_price = fields.Boolean(
+        'Precio cerrado',
+        help='El pack cuesta siempre lo mismo: la suma de los importes de sus conceptos y pasos. '
+             'Sin marcar, se suman los precios de los productos elegidos.')
+    currency_id = fields.Many2one('res.currency', string='Moneda', compute='_compute_currency_id')
+    amount_untaxed = fields.Monetary('Base', compute='_compute_amounts')
+    amount_tax = fields.Monetary('IVA total', compute='_compute_amounts')
+    amount_total = fields.Monetary('Total con IVA', compute='_compute_amounts')
 
     @api.model
     def _default_step_ids(self):
@@ -27,3 +35,59 @@ class HgPack(models.Model):
         default = dict(default or {})
         default.setdefault('name', _('%s (copia)') % self.name)
         return super().copy(default)
+
+    def _compute_currency_id(self):
+        self.currency_id = self.env.company.currency_id
+
+    @api.depends(
+        'fixed_price',
+        'step_ids.amount', 'step_ids.discount', 'step_ids.tax_id', 'step_ids.line_ids.product_tmpl_id',
+        'concept_ids.amount', 'concept_ids.discount', 'concept_ids.tax_id', 'concept_ids.quantity',
+        'concept_ids.product_tmpl_id',
+    )
+    def _compute_amounts(self):
+        for pack in self:
+            lines = []
+            if pack.fixed_price:
+                items = [(c, c.product_tmpl_id, c.quantity) for c in pack.concept_ids]
+                items += [(s, s._get_products()[:1], 1) for s in pack._get_visible_steps()]
+                lines = [{
+                    'quantity': quantity,
+                    'price_unit': item.amount,
+                    'discount': item.discount,
+                    'taxes': item._get_quote_taxes(product),
+                } for item, product, quantity in items]
+            totals = pack._get_quote_totals(lines)
+            pack.amount_untaxed = totals['amount_untaxed']
+            pack.amount_tax = totals['amount_tax']
+            pack.amount_total = totals['amount_total']
+
+    def _get_visible_steps(self):
+        """Pasos que salen en la web: los que tienen algún producto activo"""
+        return self.step_ids.filtered(lambda step: step._get_products())
+
+    def _get_quote_lines(self, choices):
+        """Líneas del presupuesto: conceptos fijos y, después, lo elegido en cada paso.
+        :param choices: lista de (hg.pack.step, product.product, product.attribute.value)
+        """
+        self.ensure_one()
+        lines = []
+        for concept in self.concept_ids:
+            # También si el servicio está archivado: sin su línea, el pack cambiaría de precio
+            variant = concept.product_tmpl_id.with_context(active_test=False).product_variant_ids[:1]
+            lines.append(concept._prepare_quote_line(variant, concept.quantity, self.fixed_price))
+        for step, variant, values in choices:
+            lines.append(step._prepare_quote_line(variant, 1, self.fixed_price, values))
+        return lines
+
+    def _get_quote_totals(self, lines):
+        """Base, IVA y total, con el mismo cálculo que el pedido de venta"""
+        currency = self.env.company.currency_id
+        untaxed = tax = 0.0
+        for line in lines:
+            result = line['taxes'].compute_all(
+                line['price_unit'] * (1 - line['discount'] / 100.0), currency, line['quantity'])
+            untaxed += currency.round(result['total_excluded'])
+            tax += sum(t['amount'] for t in result['taxes'])
+        untaxed, tax = currency.round(untaxed), currency.round(tax)
+        return {'amount_untaxed': untaxed, 'amount_tax': tax, 'amount_total': currency.round(untaxed + tax)}

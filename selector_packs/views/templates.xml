@@ -76,6 +76,7 @@
                      t-att-data-pack-id="pack.id"
                      t-att-data-pack-name="pack.name"
                      t-att-data-lang="request.env.context.get('lang')"
+                     t-att-data-fixed-price="pack.fixed_price and '1' or ''"
                      t-att-data-total-steps="total_steps">
                     <aside class="hg-stepper">
                         <div class="hg-stepper-header">
@@ -114,13 +115,12 @@
                     </t>
                 </div>
 
-                <!-- Mano de obra (no visible en selector, solo en resumen) -->
+                <!-- Conceptos fijos (no visibles en selector, solo en resumen) -->
                 <div id="hg-labour-data" style="display:none;">
                     <t t-foreach="labour_products" t-as="lp">
                         <span class="hg-labour-item"
                               t-att-data-name="lp['name']"
-                              t-att-data-price="lp['price']"
-                              t-att-data-base-product-id="lp['base_product_id']"/>
+                              t-att-data-price="lp['price']"/>
                     </t>
                 </div>
             </div>

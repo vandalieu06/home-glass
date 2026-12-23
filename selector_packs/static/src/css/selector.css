@@ -706,13 +706,6 @@
   cursor: not-allowed;
 }
 
-.hg-no-variants {
-  text-align: center;
-  padding: var(--mm-space-lg);
-  color: var(--mm-muted);
-  font-size: 14px;
-}
-
 /* ============================================
    PRESELECTED INFO (badge-success)
    ============================================ */
@@ -1114,4 +1107,14 @@
   .hg-content {
     padding: var(--mm-space-md);
   }
+}
+
+.hg-summary-total {
+    padding: 16px;
+    text-align: right;
+    line-height: 1.8;
+}
+
+.hg-summary-total strong {
+    font-size: 1.25rem;
 }

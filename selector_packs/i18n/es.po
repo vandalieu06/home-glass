@@ -189,11 +189,6 @@ msgid "<span class=\"hg-hero-badge\">Reforma de Baños</span>"
 msgstr ""
 
 #. module: selector_packs
-#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_template
-msgid "<span class=\"hg-no-variant\">Sin variantes</span>"
-msgstr ""
-
-#. module: selector_packs
 #: model_terms:ir.ui.view,arch_db:selector_packs.custom_homepage
 msgid ""
 "<span class=\"hg-stat-number\">1200+</span>\n"

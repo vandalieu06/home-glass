@@ -190,11 +190,6 @@ msgid "<span class=\"hg-hero-badge\">Reforma de Baños</span>"
 msgstr "<span class=\"hg-hero-badge\">Bathroom Renovations</span>"
 
 #. module: selector_packs
-#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_template
-msgid "<span class=\"hg-no-variant\">Sin variantes</span>"
-msgstr "<span class=\"hg-no-variant\">No variants</span>"
-
-#. module: selector_packs
 #: model_terms:ir.ui.view,arch_db:selector_packs.custom_homepage
 msgid ""
 "<span class=\"hg-stat-number\">1200+</span>\n"
@@ -1977,3 +1972,49 @@ msgstr "Tap"
 #: model:hg.step,name:selector_packs.step_sanitario
 msgid "Sanitario"
 msgstr "Toilet"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.concepto_materiales_varios
+msgid "Materiales varios"
+msgstr "Sundry materials"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.concepto_iluminacion_perimetral
+msgid "Iluminación perimetral"
+msgstr "Perimeter lighting"
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "Nombre y email son requeridos"
+msgstr "Name and email are required"
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "El pack no existe."
+msgstr "This pack does not exist."
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "Elige un producto en el paso «%s»."
+msgstr "Choose a product in step “%s”."
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "Elige una opción de «%(option)s» en «%(product)s»."
+msgstr "Choose an option for “%(option)s” in “%(product)s”."
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "Esa combinación de «%s» no está disponible."
+msgstr "This combination of “%s” is not available."
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "Este pack todavía no tiene productos."
+msgstr "This pack has no products yet."

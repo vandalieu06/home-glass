@@ -86,6 +86,12 @@
         alert(message);
     }
 
+    function formatPrice(value) {
+        return parseNumber(value).toLocaleString('es-ES', {
+            minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always',
+        }) + ' €';
+    }
+
     function showLoading(container, message = 'Cargando...') {
         if (container) {
             container.innerHTML = `<div class="hg-loading"><i class="fa fa-spinner fa-spin"></i> ${escapeHtml(message)}</div>`;
@@ -424,7 +430,7 @@
                     </div>
                     <div class="hg-product-info">
                         <h3>${escapeHtml(product.name)}</h3>
-                        <p class="hg-product-price">${parseNumber(product.price).toFixed(2)}€</p>
+                        ${state.fixed_price ? '' : `<p class="hg-product-price">${formatPrice(product.price)}</p>`}
                     </div>
                 </div>
 
@@ -432,7 +438,7 @@
 
                 <div class="hg-attributes">
                     ${attributes.length === 0 ?
-                        '<div class="hg-no-variants"><p>Este producto no tiene variantes configuradas.</p></div>' :
+                        '' :
                         renderAttributesCascade(productId, attributes, selection)
                     }
                 </div>
@@ -487,7 +493,7 @@
                         </div>
                         <div class="hg-product-info">
                             <h3>${escapeHtml(selectedProduct.name)}</h3>
-                            <p class="hg-product-price">${parseNumber(selectedProduct.price).toFixed(2)}€</p>
+                            ${state.fixed_price ? '' : `<p class="hg-product-price">${formatPrice(selectedProduct.price)}</p>`}
                         </div>
                     </div>
 
@@ -495,7 +501,7 @@
 
                     <div class="hg-attributes">
                         ${attributes.length === 0 ?
-                            '<div class="hg-no-variants"><p>Este producto no tiene variantes configuradas.</p></div>' :
+                            '' :
                             renderAttributesCascade(selectedId, attributes, selection)
                         }
                     </div>
@@ -531,7 +537,7 @@
                     </div>
                     <div class="hg-grid-info">
                         <h4>${escapeHtml(product.name)}</h4>
-                        <span class="hg-grid-price">${parseNumber(product.price).toFixed(2)}€</span>
+                        ${state.fixed_price ? '' : `<span class="hg-grid-price">${formatPrice(product.price)}</span>`}
                     </div>
                     ${isSelected ? '<div class="hg-grid-check"><i class="fa fa-check-circle"></i></div>' : ''}
                 </div>
@@ -627,23 +633,22 @@
     }
 
     function renderSummary(container) {
-        let totalPrice = 0;
+        const priceCell = price => state.fixed_price ? '' : `<td>${formatPrice(price)}</td>`;
         let labourRows = '';
         let categoryRows = '';
 
-        // Mano de obra (primera línea)
+        // Conceptos fijos (primeras líneas)
         (state.labour_products || []).forEach(lp => {
-            totalPrice += lp.price;
             labourRows += `
                 <tr>
-                    <td>Mano de obra</td>
+                    <td>Incluido</td>
                     <td>
                         <div class="d-flex align-items-center">
                             <span>${escapeHtml(lp.name)}</span>
                         </div>
                     </td>
-                    <td>Incluido</td>
-                    <td>${lp.price.toFixed(2)}€</td>
+                    <td></td>
+                    ${priceCell(lp.price)}
                 </tr>
             `;
         });
@@ -657,7 +662,7 @@
 
             const selection = state.selections[selectedProductId];
 
-            let variants = 'Sin variantes';
+            let variants = '';
             if (selection) {
                 const cached = productAttributesCache[step.key];
                 if (cached && Array.isArray(cached)) {
@@ -671,12 +676,10 @@
                                 if (value) parts.push(value.name);
                             }
                         }
-                        variants = parts.length ? parts.join(', ') : 'Seleccionado';
+                        variants = parts.join(', ');
                     }
                 }
             }
-
-            totalPrice += parseNumber(product.price);
 
             categoryRows += `
                 <tr>
@@ -691,7 +694,7 @@
                         </div>
                     </td>
                     <td>${variants}</td>
-                    <td>${parseNumber(product.price).toFixed(2)}€</td>
+                    ${priceCell(product.price)}
                 </tr>
             `;
         });
@@ -708,19 +711,14 @@
                                 <th>Categoría</th>
                                 <th>Producto</th>
                                 <th>Selección</th>
-                                <th>Precio</th>
+                                ${state.fixed_price ? '' : '<th>Precio</th>'}
                             </tr>
                         </thead>
                         <tbody>
                             ${labourRows}${categoryRows}
                         </tbody>
-                        <tfoot>
-                            <tr>
-                                <td colspan="3"><strong>Total estimado</strong></td>
-                                <td><strong>${totalPrice.toFixed(2)}€</strong></td>
-                            </tr>
-                        </tfoot>
                     </table>
+                    <div class="hg-summary-total" id="hg-summary-total">Calculando el total…</div>
                 </div>
 
                 <div class="hg-actions">
@@ -729,6 +727,34 @@
                 </div>
             </div>
         `;
+        loadSummaryTotal();
+    }
+
+    // El total lo calcula el servidor: es el mismo que saldrá en el presupuesto
+    function loadSummaryTotal() {
+        api('validate_selections', {
+            pack_id: state.pack_id,
+            selections: state.selections,
+            selected_product: state.selected_product,
+        })
+        .then(data => {
+            const container = document.getElementById('hg-summary-total');
+            if (!container) return;
+            if (!data || data.error) {
+                container.textContent = data?.error || 'No se ha podido calcular el total';
+                return;
+            }
+            container.innerHTML = `
+                <div>Base: ${formatPrice(data.amount_untaxed)}</div>
+                <div>IVA: ${formatPrice(data.amount_tax)}</div>
+                <div><strong>Total (IVA incluido): ${formatPrice(data.amount_total)}</strong></div>
+            `;
+        })
+        .catch(err => {
+            const container = document.getElementById('hg-summary-total');
+            if (container) container.textContent = 'No se ha podido calcular el total';
+            log('Error loading total', err);
+        });
     }
 
     function renderContactForm(container) {
@@ -1020,6 +1046,8 @@
             state.total_steps = totalSteps;
         }
 
+        state.fixed_price = Boolean(root.dataset.fixedPrice);
+
         // Productos y pasos, siempre desde el DOM: mandan los datos y el idioma del servidor, no lo guardado
         const productsContainer = document.getElementById('hg-products-data');
         if (productsContainer) {
@@ -1046,7 +1074,6 @@
             labourItems.forEach(item => {
                 labourList.push({
                     name: item.dataset.name,
-                    base_product_id: parseInt(item.dataset.baseProductId),
                     price: parseFloat(item.dataset.price) || 0,
                 });
             });
