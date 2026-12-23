@@ -231,6 +231,10 @@
   text-decoration: none;
 }
 
+.hg-btn .fa {
+  margin-right: 8px;
+}
+
 /* button-primary: black pill */
 .hg-btn-primary {
   background: var(--mm-primary);

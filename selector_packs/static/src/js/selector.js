@@ -37,6 +37,7 @@
         errors: {},
         lead_id: null,
         sale_order_id: null,
+        pdf_url: null,
         is_loading: false,
     };
 
@@ -128,6 +129,7 @@
             errors: {},
             lead_id: null,
             sale_order_id: null,
+            pdf_url: null,
             is_loading: false,
         };
         productAttributesCache = {};
@@ -783,9 +785,9 @@
                 <p>Nos pondremos en contacto contigo en breve.</p>
 
                 <div class="hg-success-actions">
-                    <button class="hg-btn hg-btn-secondary" onclick="downloadPresupuesto()">
+                    ${state.pdf_url ? `<button class="hg-btn hg-btn-secondary" onclick="downloadPresupuesto()">
                         <i class="fa fa-file-pdf-o"></i> Descargar Presupuesto PDF
-                    </button>
+                    </button>` : ''}
                     <button class="hg-btn hg-btn-primary" onclick="startNewSelection()">
                         Nueva selección
                     </button>
@@ -961,6 +963,7 @@
 
             state.lead_id = data.lead_id;
             state.sale_order_id = data.sale_order_id;
+            state.pdf_url = data.pdf_url;
             state.current_step = state.total_steps + 3;
             saveState();
             render();
@@ -979,8 +982,8 @@
     }
 
     function downloadPresupuesto() {
-        if (state.sale_order_id) {
-            window.open('/print/presupuesto/' + state.sale_order_id, '_blank');
+        if (state.pdf_url) {
+            window.open(state.pdf_url, '_blank');
         }
     }
 

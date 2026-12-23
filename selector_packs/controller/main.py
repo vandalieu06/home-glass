@@ -1,7 +1,7 @@
 from odoo import http
 from odoo.http import request
-from odoo.exceptions import UserError
-from odoo.tools import html_escape, plaintext2html
+from odoo.exceptions import AccessError
+from odoo.tools import consteq, email_normalize, html_escape, plaintext2html
 import json
 
 
@@ -313,6 +313,7 @@ class SelectorPacksController(http.Controller):
         return {
             'lead_id': lead.id,
             'sale_order_id': sale_order.id,
+            'pdf_url': f'/print/presupuesto/{sale_order.id}?access_token={sale_order._portal_ensure_token()}',
             'status': 'created',
         }
 
@@ -613,24 +614,32 @@ class SelectorPacksController(http.Controller):
         return order_map.get(attr_name, 999)
 
     def _create_or_get_partner(self, email, name, phone):
-        existing_partner = request.env['res.partner'].sudo().search([
-            ('email', '=', email)
-        ], limit=1)
+        """Reutiliza un contacto solo si coinciden email, nombre y teléfono; si no, crea otro.
+        El formulario es público: conocer el email de un cliente no debe permitir modificar
+        su ficha ni ver sus datos en el PDF."""
+        Partner = request.env['res.partner'].sudo()
+        email = (email or '').strip()
+        name = (name or '').strip()
+        phone = (phone or '').strip()
 
-        if existing_partner:
-            existing_partner.write({
-                'name': name,
-                'phone': phone,
-            })
-            return existing_partner
+        def name_key(value):
+            return ' '.join((value or '').split()).casefold()
 
-        partner = request.env['res.partner'].sudo().create({
+        def phone_key(value):
+            # Últimos 9 dígitos: '+34 612 345 678' y '612345678' son el mismo teléfono
+            return ''.join(c for c in (value or '') if c.isdigit())[-9:]
+
+        normalized = email_normalize(email)
+        if normalized:
+            for partner in Partner.search([('email_normalized', '=', normalized)]):
+                if name_key(partner.name) == name_key(name) and phone_key(partner.phone) == phone_key(phone):
+                    return partner
+
+        return Partner.create({
             'name': name,
             'email': email,
             'phone': phone,
         })
-
-        return partner
 
     def _resolve_variant(self, template, attribute_selections):
         """Resuelve product.product desde un template + selección de atributos"""
@@ -666,9 +675,10 @@ class SelectorPacksController(http.Controller):
     # ============================================
 
     @http.route('/print/presupuesto/<int:sale_order_id>', type='http', auth='public', methods=['GET'])
-    def print_presupuesto(self, sale_order_id):
-        order = request.env['sale.order'].sudo().browse(sale_order_id)
-        if not order.exists():
+    def print_presupuesto(self, sale_order_id, access_token=None, **kwargs):
+        order = request.env['sale.order'].sudo().browse(sale_order_id).exists()
+        # 404 también sin permiso, para no revelar qué presupuestos existen
+        if not order or not self._can_access_presupuesto(order, access_token):
             return request.not_found()
 
         report = request.env.ref('selector_packs.action_report_presupuesto').sudo()
@@ -680,6 +690,22 @@ class SelectorPacksController(http.Controller):
             ('Content-Disposition', f'attachment; filename="Presupuesto_{order.name}.pdf"'),
         ]
         return request.make_response(pdf_content, headers=pdfheaders)
+
+    def _can_access_presupuesto(self, order, access_token):
+        """Acceso con el token del pedido o como usuario interno con lectura sobre él"""
+        if access_token and order.access_token and consteq(order.access_token.encode(), access_token.encode()):
+            return True
+
+        user = request.env.user
+        if not user.has_group('base.group_user'):
+            return False
+        try:
+            user_order = order.with_user(user)
+            user_order.check_access_rights('read')
+            user_order.check_access_rule('read')
+        except AccessError:
+            return False
+        return True
 
     def _build_description(self, pack, selections, selected_product, contact_msg=''):
         description = f"<b>PRESUPUESTO - {html_escape(pack.name or '')}</b><br/><br/>"
