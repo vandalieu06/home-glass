@@ -1,5 +1,11 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_hg_step_user,hg.step user,model_hg_step,base.group_user,1,0,0,0
 access_hg_step_manager,hg.step sale manager,model_hg_step,sales_team.group_sale_manager,1,1,1,1
+access_hg_pack_user,hg.pack user,model_hg_pack,base.group_user,1,0,0,0
+access_hg_pack_manager,hg.pack sale manager,model_hg_pack,sales_team.group_sale_manager,1,1,1,1
 access_hg_pack_step_user,hg.pack.step user,model_hg_pack_step,base.group_user,1,0,0,0
 access_hg_pack_step_manager,hg.pack.step sale manager,model_hg_pack_step,sales_team.group_sale_manager,1,1,1,1
+access_hg_pack_line_user,hg.pack.line user,model_hg_pack_line,base.group_user,1,0,0,0
+access_hg_pack_line_manager,hg.pack.line sale manager,model_hg_pack_line,sales_team.group_sale_manager,1,1,1,1
+access_hg_pack_concept_user,hg.pack.concept user,model_hg_pack_concept,base.group_user,1,0,0,0
+access_hg_pack_concept_manager,hg.pack.concept sale manager,model_hg_pack_concept,sales_team.group_sale_manager,1,1,1,1

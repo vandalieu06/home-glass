@@ -10,7 +10,8 @@
 
   ```bash
   ./ctl.sh up | down | restart      # restart basta para cambios solo en Python
-  ./ctl.sh update selector_packs    # -u; varios: selector_packs,product_combo_pack
+  ./ctl.sh update selector_packs    # -u; varios separados por comas
+  ./ctl.sh test                     # pruebas de selector_packs, en una copia temporal de la BD
   ./ctl.sh logs | shell | psql | status
   ./ctl.sh backup                   # copia de la BD local
   ./ctl.sh restore [carpeta] --force  # recarga una copia: borra los cambios de la BD local
@@ -41,10 +42,10 @@
 - `selector_packs`: capa custom. Controller + vistas QWeb + datos + assets, y modelos en `models/`.
   - Controller único: `controller/main.py`. Web `/reformas/packs` y `/reformas/packs/<id>`; API JSON `/homeglass/selector/api` (POST, `csrf=False`) que despacha por `action` (`get_packs`, `get_pack_products`, `get_product_attributes`, `get_pack_categories`, `get_category_products`, `validate_selections`, `create_lead`); PDF `/print/presupuesto/<sale_order_id>`.
   - Todo va con `sudo()` y `auth='public'`: el portal es público y crea `crm.lead` + `sale.order` (no factura).
-  - Los pasos del selector se definen por pack: `hg.step` (tipos de paso), `hg.pack.step` (paso de un pack, con orden) y `pack.products.hg_pack_step_id`. Se editan en Ventas > Packs web. Una línea sin paso, o un paso vacío, no sale en la web.
+  - Los pasos del selector se definen por pack: `hg.pack` (el pack; no es un producto), `hg.step` (tipos de paso), `hg.pack.step` (paso de un pack, con orden), `hg.pack.line` (producto de un paso) y `hg.pack.concept` (servicio siempre incluido). Se editan en Ventas > Packs web. Un paso vacío no sale en la web.
   - Restricciones y preselecciones de atributos: `PACK_ALLOWED_VALUES` y `PACK_DEFAULT_VALUES` en el controller, por XML ID de pack, producto y valor. Cambiar un `id=` de `data/*.xml` rompe el comportamiento.
   - Nada debe depender de nombres de productos o atributos: están traducidos a 3 idiomas.
-- `product_combo_pack`: módulo vendorizado de Cybrosys (AGPL-3, v15.0.1.0.1). Define `product.template.is_pack`, `pack.products`, `pack_products_ids`. Evitar tocarlo; las personalizaciones van en `selector_packs`.
+- `product_combo_pack`: módulo externo de Cybrosys **en retirada**. `selector_packs` ya no lo usa (spec 1.1/09). Su carpeta sigue en el repo solo hasta desinstalarlo en producción; no añadir nada que dependa de él.
 - `DESIGN.md` es el sistema de diseño (MiniMax) que aplican tanto `website.css` como el reporte PDF QWeb. Leerlo antes de cambiar estilos.
 - i18n en `selector_packs/i18n/*.po` (es/ca/en); `translate_modules = ['all']` en `odoo.conf`.
 
@@ -52,7 +53,7 @@
 
 - Commits en conventional commits **sin scope** (`feat:`, `fix:`, `style:`, `chore:`) o con prefijo `[ADD]`/`[FIX]`; en español.
 - Docs y comentarios/plantillas en español.
-- Python: estilo Odoo 15, `from odoo import ...`, `_` para traducción, 4 espacios, sin tests ni linters configurados.
+- Python: estilo Odoo 15, `from odoo import ...`, `_` para traducción, 4 espacios, sin linters. Las pruebas están en `selector_packs/tests` (`./ctl.sh test` desde `server/`).
 
 ## Flujo specs-driven (obligatorio)
 

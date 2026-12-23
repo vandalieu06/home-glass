@@ -22,9 +22,8 @@ class SelectorPacksController(http.Controller):
 
     @http.route('/reformas/packs/<int:pack_id>', type='http', auth='public', website=True)
     def pack_selector(self, pack_id, **kwargs):
-        pack = request.env['product.template'].sudo().browse(pack_id)
-
-        if not pack.exists() or not pack.is_pack:
+        pack = self._get_pack(pack_id)
+        if not pack:
             return request.redirect('/reformas/packs')
 
         products = self._get_pack_products(pack_id)
@@ -54,26 +53,24 @@ class SelectorPacksController(http.Controller):
 
     PUBLIC_IMAGE_FIELDS = ('image_128', 'image_256', 'image_512', 'image_1024', 'image_1920')
 
+    @http.route('/homeglass/pack/<int:pack_id>/image/<string:field>', type='http', auth='public')
+    def pack_image(self, pack_id, field, **kwargs):
+        """Imagen de un pack publicado, visible sin login"""
+        return self._public_image(self._get_pack(pack_id), field, kwargs.get('unique'))
+
     @http.route('/homeglass/image/<int:product_tmpl_id>/<string:field>', type='http', auth='public')
     def selector_image(self, product_tmpl_id, field, **kwargs):
-        """Imagen de un pack o de un producto de pack, visible sin login.
+        """Imagen de un producto de algún pack, visible sin login.
         Sin website_sale el usuario público no puede leer product.template y /web/image
         devuelve el placeholder; aquí se sirve con sudo, solo para productos del selector."""
-        if field not in self.PUBLIC_IMAGE_FIELDS:
-            return request.not_found()
+        lines = request.env['hg.pack.line'].sudo().search([('product_tmpl_id', '=', product_tmpl_id)], limit=1)
+        return self._public_image(lines.product_tmpl_id, field, kwargs.get('unique'))
 
-        template = request.env['product.template'].sudo().browse(product_tmpl_id).exists()
-        if not template:
+    def _public_image(self, record, field, unique=None):
+        if not record or field not in self.PUBLIC_IMAGE_FIELDS:
             return request.not_found()
-        in_pack = template.is_pack or request.env['pack.products'].sudo().search_count([
-            ('base_product_id', '=', template.id)
-        ])
-        if not in_pack:
-            return request.not_found()
-
         return request.env['ir.http'].sudo()._content_image(
-            model='product.template', res_id=template.id, field=field,
-            unique=kwargs.get('unique'),
+            model=record._name, res_id=record.id, field=field, unique=unique,
         )
 
     # ============================================
@@ -131,9 +128,8 @@ class SelectorPacksController(http.Controller):
                 {
                     'id': p.id,
                     'name': p.name,
-                    'description': p.description_sale or '',
-                    'price': p.list_price,
-                    'image': f'/homeglass/image/{p.id}/image_1024',
+                    'description': p.description or '',
+                    'image': f'/homeglass/pack/{p.id}/image/image_1024',
                 }
                 for p in packs
             ]
@@ -247,7 +243,9 @@ class SelectorPacksController(http.Controller):
         if not contact.get('name') or not contact.get('email'):
             return {'error': 'Nombre y email son requeridos'}
 
-        pack = request.env['product.template'].sudo().browse(pack_id)
+        pack = self._get_pack(pack_id)
+        if not pack:
+            return {'error': 'El pack no existe'}
 
         partner = self._create_or_get_partner(
             contact.get('email'),
@@ -259,10 +257,11 @@ class SelectorPacksController(http.Controller):
         description = self._build_description(pack, selections, selected_product, contact_msg)
 
         lead = request.env['crm.lead'].sudo().create({
-            'name': f'Presupuesto {pack.name if pack.exists() else "Pack"} - {contact.get("name")}',
+            'name': f'Presupuesto {pack.name} - {contact.get("name")}',
             'partner_id': partner.id,
-            'email_from': contact.get('email'),
-            'phone': contact.get('phone'),
+            # Los de la ficha: Odoo copia al contacto el email y el teléfono del lead si difieren
+            'email_from': partner.email,
+            'phone': partner.phone,
             'description': description,
             'team_id': self._get_sales_team(),
             'user_id': request.env.ref('base.user_admin').id,
@@ -314,28 +313,29 @@ class SelectorPacksController(http.Controller):
     # ============================================
 
     def _get_web_packs(self):
-        return request.env['product.template'].sudo().search([
-            ('is_pack', '=', True),
-            ('type', '=', 'service'),
-        ], order='sequence, id')
+        return request.env['hg.pack'].sudo().search([])
+
+    def _get_pack(self, pack_id):
+        """Pack visible en la web, o vacío. pack_id puede venir del navegador"""
+        try:
+            pack_id = int(pack_id)
+        except (TypeError, ValueError):
+            pack_id = 0
+        return request.env['hg.pack'].sudo().search([('id', '=', pack_id)])
 
     def _get_xml_name(self, record):
         """Nombre del XML ID sin prefijo de módulo ('selector_packs.plato_nature' -> 'plato_nature')"""
         return (record.get_external_id().get(record.id) or '').split('.')[-1]
 
     def _get_labour_lines(self, pack_id):
-        """Líneas de mano de obra del pack con precio unitario y subtotal (precio * cantidad)"""
+        """Conceptos fijos del pack con precio unitario y subtotal (precio * cantidad)"""
         lines = []
-        labour_items = request.env['pack.products'].sudo().search([
-            ('product_tmpl_id', '=', pack_id),
-            ('is_labour', '=', True)
-        ])
-        for lp in labour_items:
-            template = lp.base_product_id
+        for concept in self._get_pack(pack_id).concept_ids:
+            template = concept.product_tmpl_id
             variant = template.product_variant_ids[:1]
             if not variant:
                 continue
-            quantity = lp.quantity or 1
+            quantity = concept.quantity
             unit_price = variant.lst_price or 0.0
             lines.append({
                 'name': template.name,
@@ -348,13 +348,8 @@ class SelectorPacksController(http.Controller):
         return lines
 
     def _get_pack_products(self, pack_id):
-        pack = request.env['product.template'].sudo().browse(pack_id)
-
-        if not pack.exists():
-            return []
-
-        # En el orden de los pasos del pack. Las líneas sin paso no se muestran en la web
-        pack_products = pack.hg_pack_step_ids.sorted(lambda s: (s.sequence, s.id)).mapped('line_ids')
+        pack = self._get_pack(pack_id)
+        pack_products = pack.step_ids.mapped('line_ids')
 
         pack_key = self._get_xml_name(pack)
 
@@ -366,7 +361,7 @@ class SelectorPacksController(http.Controller):
 
         products = []
         for pp in pack_products:
-            base_product = pp.base_product_id
+            base_product = pp.product_tmpl_id
 
             image_url = False
             if base_product.image_1024:
@@ -382,7 +377,7 @@ class SelectorPacksController(http.Controller):
                 'id': pp.id,
                 'name': base_product.name,
                 'base_product_id': base_product.id,
-                'category': str(pp.hg_pack_step_id.step_id.id),
+                'category': str(pp.pack_step_id.step_id.id),
                 'price': base_product.list_price or 0.0,
                 'image': image_url,
                 'is_preselected': is_preselected,
@@ -437,7 +432,7 @@ class SelectorPacksController(http.Controller):
     def _get_pack_config_values(self, config, pack_id, product):
         """Valores de atributo que la configuración da a un producto dentro de un pack"""
         values = request.env['product.attribute.value'].sudo()
-        pack = request.env['product.template'].sudo().browse(pack_id).exists()
+        pack = self._get_pack(pack_id)
         if not pack:
             return values
         names = config.get(self._get_xml_name(pack), {}).get(self._get_xml_name(product), [])
@@ -452,8 +447,8 @@ class SelectorPacksController(http.Controller):
         return values.filtered(lambda v: v in allowed) if allowed else values
 
     def _is_product_preselected(self, pack_id, product_tmpl_id):
-        pack = request.env['product.template'].sudo().browse(pack_id)
-        if not pack.exists():
+        pack = self._get_pack(pack_id)
+        if not pack:
             return False
 
         pack_key = self._get_xml_name(pack)

@@ -12,11 +12,11 @@ Que las opciones de cada pack sean las acordadas y que la clienta pueda crear o 
 - «Gris Cemento» y «Gris Antracita» se llaman «Gris Perla» y «Grafito» en el catálogo. Desde la spec 02 salen con el nombre del catálogo.
 
 ## Proposed change
-1. Dentro de cada paso, en **Packs web**, por cada producto (`pack.products`):
+1. Dentro de cada paso, en **Packs web**, por cada producto (`hg.pack.line`):
    - `hg_allowed_value_ids`: valores que se ofrecen. Si no se marca ninguno de un atributo, se ofrecen todos.
    - `hg_default_value_ids`: valores preseleccionados.
 2. `hg_pack_label` en el valor de atributo: nombre alternativo en packs cerrados (Gris Perla → «Gris Cemento», Grafito → «Gris Antracita»).
-3. `hg_published` en el pack, visible en la lista de «Packs web»: los nuevos y los duplicados empiezan sin publicar. La migración publica los 4 actuales.
+3. `is_published` en `hg.pack`, visible en la lista de «Packs web»: los nuevos y los duplicados empiezan sin publicar. La migración publica los 4 actuales.
 4. `hg_ask_text` en el producto: muestra un campo de texto cuyo contenido va al lead y al PDF.
 5. Se eliminan las restricciones y preselecciones del código, y la migración las carga como datos.
 6. Productos nuevos o ampliados:
@@ -42,8 +42,8 @@ Que las opciones de cada pack sean las acordadas y que la clienta pueda crear o 
 - Los acabados no permitidos de Sansa se restringen en el pack, no se borran del producto: pueden estar en presupuestos anteriores.
 
 ## Affected files
-- `selector_packs/models/product_attribute_value.py` (nuevo), `models/pack_products.py`, `models/product_template.py`
-- `selector_packs/controller/main.py`, `static/src/js/selector.js`, `views/product_pack_views.xml`
+- `selector_packs/models/product_attribute_value.py` y `product_template.py` (nuevos), `hg_pack.py`, `hg_pack_line.py`
+- `selector_packs/controller/main.py`, `static/src/js/selector.js`, `views/hg_pack_views.xml`
 - `selector_packs/data/05_productos_simples.xml`, `data/06_pack_reforma.xml`
 - `selector_packs/migrations/<versión>/post-migrate.py`
 

@@ -14,7 +14,7 @@ Que cada pack cerrado cueste exactamente lo acordado, sin depender de lo que eli
 El presupuesto se compone en **Packs web**, sin pantallas aparte:
 
 1. **En cada paso del pack** (`hg.pack.step`): texto y referencia para el PDF, importe sin IVA, descuento, IVA y origen del precio (`fijo` o `catalogo`, spec 07).
-2. **Conceptos fijos** (`hg.pack.concept`), que el cliente no elige: reforma, iluminación... Llevan los mismos campos, más un producto de servicio. Sustituyen a la lista «Mano de obra».
+2. **Conceptos fijos** (`hg.pack.concept`, creado en la spec 09), que el cliente no elige: reforma, iluminación... Se les añaden los mismos campos.
 3. **Casilla «Precio cerrado»** en el pack. Sin ella, se conserva el cálculo actual (suma de productos).
 4. Base, IVA y total calculados a la vista en el formulario.
 
@@ -22,7 +22,7 @@ El presupuesto se compone en **Packs web**, sin pantallas aparte:
 1. Un pack de precio cerrado genera una línea de pedido por concepto fijo y otra por paso, con su importe. En los pasos, el producto de la línea es la variante elegida, y la elección se añade al texto.
 2. `create_lead` rechaza productos que no sean del pack, valores no permitidos, combinaciones inexistentes y pasos sin completar. El precio se calcula siempre en el servidor.
 3. Se elimina el respaldo silencioso de `_resolve_variant` a la primera variante.
-4. La migración convierte la mano de obra actual en conceptos fijos.
+4. El pedido guarda de qué pack viene (`hg_pack_id`).
 
 **Importes (sin IVA)**
 
@@ -47,9 +47,9 @@ IVA del 21% en todo, salvo Reforma y Materiales de **Basic**, al 10% (provisiona
 - **Línea con la variante elegida:** conserva color y medida. El stock se trata como hasta ahora (1 unidad por línea).
 
 ## Affected files
-- `selector_packs/models/hg_pack_concept.py` (nuevo), `models/hg_pack_step.py`, `models/product_template.py`
+- `selector_packs/models/hg_pack.py`, `hg_pack_concept.py`, `hg_pack_step.py` y `sale_order.py` (nuevo)
 - `selector_packs/security/ir.model.access.csv`
-- `selector_packs/controller/main.py`, `views/product_pack_views.xml`
+- `selector_packs/controller/main.py`, `views/hg_pack_views.xml`
 - `selector_packs/data/06_pack_reforma.xml`, `data/08_conceptos_pack.xml` (nuevo)
 - `selector_packs/migrations/<versión>/post-migrate.py`, `__manifest__.py`
 

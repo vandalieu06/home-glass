@@ -1,19 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Los packs de la web se gestionan en «Packs web»: se oculta la pestaña del módulo de packs,
-         que no conoce los pasos y muestra un «Pack Price» mal calculado -->
-    <record id="product_template_pack_labour_view" model="ir.ui.view">
-        <field name="name">product.template.pack.web.hide</field>
-        <field name="model">product.template</field>
-        <field name="inherit_id" ref="product_combo_pack.product_template_inherit_pack"/>
-        <field name="arch" type="xml">
-            <xpath expr="//page[@name='product_pack']" position="attributes">
-                <attribute name="attrs">{'invisible': ['|', ('is_pack', '=', False), ('type', '=', 'service')]}</attribute>
-            </xpath>
-        </field>
-    </record>
-
     <!-- ========== PACKS WEB ========== -->
     <record id="hg_pack_step_form" model="ir.ui.view">
         <field name="name">hg.pack.step.form</field>
@@ -26,8 +13,8 @@
                 <separator string="Productos que se muestran para elegir"/>
                 <field name="line_ids" nolabel="1">
                     <tree editable="bottom">
-                        <field name="base_product_id" string="Producto" options="{'no_create': True}"
-                               domain="[('is_pack', '=', False), ('type', '!=', 'service')]"/>
+                        <field name="product_tmpl_id" options="{'no_create': True}"
+                               domain="[('type', '!=', 'service')]"/>
                     </tree>
                 </field>
                 <p class="text-muted">El cliente elige uno. Si el paso está vacío, no sale en la web.</p>
@@ -35,28 +22,25 @@
         </field>
     </record>
 
-    <record id="hg_web_pack_form" model="ir.ui.view">
-        <field name="name">product.template.web.pack.form</field>
-        <field name="model">product.template</field>
-        <field name="priority">90</field>
+    <record id="hg_pack_form" model="ir.ui.view">
+        <field name="name">hg.pack.form</field>
+        <field name="model">hg.pack</field>
         <field name="arch" type="xml">
             <form string="Pack web">
                 <sheet>
                     <widget name="web_ribbon" title="Archivado" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
                     <field name="active" invisible="1"/>
-                    <field name="is_pack" invisible="1"/>
-                    <field name="detailed_type" invisible="1"/>
                     <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
                     <div class="oe_title">
                         <label for="name" string="Nombre del pack"/>
                         <h1><field name="name" placeholder="Ej.: Reforma BASIC"/></h1>
                     </div>
                     <group>
-                        <field name="description_sale" string="Descripción en la web"
+                        <field name="description"
                                placeholder="Texto corto de la tarjeta del pack"/>
                     </group>
                     <separator string="Pasos (arrastra para ordenar)"/>
-                    <field name="hg_pack_step_ids" nolabel="1">
+                    <field name="step_ids" nolabel="1">
                         <tree decoration-muted="not line_ids">
                             <field name="sequence" widget="handle"/>
                             <field name="step_id"/>
@@ -64,13 +48,12 @@
                             <field name="line_ids" invisible="1"/>
                         </tree>
                     </field>
-                    <separator string="Mano de obra (siempre incluida, no se elige)"/>
-                    <field name="hg_labour_ids" nolabel="1" context="{'default_is_labour': True}">
+                    <separator string="Conceptos fijos (siempre incluidos, el cliente no los elige)"/>
+                    <field name="concept_ids" nolabel="1">
                         <tree editable="bottom">
-                            <field name="base_product_id" string="Servicio" options="{'no_create': True}"
-                                   domain="[('is_pack', '=', False), ('type', '=', 'service')]"/>
-                            <field name="quantity" string="Cantidad"/>
-                            <field name="is_labour" invisible="1"/>
+                            <field name="sequence" widget="handle"/>
+                            <field name="product_tmpl_id" options="{'no_create': True}" domain="[('type', '=', 'service')]"/>
+                            <field name="quantity"/>
                         </tree>
                     </field>
                 </sheet>
@@ -78,28 +61,22 @@
         </field>
     </record>
 
-    <record id="hg_web_pack_tree" model="ir.ui.view">
-        <field name="name">product.template.web.pack.tree</field>
-        <field name="model">product.template</field>
-        <field name="priority">90</field>
+    <record id="hg_pack_tree" model="ir.ui.view">
+        <field name="name">hg.pack.tree</field>
+        <field name="model">hg.pack</field>
         <field name="arch" type="xml">
-            <tree string="Packs web" default_order="sequence, id">
+            <tree string="Packs web">
                 <field name="sequence" widget="handle"/>
                 <field name="name" string="Pack"/>
-                <field name="description_sale" string="Descripción en la web"/>
+                <field name="description"/>
             </tree>
         </field>
     </record>
 
-    <record id="hg_web_pack_action" model="ir.actions.act_window">
+    <record id="hg_pack_action" model="ir.actions.act_window">
         <field name="name">Packs web</field>
-        <field name="res_model">product.template</field>
+        <field name="res_model">hg.pack</field>
         <field name="view_mode">tree,form</field>
-        <field name="domain">[('is_pack', '=', True), ('type', '=', 'service')]</field>
-        <field name="context">{'default_is_pack': True, 'default_detailed_type': 'service', 'default_list_price': 0, 'hg_web_pack': True}</field>
-        <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('hg_web_pack_tree')}),
-            (0, 0, {'view_mode': 'form', 'view_id': ref('hg_web_pack_form')})]"/>
     </record>
 
     <record id="hg_step_tree" model="ir.ui.view">
@@ -126,7 +103,7 @@
 
     <menuitem id="hg_web_pack_menu" name="Packs web" parent="sale.sale_menu_root" sequence="3"
               groups="sales_team.group_sale_manager"/>
-    <menuitem id="hg_web_pack_menu_packs" name="Packs" parent="hg_web_pack_menu" action="hg_web_pack_action" sequence="1"/>
+    <menuitem id="hg_web_pack_menu_packs" name="Packs" parent="hg_web_pack_menu" action="hg_pack_action" sequence="1"/>
     <menuitem id="hg_web_pack_menu_steps" name="Tipos de paso" parent="hg_web_pack_menu" action="hg_step_action" sequence="2"/>
 
 </odoo>

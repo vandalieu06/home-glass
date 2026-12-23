@@ -388,12 +388,12 @@ msgid "Calidad"
 msgstr "Quality"
 
 #. module: selector_packs
-#: model:product.template,description_sale:selector_packs.pack_reforma_basic
+#: model:hg.pack,description:selector_packs.pack_reforma_basic
 msgid "Cambio de bañera por plato de ducha - Modelo básico"
 msgstr "Bathtub to shower tray conversion - Basic model"
 
 #. module: selector_packs
-#: model:product.template,description_sale:selector_packs.pack_reforma_basic_plus
+#: model:hg.pack,description:selector_packs.pack_reforma_basic_plus
 msgid "Cambio de bañera por plato de ducha con grifo"
 msgstr "Bathtub to shower tray conversion with tap"
 
@@ -1468,12 +1468,12 @@ msgid "Referencia:"
 msgstr "Reference:"
 
 #. module: selector_packs
-#: model:product.template,name:selector_packs.pack_reforma_basic
+#: model:hg.pack,name:selector_packs.pack_reforma_basic
 msgid "Reforma BASIC"
 msgstr "BASIC Renovation"
 
 #. module: selector_packs
-#: model:product.template,name:selector_packs.pack_reforma_basic_plus
+#: model:hg.pack,name:selector_packs.pack_reforma_basic_plus
 msgid "Reforma BASIC PLUS"
 msgstr "BASIC PLUS Renovation"
 
@@ -1493,22 +1493,22 @@ msgid "Reforma Integral"
 msgstr "Full Renovation"
 
 #. module: selector_packs
-#: model:product.template,name:selector_packs.pack_reforma_integral_basic
+#: model:hg.pack,name:selector_packs.pack_reforma_integral_basic
 msgid "Reforma Integral BASIC"
 msgstr "Full BASIC Renovation"
 
 #. module: selector_packs
-#: model:product.template,name:selector_packs.pack_reforma_integral_premium
+#: model:hg.pack,name:selector_packs.pack_reforma_integral_premium
 msgid "Reforma Integral PREMIUM"
 msgstr "Full PREMIUM Renovation"
 
 #. module: selector_packs
-#: model:product.template,description_sale:selector_packs.pack_reforma_integral_basic
+#: model:hg.pack,description:selector_packs.pack_reforma_integral_basic
 msgid "Reforma de baño integral hasta 5m2"
 msgstr "Full bathroom renovation up to 5m2"
 
 #. module: selector_packs
-#: model:product.template,description_sale:selector_packs.pack_reforma_integral_premium
+#: model:hg.pack,description:selector_packs.pack_reforma_integral_premium
 msgid "Reforma integral con todos los materiales a elegir"
 msgstr "Full renovation with all materials to choose from"
 
@@ -1876,10 +1876,6 @@ msgstr ""
 #: model:product.template,uom_name:selector_packs.mueble_wave
 #: model:product.template,uom_name:selector_packs.mueble_win
 #: model:product.template,uom_name:selector_packs.mueble_win_1c2p
-#: model:product.template,uom_name:selector_packs.pack_reforma_basic
-#: model:product.template,uom_name:selector_packs.pack_reforma_basic_plus
-#: model:product.template,uom_name:selector_packs.pack_reforma_integral_basic
-#: model:product.template,uom_name:selector_packs.pack_reforma_integral_premium
 #: model:product.template,uom_name:selector_packs.plato_hermes
 #: model:product.template,uom_name:selector_packs.plato_marco
 #: model:product.template,uom_name:selector_packs.plato_nature

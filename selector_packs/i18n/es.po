@@ -370,12 +370,12 @@ msgid "Calidad"
 msgstr ""
 
 #. module: selector_packs
-#: model:product.template,description_sale:selector_packs.pack_reforma_basic
+#: model:hg.pack,description:selector_packs.pack_reforma_basic
 msgid "Cambio de bañera por plato de ducha - Modelo básico"
 msgstr ""
 
 #. module: selector_packs
-#: model:product.template,description_sale:selector_packs.pack_reforma_basic_plus
+#: model:hg.pack,description:selector_packs.pack_reforma_basic_plus
 msgid "Cambio de bañera por plato de ducha con grifo"
 msgstr ""
 
@@ -1420,12 +1420,12 @@ msgid "Referencia:"
 msgstr ""
 
 #. module: selector_packs
-#: model:product.template,name:selector_packs.pack_reforma_basic
+#: model:hg.pack,name:selector_packs.pack_reforma_basic
 msgid "Reforma BASIC"
 msgstr ""
 
 #. module: selector_packs
-#: model:product.template,name:selector_packs.pack_reforma_basic_plus
+#: model:hg.pack,name:selector_packs.pack_reforma_basic_plus
 msgid "Reforma BASIC PLUS"
 msgstr ""
 
@@ -1445,22 +1445,22 @@ msgid "Reforma Integral"
 msgstr ""
 
 #. module: selector_packs
-#: model:product.template,name:selector_packs.pack_reforma_integral_basic
+#: model:hg.pack,name:selector_packs.pack_reforma_integral_basic
 msgid "Reforma Integral BASIC"
 msgstr ""
 
 #. module: selector_packs
-#: model:product.template,name:selector_packs.pack_reforma_integral_premium
+#: model:hg.pack,name:selector_packs.pack_reforma_integral_premium
 msgid "Reforma Integral PREMIUM"
 msgstr ""
 
 #. module: selector_packs
-#: model:product.template,description_sale:selector_packs.pack_reforma_integral_basic
+#: model:hg.pack,description:selector_packs.pack_reforma_integral_basic
 msgid "Reforma de baño integral hasta 5m2"
 msgstr ""
 
 #. module: selector_packs
-#: model:product.template,description_sale:selector_packs.pack_reforma_integral_premium
+#: model:hg.pack,description:selector_packs.pack_reforma_integral_premium
 msgid "Reforma integral con todos los materiales a elegir"
 msgstr ""
 
@@ -1815,10 +1815,6 @@ msgstr ""
 #: model:product.template,uom_name:selector_packs.mueble_wave
 #: model:product.template,uom_name:selector_packs.mueble_win
 #: model:product.template,uom_name:selector_packs.mueble_win_1c2p
-#: model:product.template,uom_name:selector_packs.pack_reforma_basic
-#: model:product.template,uom_name:selector_packs.pack_reforma_basic_plus
-#: model:product.template,uom_name:selector_packs.pack_reforma_integral_basic
-#: model:product.template,uom_name:selector_packs.pack_reforma_integral_premium
 #: model:product.template,uom_name:selector_packs.plato_hermes
 #: model:product.template,uom_name:selector_packs.plato_marco
 #: model:product.template,uom_name:selector_packs.plato_nature

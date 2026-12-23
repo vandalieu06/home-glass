@@ -7,20 +7,20 @@ class HgPackStep(models.Model):
     _order = 'sequence, id'
     _rec_name = 'step_id'
 
-    pack_id = fields.Many2one('product.template', string='Pack', required=True, index=True, ondelete='cascade')
+    pack_id = fields.Many2one('hg.pack', string='Pack', required=True, index=True, ondelete='cascade')
     step_id = fields.Many2one('hg.step', string='Paso', required=True, ondelete='restrict')
     sequence = fields.Integer('Orden', default=100)
-    line_ids = fields.One2many('pack.products', 'hg_pack_step_id', string='Productos')
+    line_ids = fields.One2many('hg.pack.line', 'pack_step_id', string='Productos', copy=True)
     products_summary = fields.Char('Productos que se muestran', compute='_compute_products_summary')
 
     _sql_constraints = [
         ('pack_step_uniq', 'unique(pack_id, step_id)', 'Este pack ya tiene ese paso.'),
     ]
 
-    @api.depends('line_ids.base_product_id.name')
+    @api.depends('line_ids.product_tmpl_id.name')
     def _compute_products_summary(self):
         for step in self:
-            names = step.line_ids.mapped('base_product_id.name')
+            names = step.line_ids.mapped('product_tmpl_id.name')
             if not names:
                 step.products_summary = _('Vacío: no sale en la web')
             elif len(names) <= 4:
