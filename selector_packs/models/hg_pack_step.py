@@ -31,7 +31,11 @@ class HgPackStep(models.Model):
                 raise ValidationError(_('El paso «%s» está incluido en un concepto de otro pack.', step.step_id.name))
 
     def _get_products(self):
-        return self.line_ids.product_tmpl_id.filtered('active')
+        return self._get_lines().product_tmpl_id
+
+    def _get_lines(self):
+        """Productos que salen en la web, en el orden de los pasos"""
+        return self.line_ids.filtered('product_tmpl_id.active')
 
     @api.depends('line_ids.product_tmpl_id.name')
     def _compute_products_summary(self):

@@ -545,11 +545,6 @@ msgid "Grafito"
 msgstr "Graphite"
 
 #. module: selector_packs
-#: model:product.template,name:selector_packs.grifo_kappa
-msgid "Grifo KAPPA - Columna Ducha"
-msgstr "KAPPA Tap - Shower Column"
-
-#. module: selector_packs
 #: model:product.template,name:selector_packs.grifo_star
 msgid "Grifo STAR - Conjunto Ducha"
 msgstr "STAR Tap - Shower Set"
@@ -608,11 +603,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:selector_packs.custom_footer
 msgid "Inicio"
 msgstr "Home"
-
-#. module: selector_packs
-#: model:product.template,name:selector_packs.inodoro_sanitario
-msgid "Inodoro Sanitario"
-msgstr "Sanitary Toilet"
 
 #. module: selector_packs
 #: model_terms:product.template,description:selector_packs.inodoro_sanitario
@@ -2024,3 +2014,71 @@ msgstr "This pack has no products yet."
 #, python-format
 msgid "Incluye: %s"
 msgstr "Includes: %s"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.grifo_kappa
+msgid "Columna KAPPA cuadrada con mango cuadrado"
+msgstr "KAPPA square column with square handset"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.grifo_kappa_micro
+msgid "Columna KAPPA cuadrada con mango micro"
+msgstr "KAPPA square column with micro handset"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.grifo_kappa_redonda
+msgid "Columna KAPPA redonda con mango redondo"
+msgstr "KAPPA round column with round handset"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.inodoro_sanitario
+msgid "Inodoro Dessin"
+msgstr "Dessin toilet"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.azulejo_a_elegir
+msgid "Azulejo a elegir por la propiedad (máx. 25 €/m²)"
+msgstr "Tiles to be chosen by the owner (max. 25 €/m²)"
+
+#. module: selector_packs
+#: model:product.attribute,name:selector_packs.attr_duchon_star
+msgid "Duchón"
+msgstr "Shower head"
+
+#. module: selector_packs
+#: model:product.attribute,name:selector_packs.attr_mango_star
+msgid "Mango"
+msgstr "Handset"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_duchon_star_cuadrado
+#: model:product.attribute.value,name:selector_packs.attr_mango_star_cuadrado
+msgid "Cuadrado"
+msgstr "Square"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_duchon_star_circular
+#: model:product.attribute.value,name:selector_packs.attr_mango_star_circular
+msgid "Circular"
+msgstr "Round"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_mango_star_microfono
+msgid "Micrófono"
+msgstr "Microphone"
+
+#. module: selector_packs
+#: model:product.attribute.value,hg_pack_label:selector_packs.attr_color_plato_gris_perla
+msgid "Gris Cemento"
+msgstr "Cement Grey"
+
+#. module: selector_packs
+#: model:product.attribute.value,hg_pack_label:selector_packs.attr_color_plato_grafito
+msgid "Gris Antracita"
+msgstr "Anthracite Grey"
+
+#. module: selector_packs
+#: model:hg.pack.line,info_text:selector_packs.pack_reforma_basic_plus_line_2
+#: model:hg.pack.line,info_text:selector_packs.pack_reforma_integral_basic_line_6
+msgid "No tienes que elegirlo ahora: lo veremos contigo cuando te contactemos."
+msgstr "You don't need to choose now: we will go through it with you when we contact you."

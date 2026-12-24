@@ -27,9 +27,9 @@ class HgQuoteItem(models.AbstractModel):
         self.ensure_one()
         return self.tax_id or product.taxes_id.filtered(lambda t: t.company_id == self.env.company)
 
-    def _get_choice_text(self, variant, values, with_product=True):
+    def _get_choice_text(self, variant, values, fixed_price, with_product=True):
         """'Plato Nature. Color: Blanco, Largo: 160'"""
-        options = ', '.join(f'{v.attribute_id.name}: {v.name}' for v in values)
+        options = ', '.join(f'{v.attribute_id.name}: {v._get_pack_name(fixed_price)}' for v in values)
         return '. '.join(filter(None, [with_product and variant.product_tmpl_id.name, options]))
 
     def _prepare_quote_line(self, variant, quantity, fixed_price, values=None, included=None):
@@ -41,13 +41,14 @@ class HgQuoteItem(models.AbstractModel):
         name = self.quote_title or variant.product_tmpl_id.name
         detail = ''
         if values is not None:
-            detail = self._get_choice_text(variant, values, with_product=bool(self.quote_title))
+            detail = self._get_choice_text(variant, values, fixed_price, with_product=bool(self.quote_title))
         elif included:
             detail = _('Incluye: %s', '; '.join(included))
         if self.quote_reference:
             name = f'{name} ({self.quote_reference})'
         return {
             'product': variant,
+            'detail': detail,
             'name': '\n'.join(filter(None, [name, detail, self.quote_description])),
             'quantity': quantity,
             'price_unit': self.amount if fixed_price else variant.lst_price,

@@ -423,11 +423,11 @@
                 </div>
 
                 <div class="hg-product-card">
-                    <div class="hg-product-image">
-                        <img src="${product.image || DEFAULT_PLACEHOLDER}"
+                    ${product.image ? `<div class="hg-product-image">
+                        <img src="${product.image}"
                              alt="${escapeHtml(product.name)}"
                              onerror="this.src='${DEFAULT_PLACEHOLDER}'"/>
-                    </div>
+                    </div>` : ''}
                     <div class="hg-product-info">
                         <h3>${escapeHtml(product.name)}</h3>
                         ${state.fixed_price ? '' : `<p class="hg-product-price">${formatPrice(product.price)}</p>`}
@@ -436,12 +436,9 @@
 
                 ${isPreselected ? renderPreselectedInfo(product, product) : ''}
 
-                <div class="hg-attributes">
-                    ${attributes.length === 0 ?
-                        '' :
-                        renderAttributesCascade(productId, attributes, selection)
-                    }
-                </div>
+                ${attributes.length ? `<div class="hg-attributes">${renderAttributesCascade(productId, attributes, selection)}</div>` : ''}
+
+                ${renderInfoText(product)}
 
                 <div class="hg-actions">
                     <button class="hg-btn hg-btn-secondary" onclick="prevStep()">Atrás</button>
@@ -486,11 +483,11 @@
                     </div>
 
                     <div class="hg-product-card">
-                        <div class="hg-product-image">
-                            <img src="${selectedProduct.image || DEFAULT_PLACEHOLDER}"
+                        ${selectedProduct.image ? `<div class="hg-product-image">
+                        <img src="${selectedProduct.image}"
                                  alt="${escapeHtml(selectedProduct.name)}"
                                  onerror="this.src='${DEFAULT_PLACEHOLDER}'"/>
-                        </div>
+                    </div>` : ''}
                         <div class="hg-product-info">
                             <h3>${escapeHtml(selectedProduct.name)}</h3>
                             ${state.fixed_price ? '' : `<p class="hg-product-price">${formatPrice(selectedProduct.price)}</p>`}
@@ -499,12 +496,9 @@
 
                     ${selectedProduct.is_preselected ? renderPreselectedInfo(selectedProduct, selectedProduct) : ''}
 
-                    <div class="hg-attributes">
-                        ${attributes.length === 0 ?
-                            '' :
-                            renderAttributesCascade(selectedId, attributes, selection)
-                        }
-                    </div>
+                    ${attributes.length ? `<div class="hg-attributes">${renderAttributesCascade(selectedId, attributes, selection)}</div>` : ''}
+
+                    ${renderInfoText(selectedProduct)}
 
                     <div class="hg-actions">
                         <button class="hg-btn hg-btn-secondary" onclick="prevStep()">Atrás</button>
@@ -632,6 +626,12 @@
         `;
     }
 
+    // Aviso del pack sobre el producto; por ejemplo, que se elegirá más adelante
+    function renderInfoText(product) {
+        if (!product.info_text) return '';
+        return `<div class="hg-info-text"><i class="fa fa-info-circle"></i><span>${escapeHtml(product.info_text)}</span></div>`;
+    }
+
     function renderSummary(container) {
         const priceCell = price => state.fixed_price ? '' : `<td>${formatPrice(price)}</td>`;
         let labourRows = '';
@@ -673,7 +673,7 @@
                             const valueId = selection[attr.id];
                             if (valueId) {
                                 const value = attr.values.find(v => v.id === valueId);
-                                if (value) parts.push(value.name);
+                                if (value) parts.push(escapeHtml(value.name));
                             }
                         }
                         variants = parts.join(', ');
@@ -1060,7 +1060,6 @@
                     price: parseFloat(item.dataset.price) || 0,
                     image: item.dataset.image || '',
                     category: item.dataset.category || '',
-                    is_preselected: item.dataset.preselected === 'true',
                 });
             });
             state.products = flatProducts;

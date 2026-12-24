@@ -48,7 +48,7 @@
         </record>
         <record id="pack_reforma_basic_line_2" model="hg.pack.line" forcecreate="0">
             <field name="pack_step_id" ref="pack_reforma_basic_step_azulejo"/>
-            <field name="product_tmpl_id" ref="azulejo_30x60_brillo"/>
+            <field name="product_tmpl_id" ref="revestimiento_30x90_brillo"/>
         </record>
         <record id="pack_reforma_basic_line_3" model="hg.pack.line" forcecreate="0">
             <field name="pack_step_id" ref="pack_reforma_basic_step_mampara"/>
@@ -60,7 +60,7 @@
         </record>
         <record id="pack_reforma_basic_line_5" model="hg.pack.line" forcecreate="0">
             <field name="pack_step_id" ref="pack_reforma_basic_step_azulejo"/>
-            <field name="product_tmpl_id" ref="azulejo_30x60_mate"/>
+            <field name="product_tmpl_id" ref="revestimiento_30x90_mate"/>
         </record>
 
         <!-- Reforma BASIC PLUS -->
@@ -104,10 +104,6 @@
         <record id="pack_reforma_basic_plus_line_1" model="hg.pack.line" forcecreate="0">
             <field name="pack_step_id" ref="pack_reforma_basic_plus_step_plato"/>
             <field name="product_tmpl_id" ref="plato_nature"/>
-        </record>
-        <record id="pack_reforma_basic_plus_line_2" model="hg.pack.line" forcecreate="0">
-            <field name="pack_step_id" ref="pack_reforma_basic_plus_step_azulejo"/>
-            <field name="product_tmpl_id" ref="azulejo_30x60_brillo"/>
         </record>
         <record id="pack_reforma_basic_plus_line_3" model="hg.pack.line" forcecreate="0">
             <field name="pack_step_id" ref="pack_reforma_basic_plus_step_mampara"/>
@@ -179,10 +175,6 @@
         <record id="pack_reforma_integral_basic_line_5" model="hg.pack.line" forcecreate="0">
             <field name="pack_step_id" ref="pack_reforma_integral_basic_step_sanitario"/>
             <field name="product_tmpl_id" ref="inodoro_sanitario"/>
-        </record>
-        <record id="pack_reforma_integral_basic_line_6" model="hg.pack.line" forcecreate="0">
-            <field name="pack_step_id" ref="pack_reforma_integral_basic_step_azulejo"/>
-            <field name="product_tmpl_id" ref="azulejo_30x60_brillo"/>
         </record>
         <record id="pack_reforma_integral_basic_line_7" model="hg.pack.concept" forcecreate="0">
             <field name="pack_id" ref="pack_reforma_integral_basic"/>

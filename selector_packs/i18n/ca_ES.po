@@ -545,11 +545,6 @@ msgid "Grafito"
 msgstr "Grafit"
 
 #. module: selector_packs
-#: model:product.template,name:selector_packs.grifo_kappa
-msgid "Grifo KAPPA - Columna Ducha"
-msgstr "Aixeta KAPPA - Columna Dutxa"
-
-#. module: selector_packs
 #: model:product.template,name:selector_packs.grifo_star
 msgid "Grifo STAR - Conjunto Ducha"
 msgstr "Aixeta STAR - Conjunt Dutxa"
@@ -608,11 +603,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:selector_packs.custom_footer
 msgid "Inicio"
 msgstr "Inici"
-
-#. module: selector_packs
-#: model:product.template,name:selector_packs.inodoro_sanitario
-msgid "Inodoro Sanitario"
-msgstr "Inodor Sanitari"
 
 #. module: selector_packs
 #: model_terms:product.template,description:selector_packs.inodoro_sanitario
@@ -2026,3 +2016,71 @@ msgstr "Aquest pack encara no té productes."
 #, python-format
 msgid "Incluye: %s"
 msgstr "Inclou: %s"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.grifo_kappa
+msgid "Columna KAPPA cuadrada con mango cuadrado"
+msgstr "Columna KAPPA quadrada amb mànec quadrat"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.grifo_kappa_micro
+msgid "Columna KAPPA cuadrada con mango micro"
+msgstr "Columna KAPPA quadrada amb mànec micro"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.grifo_kappa_redonda
+msgid "Columna KAPPA redonda con mango redondo"
+msgstr "Columna KAPPA rodona amb mànec rodó"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.inodoro_sanitario
+msgid "Inodoro Dessin"
+msgstr "Inodor Dessin"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.azulejo_a_elegir
+msgid "Azulejo a elegir por la propiedad (máx. 25 €/m²)"
+msgstr "Rajola a triar per la propietat (màx. 25 €/m²)"
+
+#. module: selector_packs
+#: model:product.attribute,name:selector_packs.attr_duchon_star
+msgid "Duchón"
+msgstr "Ruixador"
+
+#. module: selector_packs
+#: model:product.attribute,name:selector_packs.attr_mango_star
+msgid "Mango"
+msgstr "Mànec"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_duchon_star_cuadrado
+#: model:product.attribute.value,name:selector_packs.attr_mango_star_cuadrado
+msgid "Cuadrado"
+msgstr "Quadrat"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_duchon_star_circular
+#: model:product.attribute.value,name:selector_packs.attr_mango_star_circular
+msgid "Circular"
+msgstr "Circular"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_mango_star_microfono
+msgid "Micrófono"
+msgstr "Micròfon"
+
+#. module: selector_packs
+#: model:product.attribute.value,hg_pack_label:selector_packs.attr_color_plato_gris_perla
+msgid "Gris Cemento"
+msgstr "Gris Ciment"
+
+#. module: selector_packs
+#: model:product.attribute.value,hg_pack_label:selector_packs.attr_color_plato_grafito
+msgid "Gris Antracita"
+msgstr "Gris Antracita"
+
+#. module: selector_packs
+#: model:hg.pack.line,info_text:selector_packs.pack_reforma_basic_plus_line_2
+#: model:hg.pack.line,info_text:selector_packs.pack_reforma_integral_basic_line_6
+msgid "No tienes que elegirlo ahora: lo veremos contigo cuando te contactemos."
+msgstr "No cal que el triïs ara: ho veurem amb tu quan et contactem."

@@ -11,6 +11,8 @@ class HgPack(models.Model):
     description = fields.Text('Descripción en la web', translate=True)
     sequence = fields.Integer('Orden', default=100)
     active = fields.Boolean('Activo', default=True)
+    # copy=False: un pack nuevo o duplicado no sale en la web hasta publicarlo
+    is_published = fields.Boolean('Publicado en la web', copy=False)
     step_ids = fields.One2many('hg.pack.step', 'pack_id', string='Pasos', copy=True,
                                default=lambda self: self._default_step_ids())
     concept_ids = fields.One2many('hg.pack.concept', 'pack_id', string='Conceptos fijos', copy=True)
@@ -39,6 +41,11 @@ class HgPack(models.Model):
         for old_step, step in zip(self.step_ids, pack.step_ids):
             step.included_concept_id = new_concepts.get(old_step.included_concept_id)
         return pack
+
+    def action_view_website(self):
+        """Abre el pack en la web. Sin publicar, solo lo ven los usuarios internos"""
+        self.ensure_one()
+        return {'type': 'ir.actions.act_url', 'url': f'/reformas/packs/{self.id}', 'target': 'new'}
 
     def _compute_currency_id(self):
         self.currency_id = self.env.company.currency_id
@@ -81,7 +88,8 @@ class HgPack(models.Model):
         own_line = []
         for step, variant, values in choices:
             if self.fixed_price and step.included_concept_id:
-                included.setdefault(step.included_concept_id, []).append(step._get_choice_text(variant, values))
+                included.setdefault(step.included_concept_id, []).append(
+                    step._get_choice_text(variant, values, self.fixed_price))
             else:
                 own_line.append((step, variant, values))
 

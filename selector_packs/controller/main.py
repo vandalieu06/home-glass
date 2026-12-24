@@ -92,8 +92,6 @@ class SelectorPacksController(http.Controller):
             result = self._get_packs(params)
         elif action == 'get_pack_products':
             result = self._get_pack_products_api(params)
-        elif action == 'get_product_attributes':
-            result = self._get_product_attributes(params)
         elif action == 'get_pack_categories':
             result = self._get_pack_categories(params.get('pack_id'))
         elif action == 'get_category_products':
@@ -143,81 +141,37 @@ class SelectorPacksController(http.Controller):
             'total_steps': len(products),
         }
 
-    def _get_product_attributes(self, payload):
-        product_tmpl_id = payload.get('product_tmpl_id')
-        pack_id = payload.get('pack_id')
-
-        if not product_tmpl_id:
-            return {'error': 'Missing product_tmpl_id'}
-
-        return self._get_product_attributes_data(product_tmpl_id, pack_id)
-
-    def _get_product_attributes_data(self, product_tmpl_id, pack_id):
-        product = request.env['product.template'].sudo().browse(product_tmpl_id)
-
-        if not product.exists():
-            return {'error': 'Product not found'}
-
-        is_preselected = self._is_product_preselected(pack_id, product_tmpl_id)
-        preselected_values = self._get_preselected_values(pack_id, product_tmpl_id, product)
-
+    def _get_line_options(self, line):
+        """Opciones de un producto dentro de un pack: lo que se ofrece y lo marcado de entrada"""
+        product = line.product_tmpl_id
         attributes = []
-        for line in product.attribute_line_ids:
-            attr = line.attribute_id
-            values = line.value_ids
-
-            allowed_values = values
-            if pack_id:
-                allowed_values = self._filter_attributes_by_pack(pack_id, product_tmpl_id, attr, values)
-
-            if allowed_values:
-                attr_info = {
-                    'id': attr.id,
-                    'name': attr.name,
-                    'values': [
-                        {'id': v.id, 'name': v.name}
-                        for v in allowed_values
-                    ]
-                }
-
-                attr_info.update(self._get_attribute_cascade(attr))
-
-                if is_preselected:
-                    attr_info['is_preselected'] = True
-                    if preselected_values.get(attr.id):
-                        attr_info['default_value'] = preselected_values[attr.id]
-
-                attributes.append(attr_info)
-
+        for attribute_line in product.attribute_line_ids:
+            attribute = attribute_line.attribute_id
+            attributes.append(dict({
+                'id': attribute.id,
+                'name': attribute.name,
+                'values': [
+                    {'id': v.id, 'name': v._get_pack_name(line.pack_id.fixed_price)}
+                    for v in line._get_offered_values(attribute_line)
+                ],
+            }, **self._get_attribute_cascade(attribute)))
         attributes.sort(key=lambda a: a.get('order', 999))
-
         return {
-            'product_tmpl_id': product.id,
-            'product_name': product.name,
-            'price': product.list_price,
-            'image': f'/homeglass/image/{product.id}/image_1024',
-            'is_preselected': is_preselected,
-            'preselected_values': preselected_values,
             'attributes': attributes,
+            'is_preselected': bool(line.default_value_ids),
+            'preselected_values': {v.attribute_id.id: v.id for v in line.default_value_ids},
+            'info_text': line.info_text or '',
         }
 
     def _get_category_products_with_attributes(self, pack_id, category_key):
-        products = self._get_pack_products(pack_id)
-        category_products = [p for p in products if p['category'] == category_key]
-
-        for p in category_products:
-            attrs_data = self._get_product_attributes_data(p['base_product_id'], pack_id)
-            p['attributes'] = attrs_data.get('attributes', [])
-            p['is_preselected'] = attrs_data.get('is_preselected', False)
-            p['preselected_values'] = attrs_data.get('preselected_values', {})
-
-        return category_products
+        step = self._get_pack(pack_id).step_ids.filtered(lambda s: str(s.step_id.id) == str(category_key))
+        return [dict(self._get_line_data(line), **self._get_line_options(line)) for line in step._get_lines()]
 
     def _validate_selections(self, payload):
         """Comprueba lo elegido y devuelve los totales, sin crear nada"""
         pack = self._get_pack(payload.get('pack_id'))
         try:
-            choices = self._get_choices(pack, payload.get('selected_product'), payload.get('selections'))
+            choices = self._get_choices(pack, payload)
         except UserError as error:
             return {'error': str(error)}
         return dict(pack._get_quote_totals(pack._get_quote_lines(choices)), valid=True)
@@ -229,7 +183,7 @@ class SelectorPacksController(http.Controller):
 
         pack = self._get_pack(payload.get('pack_id'))
         try:
-            choices = self._get_choices(pack, payload.get('selected_product'), payload.get('selections'))
+            choices = self._get_choices(pack, payload)
         except UserError as error:
             return {'error': str(error)}
 
@@ -251,6 +205,7 @@ class SelectorPacksController(http.Controller):
             'origin': lead.name,
             'hg_pack_id': pack.id,
         })
+        quote_lines = pack._get_quote_lines(choices)
         sale_order.order_line = [
             (0, 0, {
                 'sequence': (index + 1) * 10,
@@ -261,9 +216,9 @@ class SelectorPacksController(http.Controller):
                 'discount': line['discount'],
                 'tax_id': [(6, 0, sale_order.fiscal_position_id.map_tax(line['taxes']).ids)],
             })
-            for index, line in enumerate(pack._get_quote_lines(choices))
+            for index, line in enumerate(quote_lines)
         ]
-        lead.description = self._build_description(sale_order, (contact.get('message') or '').strip())
+        lead.description = self._build_description(sale_order, quote_lines, (contact.get('message') or '').strip())
 
         return {
             'lead_id': lead.id,
@@ -277,57 +232,37 @@ class SelectorPacksController(http.Controller):
     # ============================================
 
     def _get_web_packs(self):
-        return request.env['hg.pack'].sudo().search([])
+        return request.env['hg.pack'].sudo().search([('is_published', '=', True)])
 
     def _get_pack(self, pack_id):
-        """Pack visible en la web, o vacío. pack_id puede venir del navegador"""
+        """Pack visible en la web, o vacío. pack_id puede venir del navegador.
+        Los usuarios internos ven también los que están sin publicar, para probarlos."""
         try:
             pack_id = int(pack_id)
         except (TypeError, ValueError):
             pack_id = 0
-        return request.env['hg.pack'].sudo().search([('id', '=', pack_id)])
+        domain = [('id', '=', pack_id)]
+        if not request.env.user.has_group('base.group_user'):
+            domain.append(('is_published', '=', True))
+        return request.env['hg.pack'].sudo().search(domain)
 
     def _get_xml_name(self, record):
         """Nombre del XML ID sin prefijo de módulo ('selector_packs.plato_nature' -> 'plato_nature')"""
         return (record.get_external_id().get(record.id) or '').split('.')[-1]
 
     def _get_pack_products(self, pack_id):
-        pack = self._get_pack(pack_id)
-        pack_products = pack.step_ids.mapped('line_ids')
+        return [self._get_line_data(line) for line in self._get_pack(pack_id).step_ids._get_lines()]
 
-        pack_key = self._get_xml_name(pack)
-
-        preselected_products = {
-            'pack_reforma_basic_plus': ['grifo_star', 'azulejo_30x60_brillo'],
-            'pack_reforma_integral_basic': ['grifo_kappa', 'mueble_sansa', 'azulejo_30x60_brillo'],
+    def _get_line_data(self, line):
+        product = line.product_tmpl_id
+        return {
+            'id': line.id,
+            'name': product.name,
+            'base_product_id': product.id,
+            'category': str(line.pack_step_id.step_id.id),
+            'price': product.list_price or 0.0,
+            'image': f'/homeglass/image/{product.id}/image_1024' if product.image_1024 else False,
         }
-        pack_preselected = preselected_products.get(pack_key, [])
-
-        products = []
-        for pp in pack_products:
-            base_product = pp.product_tmpl_id
-
-            image_url = False
-            if base_product.image_1024:
-                image_url = f'/homeglass/image/{base_product.id}/image_1024'
-
-            if not base_product.active:
-                continue
-
-            product_key = self._get_xml_name(base_product)
-            is_preselected = product_key in pack_preselected
-
-            products.append({
-                'id': pp.id,
-                'name': base_product.name,
-                'base_product_id': base_product.id,
-                'category': str(pp.pack_step_id.step_id.id),
-                'price': base_product.list_price or 0.0,
-                'image': image_url,
-                'is_preselected': is_preselected,
-            })
-
-        return products
 
     def _get_pack_categories(self, pack_id):
         """Pasos del pack en su orden, solo los que tienen productos"""
@@ -345,81 +280,6 @@ class SelectorPacksController(http.Controller):
             }
             for key, products in grouped.items()
         ]
-
-    # Valores que se ofrecen en cada pack: {pack: {producto: [valores]}}, todo por XML ID para
-    # que no dependa del idioma. Los atributos sin ningún valor en la lista no se restringen.
-    PACK_ALLOWED_VALUES = {
-        'pack_reforma_basic': {
-            'plato_nature': ['attr_color_plato_blanco'],
-            'mampara_a20': ['attr_color_mampara_blanco', 'attr_vidrio_transparente'],
-        },
-        'pack_reforma_basic_plus': {
-            # Gris Cemento = Gris Perla y Gris Antracita = Grafito en el catálogo
-            'plato_nature': ['attr_color_plato_blanco', 'attr_color_plato_gris_perla', 'attr_color_plato_grafito'],
-            'mampara_a20': ['attr_color_mampara_blanco', 'attr_color_mampara_negro',
-                            'attr_color_mampara_aluminio_brillo', 'attr_vidrio_transparente'],
-        },
-        'pack_reforma_integral_basic': {
-            'plato_nature': ['attr_color_plato_blanco', 'attr_color_plato_gris_perla', 'attr_color_plato_grafito'],
-            'mampara_a40': ['attr_color_mampara_blanco', 'attr_color_mampara_negro',
-                            'attr_color_mampara_aluminio_brillo', 'attr_vidrio_transparente'],
-        },
-    }
-
-    # Valores marcados de entrada: {pack: {producto: [valores]}}
-    PACK_DEFAULT_VALUES = {
-        'pack_reforma_integral_basic': {
-            'mueble_sansa': ['attr_modelo_mueble_set_80_2c', 'attr_tipo_mueble_conjunto_completo'],
-        },
-    }
-
-    def _get_pack_config_values(self, config, pack_id, product):
-        """Valores de atributo que la configuración da a un producto dentro de un pack"""
-        values = request.env['product.attribute.value'].sudo()
-        pack = self._get_pack(pack_id)
-        if not pack:
-            return values
-        names = config.get(self._get_xml_name(pack), {}).get(self._get_xml_name(product), [])
-        for name in names:
-            values |= request.env.ref(f'selector_packs.{name}', raise_if_not_found=False) or values.browse()
-        return values
-
-    def _filter_attributes_by_pack(self, pack_id, product_tmpl_id, attribute, values):
-        product = request.env['product.template'].sudo().browse(product_tmpl_id)
-        allowed = self._get_pack_config_values(self.PACK_ALLOWED_VALUES, pack_id, product)
-        allowed = allowed.filtered(lambda v: v.attribute_id == attribute)
-        return values.filtered(lambda v: v in allowed) if allowed else values
-
-    def _is_product_preselected(self, pack_id, product_tmpl_id):
-        pack = self._get_pack(pack_id)
-        if not pack:
-            return False
-
-        pack_key = self._get_xml_name(pack)
-
-        product = request.env['product.template'].sudo().browse(product_tmpl_id)
-        product_key = self._get_xml_name(product)
-
-        preselected_products = {
-            'pack_reforma_basic_plus': {
-                'grifo_star': True,
-                'azulejo_30x60_brillo': True,
-            },
-            'pack_reforma_integral_basic': {
-                'grifo_kappa': True,
-                'mueble_sansa': True,
-                'azulejo_30x60_brillo': True,
-            },
-        }
-
-        pack_preselected = preselected_products.get(pack_key, {})
-        return pack_preselected.get(product_key, False)
-
-    def _get_preselected_values(self, pack_id, product_tmpl_id, product):
-        """{id de atributo: id de valor}, solo con valores que el producto tiene de verdad"""
-        defaults = self._get_pack_config_values(self.PACK_DEFAULT_VALUES, pack_id, product)
-        product_values = product.attribute_line_ids.mapped('value_ids')
-        return {v.attribute_id.id: v.id for v in defaults if v in product_values}
 
     def _get_attribute_cascade(self, attribute):
         """En los muebles se elige primero el modelo, luego el acabado y por último el tipo"""
@@ -459,27 +319,32 @@ class SelectorPacksController(http.Controller):
             'phone': phone,
         })
 
-    def _get_choices(self, pack, selected_product, selections):
+    def _get_choices(self, pack, payload):
         """Lo elegido en cada paso, comprobado contra lo que ofrece el pack: lo envía el navegador.
         :return: lista de (hg.pack.step, product.product, product.attribute.value)
         """
         if not pack:
             raise UserError(_('El pack no existe.'))
-        selected_product = selected_product if isinstance(selected_product, dict) else {}
-        selections = selections if isinstance(selections, dict) else {}
+
+        def get_dict(data, key):
+            value = data.get(key)
+            return value if isinstance(value, dict) else {}
+
+        selected_product = get_dict(payload, 'selected_product')
+        selections = get_dict(payload, 'selections')
 
         choices = []
         for step in pack._get_visible_steps():
             chosen = str(selected_product.get(str(step.step_id.id)) or '')
-            template = step._get_products().filtered(lambda p: str(p.id) == chosen)
+            pack_line = step._get_lines().filtered(lambda l: str(l.product_tmpl_id.id) == chosen)
+            template = pack_line.product_tmpl_id
             if not template:
                 raise UserError(_('Elige un producto en el paso «%s».', step.step_id.name))
 
-            selection = selections.get(chosen)
-            selection = selection if isinstance(selection, dict) else {}
+            selection = get_dict(selections, chosen)
             combination = request.env['product.template.attribute.value'].sudo()
             for line in template.attribute_line_ids:
-                offered = self._filter_attributes_by_pack(pack.id, template.id, line.attribute_id, line.value_ids)
+                offered = pack_line._get_offered_values(line)
                 value_id = str(selection.get(str(line.attribute_id.id)) or '')
                 value = line.product_template_value_ids.filtered(
                     lambda v: v.ptav_active and v.product_attribute_value_id in offered
@@ -538,19 +403,19 @@ class SelectorPacksController(http.Controller):
             return False
         return True
 
-    def _build_description(self, order, contact_msg=''):
+    def _build_description(self, order, quote_lines, contact_msg=''):
         """Resumen del presupuesto para la oportunidad. Los importes son los del pedido"""
         def amount(value):
             return html_escape(formatLang(request.env, value, currency_obj=order.currency_id))
 
         rows = ''
-        for line in order.order_line:
-            title, *detail = line.name.split('\n')
+        for line in quote_lines:
+            title = line['name'].split('\n')[0]
             rows += f'<li><b>{html_escape(title)}</b>'
-            if detail:
-                rows += f': {html_escape(detail[0])}'
+            if line['detail']:
+                rows += f": {html_escape(line['detail'])}"
             if not order.hg_pack_id.fixed_price:
-                rows += f' - {amount(line.price_subtotal)}'
+                rows += f" - {amount(line['price_unit'] * line['quantity'])}"
             rows += '</li>'
 
         description = (

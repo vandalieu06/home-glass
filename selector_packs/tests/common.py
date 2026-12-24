@@ -7,7 +7,7 @@ API = '/homeglass/selector/api'
 
 def create_pack(env, name='Pack de prueba'):
     """Pack con dos pasos con productos (el segundo, con dos), el resto vacíos y un concepto fijo"""
-    pack = env['hg.pack'].create({'name': name})
+    pack = env['hg.pack'].create({'name': name, 'is_published': True})
     plato, azulejo = pack.step_ids[:2]
     plato.line_ids = [(0, 0, {'product_tmpl_id': env.ref('selector_packs.plato_nature').id})]
     azulejo.line_ids = [

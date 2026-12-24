@@ -513,11 +513,6 @@ msgid "Grafito"
 msgstr ""
 
 #. module: selector_packs
-#: model:product.template,name:selector_packs.grifo_kappa
-msgid "Grifo KAPPA - Columna Ducha"
-msgstr ""
-
-#. module: selector_packs
 #: model:product.template,name:selector_packs.grifo_star
 msgid "Grifo STAR - Conjunto Ducha"
 msgstr ""
@@ -573,11 +568,6 @@ msgstr ""
 #. module: selector_packs
 #: model_terms:ir.ui.view,arch_db:selector_packs.custom_footer
 msgid "Inicio"
-msgstr ""
-
-#. module: selector_packs
-#: model:product.template,name:selector_packs.inodoro_sanitario
-msgid "Inodoro Sanitario"
 msgstr ""
 
 #. module: selector_packs

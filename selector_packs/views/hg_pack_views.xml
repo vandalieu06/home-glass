@@ -15,9 +15,16 @@
                     <tree editable="bottom">
                         <field name="product_tmpl_id" options="{'no_create': True}"
                                domain="[('type', '!=', 'service')]"/>
+                        <field name="product_value_ids" invisible="1"/>
+                        <field name="allowed_value_ids" widget="many2many_tags" options="{'no_create': True}"
+                               placeholder="Todas" domain="[('id', 'in', product_value_ids)]"/>
+                        <field name="default_value_ids" widget="many2many_tags" options="{'no_create': True}"
+                               domain="[('id', 'in', product_value_ids)]"/>
+                        <field name="info_text" placeholder="Ej.: se elegirá más adelante"/>
                     </tree>
                 </field>
-                <p class="text-muted">El cliente elige uno. Si el paso está vacío, no sale en la web ni suma.</p>
+                <p class="text-muted">El cliente elige un producto. Si el paso está vacío, no sale en la web ni suma.<br/>
+                    Sin opciones marcadas de un atributo (color, medida...), se ofrecen todas las suyas.</p>
                 <group string="En el presupuesto">
                     <group colspan="2">
                         <field name="included_concept_id" options="{'no_create': True, 'no_open': True}"
@@ -73,6 +80,9 @@
         <field name="model">hg.pack</field>
         <field name="arch" type="xml">
             <form string="Pack web">
+                <header>
+                    <button name="action_view_website" type="object" string="Ver en la web" class="oe_highlight"/>
+                </header>
                 <sheet>
                     <widget name="web_ribbon" title="Archivado" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
                     <field name="active" invisible="1"/>
@@ -84,6 +94,7 @@
                     <group>
                         <field name="description"
                                placeholder="Texto corto de la tarjeta del pack"/>
+                        <field name="is_published"/>
                         <field name="fixed_price"/>
                     </group>
                     <separator string="Pasos (arrastra para ordenar)"/>
@@ -130,10 +141,22 @@
                 <field name="sequence" widget="handle"/>
                 <field name="name" string="Pack"/>
                 <field name="description"/>
+                <field name="is_published" widget="boolean_toggle"/>
                 <field name="fixed_price"/>
                 <field name="currency_id" invisible="1"/>
-                <field name="amount_total"/>
+                <field name="amount_total" attrs="{'invisible': [('fixed_price', '=', False)]}"/>
             </tree>
+        </field>
+    </record>
+
+    <record id="hg_product_attribute_form" model="ir.ui.view">
+        <field name="name">product.attribute.form.hg.pack.label</field>
+        <field name="model">product.attribute</field>
+        <field name="inherit_id" ref="product.product_attribute_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='value_ids']/tree/field[@name='name']" position="after">
+                <field name="hg_pack_label" optional="show"/>
+            </xpath>
         </field>
     </record>
 

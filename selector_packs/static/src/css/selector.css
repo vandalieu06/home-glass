@@ -544,7 +544,7 @@
 
 .hg-grid-image {
   width: 100%;
-  height: 140px;
+  height: 200px;
   background: var(--mm-surface);
   display: flex;
   align-items: center;
@@ -555,7 +555,7 @@
 .hg-grid-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .hg-grid-info {
@@ -1117,4 +1117,20 @@
 
 .hg-summary-total strong {
     font-size: 1.25rem;
+}
+
+.hg-info-text {
+  display: flex;
+  gap: var(--mm-space-sm);
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-hairline);
+  border-radius: 13px;
+  padding: var(--mm-space-md);
+  margin-bottom: var(--mm-space-lg);
+  line-height: 1.50;
+  white-space: pre-line;
+}
+
+.hg-info-text i {
+  margin-top: 4px;
 }

@@ -99,8 +99,7 @@
                               t-att-data-name="p['name']"
                               t-att-data-price="p['price']"
                               t-att-data-image="p['image']"
-                              t-att-data-category="p['category']"
-                              t-att-data-preselected="p.get('is_preselected', False)"/>
+                              t-att-data-category="p['category']"/>
                     </t>
                 </div>
 

@@ -70,7 +70,7 @@ class TestPrices(SelectorCase):
         self.assertFalse(order.order_line.product_id.product_tmpl_id & tile)
         text = order.order_line.filtered(lambda l: l.product_id.product_tmpl_id == concept.product_tmpl_id).name
         self.assertEqual(len(text.split('\n')), 4)
-        self.assertIn('30x60', text.split('\n')[1])
+        self.assertIn('30x90', text.split('\n')[1])
         self.assertEqual(self._amounts(order), AMOUNTS['pack_reforma_basic'])
         # Su importe no cuenta mientras esté incluido, y sí al quitarlo
         step.amount = 100

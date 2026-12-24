@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Productos y opciones acordados para los packs cerrados. Se editan en Ventas > Packs web y -u no los pisa.
+         En bases ya instaladas los carga una vez la migración 15.0.1.1.2. -->
+    <data noupdate="1">
+        <!-- ========== PRODUCTOS ========== -->
+        <record id="grifo_kappa" model="product.template">
+            <field name="name">Columna KAPPA cuadrada con mango cuadrado</field>
+        </record>
+        <record id="grifo_kappa_micro" model="product.template">
+            <field name="name">Columna KAPPA cuadrada con mango micro</field>
+            <field name="type">product</field>
+            <field name="list_price">245.90</field>
+            <field name="image_1920" type="base64" file="selector_packs/static/src/img/columnas/Columna_KAPPA_Cuadrado_con_Mango_Micro.jpg"/>
+        </record>
+        <record id="grifo_kappa_redonda" model="product.template">
+            <field name="name">Columna KAPPA redonda con mango redondo</field>
+            <field name="type">product</field>
+            <field name="list_price">245.90</field>
+            <field name="image_1920" type="base64" file="selector_packs/static/src/img/columnas/Columna_KAPPA_Redondo_con_mango_redondo.jpg"/>
+        </record>
+        <record id="inodoro_sanitario" model="product.template">
+            <field name="name">Inodoro Dessin</field>
+        </record>
+        <!-- Consumible: el azulejo se elige con el cliente al contactar, no hay existencias -->
+        <record id="azulejo_a_elegir" model="product.template">
+            <field name="name">Azulejo a elegir por la propiedad (máx. 25 €/m²)</field>
+            <field name="type">consu</field>
+            <field name="list_price">0.00</field>
+        </record>
+
+        <!-- STAR: opciones sin cambio de precio y sin variantes, para no alterar la que ya está en pedidos -->
+        <record id="attr_duchon_star" model="product.attribute">
+            <field name="name">Duchón</field>
+            <field name="create_variant">no_variant</field>
+            <field name="display_type">radio</field>
+        </record>
+        <record id="attr_duchon_star_cuadrado" model="product.attribute.value">
+            <field name="name">Cuadrado</field>
+            <field name="attribute_id" ref="attr_duchon_star"/>
+        </record>
+        <record id="attr_duchon_star_circular" model="product.attribute.value">
+            <field name="name">Circular</field>
+            <field name="attribute_id" ref="attr_duchon_star"/>
+        </record>
+        <record id="grifo_star_duchon_star" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="grifo_star"/>
+            <field name="attribute_id" ref="attr_duchon_star"/>
+            <field name="value_ids" eval="[(6, 0, [ref('attr_duchon_star_cuadrado'), ref('attr_duchon_star_circular')])]"/>
+        </record>
+        <record id="attr_mango_star" model="product.attribute">
+            <field name="name">Mango</field>
+            <field name="create_variant">no_variant</field>
+            <field name="display_type">radio</field>
+        </record>
+        <record id="attr_mango_star_cuadrado" model="product.attribute.value">
+            <field name="name">Cuadrado</field>
+            <field name="attribute_id" ref="attr_mango_star"/>
+        </record>
+        <record id="attr_mango_star_circular" model="product.attribute.value">
+            <field name="name">Circular</field>
+            <field name="attribute_id" ref="attr_mango_star"/>
+        </record>
+        <record id="attr_mango_star_microfono" model="product.attribute.value">
+            <field name="name">Micrófono</field>
+            <field name="attribute_id" ref="attr_mango_star"/>
+        </record>
+        <record id="grifo_star_mango_star" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="grifo_star"/>
+            <field name="attribute_id" ref="attr_mango_star"/>
+            <field name="value_ids" eval="[(6, 0, [ref('attr_mango_star_cuadrado'), ref('attr_mango_star_circular'), ref('attr_mango_star_microfono')])]"/>
+        </record>
+
+        <!-- Nombres de las plantillas de la clienta; en el catálogo son Gris Perla y Grafito -->
+        <record id="attr_color_plato_gris_perla" model="product.attribute.value">
+            <field name="hg_pack_label">Gris Cemento</field>
+        </record>
+        <record id="attr_color_plato_grafito" model="product.attribute.value">
+            <field name="hg_pack_label">Gris Antracita</field>
+        </record>
+
+        <!-- ========== BASIC ========== -->
+        <!-- Azulejo 30x90 (provisional): último email y plantilla; las notas antiguas decían 30x60 -->
+        <record id="pack_reforma_basic" model="hg.pack" forcecreate="0">
+            <field name="is_published" eval="True"/>
+        </record>
+        <record id="pack_reforma_basic_line_1" model="hg.pack.line" forcecreate="0">
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_color_plato_blanco'),
+            ])]"/>
+        </record>
+        <record id="pack_reforma_basic_line_2" model="hg.pack.line" forcecreate="0">
+            <field name="product_tmpl_id" ref="revestimiento_30x90_brillo"/>
+        </record>
+        <record id="pack_reforma_basic_line_5" model="hg.pack.line" forcecreate="0">
+            <field name="product_tmpl_id" ref="revestimiento_30x90_mate"/>
+        </record>
+        <record id="pack_reforma_basic_line_3" model="hg.pack.line" forcecreate="0">
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_color_mampara_blanco'),
+                ref('attr_vidrio_transparente'),
+            ])]"/>
+        </record>
+
+        <!-- ========== BASIC PLUS ========== -->
+        <record id="pack_reforma_basic_plus" model="hg.pack" forcecreate="0">
+            <field name="is_published" eval="True"/>
+        </record>
+        <record id="pack_reforma_basic_plus_line_1" model="hg.pack.line" forcecreate="0">
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_color_plato_blanco'),
+                ref('attr_color_plato_gris_perla'),
+                ref('attr_color_plato_grafito'),
+            ])]"/>
+        </record>
+        <record id="pack_reforma_basic_plus_line_2" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_basic_plus_step_azulejo"/>
+            <field name="product_tmpl_id" ref="azulejo_a_elegir"/>
+            <field name="info_text">No tienes que elegirlo ahora: lo veremos contigo cuando te contactemos.</field>
+        </record>
+        <record id="pack_reforma_basic_plus_line_3" model="hg.pack.line" forcecreate="0">
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_color_mampara_blanco'),
+                ref('attr_color_mampara_negro'),
+                ref('attr_color_mampara_aluminio_brillo'),
+                ref('attr_vidrio_transparente'),
+            ])]"/>
+        </record>
+
+        <!-- ========== INTEGRAL BASIC ========== -->
+        <record id="pack_reforma_integral_basic" model="hg.pack" forcecreate="0">
+            <field name="is_published" eval="True"/>
+        </record>
+        <record id="pack_reforma_integral_basic_line_1" model="hg.pack.line" forcecreate="0">
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_color_plato_blanco'),
+                ref('attr_color_plato_gris_perla'),
+                ref('attr_color_plato_grafito'),
+            ])]"/>
+        </record>
+        <record id="pack_reforma_integral_basic_line_6" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_basic_step_azulejo"/>
+            <field name="product_tmpl_id" ref="azulejo_a_elegir"/>
+            <field name="info_text">No tienes que elegirlo ahora: lo veremos contigo cuando te contactemos.</field>
+        </record>
+        <record id="pack_reforma_integral_basic_line_3" model="hg.pack.line" forcecreate="0">
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_color_mampara_blanco'),
+                ref('attr_color_mampara_negro'),
+                ref('attr_color_mampara_aluminio_brillo'),
+                ref('attr_vidrio_transparente'),
+            ])]"/>
+        </record>
+        <record id="pack_reforma_integral_basic_line_4" model="hg.pack.line" forcecreate="0">
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_modelo_mueble_set_80_2c'),
+                ref('attr_tipo_mueble_conjunto_completo'),
+                ref('attr_acabado_blanco_brillo'),
+                ref('attr_acabado_arena_mate'),
+                ref('attr_acabado_gris_mate'),
+                ref('attr_acabado_nogal_arenado'),
+            ])]"/>
+        </record>
+        <record id="pack_reforma_integral_basic_line_kappa_micro" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_basic_step_grifo"/>
+            <field name="product_tmpl_id" ref="grifo_kappa_micro"/>
+        </record>
+        <record id="pack_reforma_integral_basic_line_kappa_redonda" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_basic_step_grifo"/>
+            <field name="product_tmpl_id" ref="grifo_kappa_redonda"/>
+        </record>
+
+        <!-- ========== INTEGRAL PREMIUM ========== -->
+        <record id="pack_reforma_integral_premium" model="hg.pack" forcecreate="0">
+            <field name="is_published" eval="True"/>
+        </record>
+    </data>
+</odoo>

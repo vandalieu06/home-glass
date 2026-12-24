@@ -7,7 +7,7 @@ Packs cerrados con precio fijo, dos packs nuevos y configuración desde el backo
 | [01](01-pdf-token.md) | PDF del presupuesto protegido con token y datos de contactos existentes | — | Implementada | 7b3aa6e |
 | [02](02-pasos-por-pack.md) | Pasos por pack y pantalla «Packs web»; selector en los 3 idiomas | — | Implementada | 13c727d |
 | [03](03-precio-fijo-conceptos.md) | Precio fijo por conceptos, IVA y validación en el servidor | 09 | Implementada | 87837e4 |
-| [04](04-opciones-por-pack.md) | Opciones de cada pack configurables desde el backoffice | 03, 09 | Confirmada | — |
+| [04](04-opciones-por-pack.md) | Opciones de cada pack configurables desde el backoffice | 03, 09 | Implementada | — |
 | [05](05-packs-premium.md) | Packs Premium y Premium Plus | 03, 04 | Confirmada | — |
 | [06](06-textos-web-pdf.md) | Precios en la web, y diseño y textos del presupuesto y la factura | 03 | Confirmada | — |
 | [07](07-integral-premium.md) | Integral Premium: precios de catálogo por medida | 03, 04 | Confirmada | — |
