@@ -2108,3 +2108,378 @@ msgstr "Like Premium, with more colours and tiles of your choice"
 #: model:product.template,name:selector_packs.mano_obra_reforma_premium
 msgid "Reforma Premium"
 msgstr "Premium renovation"
+
+#. module: selector_packs
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_basic_line_4
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_basic_plus_line_5
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_premium_reforma
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_premium_plus_reforma
+msgid "REFORMA BAÑO"
+msgstr "BATHROOM RENOVATION"
+
+#. module: selector_packs
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_basic_line_4
+msgid ""
+"Quitar bañera actual e instalar plato de ducha nuevo.\n"
+"Colocación de alicatado solo en alto bañera en todo el perímetro.\n"
+"Creación de base de mortero para la colocación del plato de ducha conectando válvula de desagüe a tubería de PVC existente.\n"
+"Incluye mortero y materiales de agarre y desescombro.\n"
+"NO INCLUYE subir grifo de bañera actual para altura de ducha."
+msgstr ""
+"Removal of the current bathtub and installation of a new shower tray.\n"
+"Wall tiling around the whole perimeter, up to bathtub height only.\n"
+"Mortar base for the shower tray, connecting the drain valve to the existing PVC pipe.\n"
+"Includes mortar, fixing materials and debris removal.\n"
+"DOES NOT INCLUDE raising the current bathtub tap to shower height."
+
+#. module: selector_packs
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_basic_materiales
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_basic_plus_materiales
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_premium_materiales
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_premium_plus_materiales
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_integral_basic_materiales
+msgid "MATERIALES VARIOS"
+msgstr "VARIOUS MATERIALS"
+
+#. module: selector_packs
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_basic_materiales
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_basic_plus_materiales
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_premium_materiales
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_premium_plus_materiales
+msgid "Incluye borada y material de agarre."
+msgstr "Includes grout and fixing material."
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_basic_step_plato
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_basic_plus_step_plato
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_premium_step_plato
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_premium_plus_step_plato
+msgid "PLATO DE DUCHA RESINA ALIGERADO"
+msgstr "LIGHTWEIGHT RESIN SHOWER TRAY"
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_basic_step_plato
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_basic_plus_step_plato
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_premium_step_plato
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_premium_plus_step_plato
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_integral_basic_step_plato
+msgid "Plato de ducha «Todo Masa» aligerado, rejilla de acero, textura pizarra antideslizante, recubrimiento exterior con GEL COAT, altura 3 cm, válvula de 90 gran caudal incluida y certificado antirresbaladicidad máximo C3."
+msgstr "Lightweight solid-body shower tray, steel grate, non-slip slate texture, GEL COAT outer coating, 3 cm high, 90 mm high-flow valve included and top C3 slip resistance certificate."
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_basic_step_mampara
+msgid "FAST MOD A-20 BLANCO TRANS"
+msgstr "FAST MOD A-20 WHITE CLEAR"
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_basic_step_mampara
+msgid ""
+"Mampara de 1 hoja fija y 1 hoja corredera sin guía inferior.\n"
+"Con rodamientos tándem de acero inoxidable.\n"
+"Color blanco.\n"
+"Vidrio transparente de seguridad de 6 mm.\n"
+"Tratamiento antical incluido.\n"
+"Instalación incluida."
+msgstr ""
+"Shower screen with 1 fixed and 1 sliding panel, no bottom rail.\n"
+"Stainless steel tandem rollers.\n"
+"White profiles.\n"
+"6 mm clear safety glass.\n"
+"Anti-limescale treatment included.\n"
+"Installation included."
+
+#. module: selector_packs
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_basic_plus_line_5
+msgid ""
+"Quitar bañera actual e instalar plato de ducha nuevo.\n"
+"Colocación de alicatado solo en alto bañera hasta la nueva altura del grifo en todo el perímetro.\n"
+"Creación de base de mortero para la colocación del plato de ducha conectando válvula de desagüe a tubería de PVC existente.\n"
+"Subir grifo de bañera actual para altura de ducha.\n"
+"Incluye mortero y materiales de agarre y desescombro."
+msgstr ""
+"Removal of the current bathtub and installation of a new shower tray.\n"
+"Wall tiling around the whole perimeter, from bathtub height up to the new tap height only.\n"
+"Mortar base for the shower tray, connecting the drain valve to the existing PVC pipe.\n"
+"Raising the current bathtub tap to shower height.\n"
+"Includes mortar, fixing materials and debris removal."
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_basic_plus_step_mampara
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_premium_step_mampara
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_premium_plus_step_mampara
+msgid "MAMPARA MOD. A-20 TRANSPARENTE"
+msgstr "SHOWER SCREEN MOD. A-20 CLEAR"
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_basic_plus_step_mampara
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_premium_step_mampara
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_premium_plus_step_mampara
+msgid ""
+"Mampara de 1 hoja fija y 1 hoja corredera sin guía inferior.\n"
+"Con rodamientos tándem de acero inoxidable.\n"
+"Vidrio transparente de seguridad de 6 mm.\n"
+"Tratamiento antical incluido.\n"
+"Instalación incluida."
+msgstr ""
+"Shower screen with 1 fixed and 1 sliding panel, no bottom rail.\n"
+"Stainless steel tandem rollers.\n"
+"6 mm clear safety glass.\n"
+"Anti-limescale treatment included.\n"
+"Installation included."
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_basic_plus_step_grifo
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_premium_step_grifo
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_premium_plus_step_grifo
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_integral_basic_step_grifo
+msgid "GRIFOS"
+msgstr "TAPS"
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_basic_plus_step_grifo
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_premium_step_grifo
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_premium_plus_step_grifo
+msgid "Conjunto de ducha STAR en acero inoxidable, con barra extensible de 79,5 a 122 cm, soporte de mango regulable en altura, duchón de 20 cm y monomando TESLA en acabado cromo brillo."
+msgstr "STAR stainless steel shower set, with 79.5 to 122 cm extendable bar, height-adjustable handset holder, 20 cm shower head and TESLA single-lever mixer in polished chrome."
+
+#. module: selector_packs
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_premium_reforma
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_premium_plus_reforma
+msgid ""
+"Quitar bañera actual e instalar plato de ducha nuevo.\n"
+"Colocación de alicatado en todo el perímetro de la ducha.\n"
+"Creación de base de mortero para la colocación del plato de ducha conectando válvula de desagüe a tubería de PVC existente.\n"
+"Subir grifo de bañera actual para altura de ducha.\n"
+"Incluye mortero y materiales de agarre y desescombro."
+msgstr ""
+"Removal of the current bathtub and installation of a new shower tray.\n"
+"Wall tiling around the whole shower perimeter.\n"
+"Mortar base for the shower tray, connecting the drain valve to the existing PVC pipe.\n"
+"Raising the current bathtub tap to shower height.\n"
+"Includes mortar, fixing materials and debris removal."
+
+#. module: selector_packs
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_integral_basic_line_7
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_integral_premium_line_51
+msgid "REFORMA"
+msgstr "RENOVATION"
+
+#. module: selector_packs
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_integral_basic_line_7
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_integral_premium_line_51
+msgid ""
+"Demolición de alicatado y solería actual.\n"
+"Quitar bañera actual o plato de ducha e instalar plato de ducha nuevo.\n"
+"Nuevas instalaciones de fontanería y electricidad.\n"
+"Colocación de solería y alicatado.\n"
+"Instalación de sanitarios.\n"
+"Instalación de 1 punto de luz + enchufe y mecanismo nuevo.\n"
+"Pintura de techo color blanco.\n"
+"Material de pegamento para alicatado y mortero para el suelo de la ducha incluido en el precio.\n"
+"Instalación de la mampara incluida en el precio."
+msgstr ""
+"Demolition of the current wall and floor tiling.\n"
+"Removal of the current bathtub or shower tray and installation of a new shower tray.\n"
+"New plumbing and electrical installations.\n"
+"Laying of floor and wall tiles.\n"
+"Installation of sanitary ware.\n"
+"Installation of 1 light point + socket and new switch.\n"
+"Ceiling painted white.\n"
+"Tile adhesive and mortar for the shower floor included in the price.\n"
+"Installation of the shower screen included in the price."
+
+#. module: selector_packs
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_integral_basic_materiales
+msgid ""
+"Azulejos para alicatado y solería.\n"
+"Incluye borada y material de agarre.\n"
+"Envío de material no incluido."
+msgstr ""
+"Tiles for walls and floor.\n"
+"Includes grout and fixing material.\n"
+"Delivery of materials not included."
+
+#. module: selector_packs
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_integral_basic_iluminacion
+msgid "ILUMINACIÓN PERIMETRAL MD-KLIMA"
+msgstr "MD-KLIMA PERIMETER LIGHTING"
+
+#. module: selector_packs
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_integral_basic_iluminacion
+msgid "Conjunto de 2 enchufes + 2 interruptores + foco."
+msgstr "Set of 2 sockets + 2 switches + spotlight."
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_integral_basic_step_plato
+msgid "PLATO DE DUCHA DE RESINA"
+msgstr "RESIN SHOWER TRAY"
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_integral_basic_step_mampara
+msgid "FAST MOD A-40 TRANS"
+msgstr "FAST MOD A-40 CLEAR"
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_integral_basic_step_mampara
+msgid "Mampara modelo A-40. Mampara frontal de 2 fijos + 2 correderas, vidrio templado de seguridad de 6 mm transparente y tratamiento antical incluido."
+msgstr "Model A-40 front shower screen with 2 fixed + 2 sliding panels, 6 mm clear tempered safety glass and anti-limescale treatment included."
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_integral_basic_step_mueble
+msgid "MUEBLE DE BAÑO"
+msgstr "BATHROOM VANITY UNIT"
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_integral_basic_step_mueble
+msgid "Mueble de baño modelo Sansa integrado suspendido de 80 cm, con lavabo cerámico integrado + espejo Murano + luminaria Uri 30."
+msgstr "Sansa 80 cm wall-hung vanity unit with integrated ceramic basin + Murano mirror + Uri 30 light."
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_integral_basic_step_grifo
+msgid "Columna de ducha con monomando KAPPA + monomando lavabo KAPPA en color cromado."
+msgstr "Shower column with KAPPA single-lever mixer + KAPPA washbasin mixer, chrome finish."
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_title:selector_packs.pack_reforma_integral_basic_step_sanitario
+msgid "SANITARIOS"
+msgstr "SANITARY WARE"
+
+#. module: selector_packs
+#: model:hg.pack.step,quote_description:selector_packs.pack_reforma_integral_basic_step_sanitario
+msgid "Inodoro Dessin completo adosado a pared TEEKA, porcelana blanca."
+msgstr "TEEKA Dessin complete back-to-wall toilet, white porcelain."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "<span>Presupuesto</span>"
+msgstr "<span>Quotation</span>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.hg_report_layout
+msgid "Datos del cliente"
+msgstr "Customer details"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.hg_report_layout
+msgid "· <span>NIF:</span>"
+msgstr "· <span>VAT:</span>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.hg_report_layout
+msgid "<span>Tel.:</span>"
+msgstr "<span>Phone:</span>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.hg_report_layout
+msgid "· <span>Pág.</span> <span class=\"page\"/> / <span class=\"topage\"/>"
+msgstr "· <span>Page</span> <span class=\"page\"/> / <span class=\"topage\"/>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "<strong>Fecha</strong>"
+msgstr "<strong>Date</strong>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "<strong>Válido hasta</strong>"
+msgstr "<strong>Valid until</strong>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "<strong>Nº cliente</strong>"
+msgstr "<strong>Customer no.</strong>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "<strong>Pack</strong>"
+msgstr "<strong>Package</strong>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "Nombre / Descripción"
+msgstr "Name / Description"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "Cantidad"
+msgstr "Quantity"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "Importe/u."
+msgstr "Unit price"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "Dto."
+msgstr "Disc."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "IVA"
+msgstr "VAT"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "Total"
+msgstr "Total"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "En el momento de la emisión de la factura se aplicarán los impuestos vigentes."
+msgstr "The taxes in force when the invoice is issued will apply."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "Condiciones de aceptación"
+msgstr "Terms of acceptance"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "Con la firma del presente presupuesto, el cliente declara haber revisado y aceptado en su totalidad las condiciones aquí descritas, confirmando que las especificaciones indicadas (color, tipo de vidrio, medidas y demás características técnicas) corresponden fielmente a lo solicitado."
+msgstr "By signing this quotation, the customer declares to have reviewed and fully accepted the terms described here, confirming that the specifications shown (colour, type of glass, measurements and other technical features) faithfully match the request."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "Asimismo, la firma implica la conformidad con los términos económicos y de ejecución, quedando este documento como prueba del acuerdo entre ambas partes."
+msgstr "The signature also implies agreement with the financial and execution terms, and this document stands as proof of the agreement between both parties."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "Forma de pago"
+msgstr "Payment terms"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "50% a la aceptación del pedido, 40% antes de la instalación y 10% a la finalización del trabajo, por transferencia bancaria."
+msgstr "50% on acceptance of the order, 40% before installation and 10% on completion of the work, by bank transfer."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "<span>Para su aceptación se requiere el anticipo indicado mediante transferencia bancaria al número de cuenta</span>"
+msgstr "<span>Acceptance requires the stated advance payment by bank transfer to account number</span>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "<strong>Financiación a 12 meses sin intereses.</strong>"
+msgstr "<strong>12-month interest-free financing.</strong>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.reduced_vat_text
+msgid "En caso de tratarse de vivienda habitual, podríamos acogernos al IVA reducido del 10% siempre y cuando se esté empadronado en la vivienda y en el DNI aparezca esa dirección (art. 91.Uno.2 10ª de la Ley 37/1992 del 28 de diciembre del Impuesto del Valor Añadido)."
+msgstr "If the property is your main residence, the reduced 10% VAT rate could apply, provided you are registered as living there and that address appears on your national ID card (art. 91.Uno.2 10ª of Spanish Law 37/1992 of 28 December on Value Added Tax)."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.packs_home
+msgid "Desde"
+msgstr "From"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.packs_home
+msgid "<span class=\"price-label\">IVA incluido</span>"
+msgstr "<span class=\"price-label\">VAT included</span>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "<span>NIF:</span>"
+msgstr "<span>VAT:</span>"

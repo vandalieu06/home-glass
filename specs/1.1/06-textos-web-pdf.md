@@ -1,6 +1,6 @@
 # 06 — Precios en la web, y diseño y textos del presupuesto y la factura
 
-**Estado:** Confirmada
+**Estado:** Implementada
 
 ## Purpose
 Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos de las plantillas de la clienta y tenga su imagen de marca. La factura comparte ese diseño.
@@ -52,6 +52,10 @@ Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos 
 | Integral Basic: «Columna de ducha Redonda STAR con monomando KAPPA» | «Columna de ducha con monomando KAPPA» y el modelo elegido |
 | Título del plato con «BLANCO 160X70» o «180 X 70» | Sin color ni medida; se añaden los elegidos |
 | Basic Plus titulada «PREMIUM» | Nombre real del pack |
+| Color, medida y formas «a elegir» en las descripciones | Fuera: el presupuesto lista lo que ha elegido el cliente |
+| Basic: azulejo «TRIPOLI... PAMESA» | El azulejo elegido, sin marca ni modelo |
+| «(Max. 25€/m2)» en la descripción de los materiales | Fuera, pendiente de la clienta; sigue en el nombre del azulejo |
+| Referencias que repiten el título (REFORMA, GRIFOS...) o llevan la medida (PLA160X70) | No se imprimen; las demás van tras el título |
 | Erratas («colocaación», «abtes», «seguirdad», «borrada»...) | Corregidas |
 
 ## Technical decision
@@ -64,10 +68,11 @@ Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos 
 - El logo sale de la empresa en Odoo, para poder cambiarlo sin desarrollo.
 
 ## Affected files
-- `selector_packs/views/report_views.xml`, `views/report_invoice.xml` (nuevo), `views/templates.xml`
+- `selector_packs/views/report_layout.xml` (nuevo, piezas comunes), `views/report_views.xml`, `views/report_invoice.xml` (nuevo), `views/templates.xml`
+- `selector_packs/static/src/css/report.css` (nuevo), `models/res_company.py` y `views/res_company_views.xml` (nuevos)
 - `selector_packs/static/src/js/selector.js`, `static/src/css/selector.css`
 - `DESIGN.md`
-- `selector_packs/controller/main.py`, `data/08_conceptos_pack.xml`, `i18n/*.po`
+- `selector_packs/controller/main.py`, `models/hg_pack.py`, `models/hg_pack_line.py`, `data/11_textos_presupuesto.xml` (nuevo), `migrations/15.0.1.1.4/`, `i18n/*.po`
 
 ## Tests
 1. En cada pack, tarjeta, resumen, lead y PDF dan el mismo total con IVA.
@@ -82,3 +87,13 @@ Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos 
 ## Acceptance criteria
 - El cliente ve el mismo precio en todo el proceso y siempre sabe si lleva IVA.
 - El PDF puede sustituir a la plantilla actual y se reconoce como un documento de Home Glass.
+
+## Notas de implementación
+- **Datos que hay que rellenar en cada base** (Ajustes > Empresas): logo, nombre fiscal, dirección, teléfono, email y NIF; y la cuenta bancaria en el contacto de la empresa. Lo que falte no se imprime.
+- **Cuenta bancaria:** se usa la primera de la empresa. Las plantillas traen dos distintas (PRE/25704 lleva otra); falta que la clienta confirme cuál.
+- **Aviso legal:** campo «Aviso legal del presupuesto» en la empresa. Vacío, no aparece.
+- El precio «Desde» es el total de la combinación más barata que ofrece el pack, con el mismo cálculo que el presupuesto.
+- El presupuesto se imprime en el idioma del contacto. Ya no muestra comercial ni «Válido por 30 días», que no estaban en los originales; si el pedido tiene fecha de validez, sale.
+- **Anticipos:** en el primero hay que indicar el IVA en el asistente de Odoo; vacío, la factura sale sin IVA. En Integral Basic, dos mitades suman 6.659,12 €, 1 céntimo más, porque cada factura redondea su IVA. Ambas cosas van en la guía (spec 08).
+- El presupuesto que se envía con «Enviar por correo electrónico» desde el pedido sigue siendo el estándar de Odoo; no está en esta spec.
+- Si los PDF salen sin estilos, el servidor no llega a su propia URL: hay que definir el parámetro `report.url`.

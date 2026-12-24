@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cabecera, datos del cliente y pie comunes al presupuesto y a la factura de cliente.
+         Los estilos están en static/src/css/report.css y solo afectan a lo que lleva la clase hg-doc. -->
+    <template id="hg_report_layout">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+        <t t-if="not company" t-set="company" t-value="o.company_id.sudo()"/>
+
+        <div t-attf-class="header hg-doc o_company_#{company.id}_layout">
+            <table class="hg-header">
+                <tr>
+                    <td>
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                    </td>
+                    <td class="hg-company">
+                        <strong t-field="company.name"/>
+                        <div t-if="company.street"><span t-esc="', '.join(filter(None, [company.street, company.street2]))"/></div>
+                        <div t-if="company.zip or company.city"><span t-field="company.zip"/> <span t-field="company.city"/></div>
+                        <div t-if="company.phone or company.mobile">
+                            <span>Tel.:</span>
+                            <span t-esc="' / '.join(filter(None, [company.phone, company.mobile]))"/>
+                        </div>
+                        <div t-if="company.email" t-field="company.email"/>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div t-attf-class="article hg-doc o_company_#{company.id}_layout"
+             t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <div class="hg-client">
+                <div class="hg-label">Datos del cliente</div>
+                <t t-call="web.address_layout"/>
+            </div>
+            <t t-out="0"/>
+        </div>
+
+        <div t-attf-class="footer hg-doc o_company_#{company.id}_layout">
+            <div class="hg-footer">
+                <div t-if="company.report_footer" t-field="company.report_footer"/>
+                <div>
+                    <span t-field="company.name"/>
+                    <t t-if="forced_vat or company.vat"> · <span>NIF:</span> <span t-esc="forced_vat or company.vat"/></t>
+                    <t t-if="o.name and o.name != '/'"> · <span t-field="o.name"/></t>
+                    <t t-if="report_type == 'pdf'"> · <span>Pág.</span> <span class="page"/> / <span class="topage"/></t>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Texto de una línea: el primer renglón es el título -->
+    <template id="hg_report_line_name">
+        <t t-set="line_text" t-value="(line.name or '').strip().split('\n', 1)"/>
+        <div class="hg-line-title" t-esc="line_text[0]"/>
+        <div t-if="len(line_text) > 1" class="hg-line-text" t-esc="line_text[1]" t-options="{'widget': 'text'}"/>
+    </template>
+
+    <!-- También se usa en el resumen de la web -->
+    <template id="reduced_vat_text">
+        <p class="hg-reduced-vat">En caso de tratarse de vivienda habitual, podríamos acogernos al IVA reducido del 10% siempre y cuando se esté empadronado en la vivienda y en el DNI aparezca esa dirección (art. 91.Uno.2 10ª de la Ley 37/1992 del 28 de diciembre del Impuesto del Valor Añadido).</p>
+    </template>
+</odoo>

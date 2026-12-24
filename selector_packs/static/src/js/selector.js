@@ -731,6 +731,7 @@
                         </tbody>
                     </table>
                     <div class="hg-summary-total" id="hg-summary-total">Calculando el total…</div>
+                    ${document.getElementById('hg-reduced-vat')?.innerHTML || ''}
                 </div>
 
                 <div class="hg-actions">

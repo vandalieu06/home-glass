@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Textos del presupuesto y la factura, tomados de las plantillas de la clienta con los ajustes de la spec 1.1/06.
+         Se editan en Ventas > Packs web y -u no los pisa. En bases ya instaladas los carga una vez la migración 15.0.1.1.4.
+         No llevan color, medida ni modelo: el presupuesto añade lo que elige el cliente. -->
+    <data noupdate="1">
+
+        <!-- BASIC (PRE/25506) -->
+        <record id="pack_reforma_basic_line_4" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">REFORMA BAÑO</field>
+            <field name="quote_description">Quitar bañera actual e instalar plato de ducha nuevo.
+Colocación de alicatado solo en alto bañera en todo el perímetro.
+Creación de base de mortero para la colocación del plato de ducha conectando válvula de desagüe a tubería de PVC existente.
+Incluye mortero y materiales de agarre y desescombro.
+NO INCLUYE subir grifo de bañera actual para altura de ducha.</field>
+        </record>
+        <record id="pack_reforma_basic_materiales" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">MATERIALES VARIOS</field>
+            <field name="quote_description">Incluye borada y material de agarre.</field>
+        </record>
+        <record id="pack_reforma_basic_step_plato" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">PLATO DE DUCHA RESINA ALIGERADO</field>
+            <field name="quote_description">Plato de ducha «Todo Masa» aligerado, rejilla de acero, textura pizarra antideslizante, recubrimiento exterior con GEL COAT, altura 3 cm, válvula de 90 gran caudal incluida y certificado antirresbaladicidad máximo C3.</field>
+        </record>
+        <record id="pack_reforma_basic_step_mampara" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">FAST MOD A-20 BLANCO TRANS</field>
+            <field name="quote_reference">FL-A20-BT</field>
+            <field name="quote_description">Mampara de 1 hoja fija y 1 hoja corredera sin guía inferior.
+Con rodamientos tándem de acero inoxidable.
+Color blanco.
+Vidrio transparente de seguridad de 6 mm.
+Tratamiento antical incluido.
+Instalación incluida.</field>
+        </record>
+
+        <!-- BASIC PLUS (PRE/25704) -->
+        <record id="pack_reforma_basic_plus_line_5" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">REFORMA BAÑO</field>
+            <field name="quote_description">Quitar bañera actual e instalar plato de ducha nuevo.
+Colocación de alicatado solo en alto bañera hasta la nueva altura del grifo en todo el perímetro.
+Creación de base de mortero para la colocación del plato de ducha conectando válvula de desagüe a tubería de PVC existente.
+Subir grifo de bañera actual para altura de ducha.
+Incluye mortero y materiales de agarre y desescombro.</field>
+        </record>
+        <record id="pack_reforma_basic_plus_materiales" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">MATERIALES VARIOS</field>
+            <field name="quote_description">Incluye borada y material de agarre.</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_plato" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">PLATO DE DUCHA RESINA ALIGERADO</field>
+            <field name="quote_description">Plato de ducha «Todo Masa» aligerado, rejilla de acero, textura pizarra antideslizante, recubrimiento exterior con GEL COAT, altura 3 cm, válvula de 90 gran caudal incluida y certificado antirresbaladicidad máximo C3.</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_mampara" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">MAMPARA MOD. A-20 TRANSPARENTE</field>
+            <field name="quote_reference">PRO-120 TRANSP.</field>
+            <field name="quote_description">Mampara de 1 hoja fija y 1 hoja corredera sin guía inferior.
+Con rodamientos tándem de acero inoxidable.
+Vidrio transparente de seguridad de 6 mm.
+Tratamiento antical incluido.
+Instalación incluida.</field>
+        </record>
+        <record id="pack_reforma_basic_plus_step_grifo" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">GRIFOS</field>
+            <field name="quote_description">Conjunto de ducha STAR en acero inoxidable, con barra extensible de 79,5 a 122 cm, soporte de mango regulable en altura, duchón de 20 cm y monomando TESLA en acabado cromo brillo.</field>
+        </record>
+
+        <!-- PREMIUM (PRE/25705) -->
+        <record id="pack_reforma_premium_reforma" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">REFORMA BAÑO</field>
+            <field name="quote_description">Quitar bañera actual e instalar plato de ducha nuevo.
+Colocación de alicatado en todo el perímetro de la ducha.
+Creación de base de mortero para la colocación del plato de ducha conectando válvula de desagüe a tubería de PVC existente.
+Subir grifo de bañera actual para altura de ducha.
+Incluye mortero y materiales de agarre y desescombro.</field>
+        </record>
+        <record id="pack_reforma_premium_materiales" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">MATERIALES VARIOS</field>
+            <field name="quote_description">Incluye borada y material de agarre.</field>
+        </record>
+        <record id="pack_reforma_premium_step_plato" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">PLATO DE DUCHA RESINA ALIGERADO</field>
+            <field name="quote_description">Plato de ducha «Todo Masa» aligerado, rejilla de acero, textura pizarra antideslizante, recubrimiento exterior con GEL COAT, altura 3 cm, válvula de 90 gran caudal incluida y certificado antirresbaladicidad máximo C3.</field>
+        </record>
+        <record id="pack_reforma_premium_step_mampara" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">MAMPARA MOD. A-20 TRANSPARENTE</field>
+            <field name="quote_reference">PRO-120 TRANSP.</field>
+            <field name="quote_description">Mampara de 1 hoja fija y 1 hoja corredera sin guía inferior.
+Con rodamientos tándem de acero inoxidable.
+Vidrio transparente de seguridad de 6 mm.
+Tratamiento antical incluido.
+Instalación incluida.</field>
+        </record>
+        <record id="pack_reforma_premium_step_grifo" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">GRIFOS</field>
+            <field name="quote_description">Conjunto de ducha STAR en acero inoxidable, con barra extensible de 79,5 a 122 cm, soporte de mango regulable en altura, duchón de 20 cm y monomando TESLA en acabado cromo brillo.</field>
+        </record>
+
+        <!-- PREMIUM PLUS (PRE/25706) -->
+        <record id="pack_reforma_premium_plus_reforma" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">REFORMA BAÑO</field>
+            <field name="quote_description">Quitar bañera actual e instalar plato de ducha nuevo.
+Colocación de alicatado en todo el perímetro de la ducha.
+Creación de base de mortero para la colocación del plato de ducha conectando válvula de desagüe a tubería de PVC existente.
+Subir grifo de bañera actual para altura de ducha.
+Incluye mortero y materiales de agarre y desescombro.</field>
+        </record>
+        <record id="pack_reforma_premium_plus_materiales" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">MATERIALES VARIOS</field>
+            <field name="quote_description">Incluye borada y material de agarre.</field>
+        </record>
+        <record id="pack_reforma_premium_plus_step_plato" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">PLATO DE DUCHA RESINA ALIGERADO</field>
+            <field name="quote_description">Plato de ducha «Todo Masa» aligerado, rejilla de acero, textura pizarra antideslizante, recubrimiento exterior con GEL COAT, altura 3 cm, válvula de 90 gran caudal incluida y certificado antirresbaladicidad máximo C3.</field>
+        </record>
+        <record id="pack_reforma_premium_plus_step_mampara" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">MAMPARA MOD. A-20 TRANSPARENTE</field>
+            <field name="quote_reference">PRO-120 TRANSP.</field>
+            <field name="quote_description">Mampara de 1 hoja fija y 1 hoja corredera sin guía inferior.
+Con rodamientos tándem de acero inoxidable.
+Vidrio transparente de seguridad de 6 mm.
+Tratamiento antical incluido.
+Instalación incluida.</field>
+        </record>
+        <record id="pack_reforma_premium_plus_step_grifo" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">GRIFOS</field>
+            <field name="quote_description">Conjunto de ducha STAR en acero inoxidable, con barra extensible de 79,5 a 122 cm, soporte de mango regulable en altura, duchón de 20 cm y monomando TESLA en acabado cromo brillo.</field>
+        </record>
+
+        <!-- Integral BASIC (PRE/25682) -->
+        <record id="pack_reforma_integral_basic_line_7" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">REFORMA</field>
+            <field name="quote_description">Demolición de alicatado y solería actual.
+Quitar bañera actual o plato de ducha e instalar plato de ducha nuevo.
+Nuevas instalaciones de fontanería y electricidad.
+Colocación de solería y alicatado.
+Instalación de sanitarios.
+Instalación de 1 punto de luz + enchufe y mecanismo nuevo.
+Pintura de techo color blanco.
+Material de pegamento para alicatado y mortero para el suelo de la ducha incluido en el precio.
+Instalación de la mampara incluida en el precio.</field>
+        </record>
+        <record id="pack_reforma_integral_basic_materiales" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">MATERIALES VARIOS</field>
+            <field name="quote_description">Azulejos para alicatado y solería.
+Incluye borada y material de agarre.
+Envío de material no incluido.</field>
+        </record>
+        <record id="pack_reforma_integral_basic_iluminacion" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">ILUMINACIÓN PERIMETRAL MD-KLIMA</field>
+            <field name="quote_reference">ILUM-PER</field>
+            <field name="quote_description">Conjunto de 2 enchufes + 2 interruptores + foco.</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_plato" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">PLATO DE DUCHA DE RESINA</field>
+            <field name="quote_description">Plato de ducha «Todo Masa» aligerado, rejilla de acero, textura pizarra antideslizante, recubrimiento exterior con GEL COAT, altura 3 cm, válvula de 90 gran caudal incluida y certificado antirresbaladicidad máximo C3.</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_mampara" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">FAST MOD A-40 TRANS</field>
+            <field name="quote_reference">FL-A40</field>
+            <field name="quote_description">Mampara modelo A-40. Mampara frontal de 2 fijos + 2 correderas, vidrio templado de seguridad de 6 mm transparente y tratamiento antical incluido.</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_mueble" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">MUEBLE DE BAÑO</field>
+            <field name="quote_description">Mueble de baño modelo Sansa integrado suspendido de 80 cm, con lavabo cerámico integrado + espejo Murano + luminaria Uri 30.</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_grifo" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">GRIFOS</field>
+            <field name="quote_description">Columna de ducha con monomando KAPPA + monomando lavabo KAPPA en color cromado.</field>
+        </record>
+        <record id="pack_reforma_integral_basic_step_sanitario" model="hg.pack.step" forcecreate="0">
+            <field name="quote_title">SANITARIOS</field>
+            <field name="quote_description">Inodoro Dessin completo adosado a pared TEEKA, porcelana blanca.</field>
+        </record>
+
+        <!-- Integral PREMIUM: la misma obra que el Integral BASIC -->
+        <record id="pack_reforma_integral_premium_line_51" model="hg.pack.concept" forcecreate="0">
+            <field name="quote_title">REFORMA</field>
+            <field name="quote_description">Demolición de alicatado y solería actual.
+Quitar bañera actual o plato de ducha e instalar plato de ducha nuevo.
+Nuevas instalaciones de fontanería y electricidad.
+Colocación de solería y alicatado.
+Instalación de sanitarios.
+Instalación de 1 punto de luz + enchufe y mecanismo nuevo.
+Pintura de techo color blanco.
+Material de pegamento para alicatado y mortero para el suelo de la ducha incluido en el precio.
+Instalación de la mampara incluida en el precio.</field>
+        </record>
+    </data>
+</odoo>

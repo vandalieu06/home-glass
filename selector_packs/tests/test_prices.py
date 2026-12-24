@@ -64,10 +64,10 @@ class TestPrices(SelectorCase):
     def test_step_included_in_a_concept_has_no_own_line(self):
         pack = self._fixed_pack('pack_reforma_basic')
         concept = self.env.ref('selector_packs.pack_reforma_basic_materiales')
-        concept.quote_description = 'Primer renglón\nSegundo renglón'
+        concept.with_context(lang='en_US').quote_description = 'Primer renglón\nSegundo renglón'
         step = self.env.ref('selector_packs.pack_reforma_basic_step_azulejo')
         self.assertEqual(step.included_concept_id, concept)
-        order = self._order(self._create_lead(pack))
+        order = self._order(self._create_lead(pack, dict(self._choose(pack), lang='en_US')))
         tile = step.line_ids.product_tmpl_id
         self.assertFalse(order.order_line.product_id.product_tmpl_id & tile)
         text = order.order_line.filtered(lambda l: l.product_id.product_tmpl_id == concept.product_tmpl_id).name

@@ -1,0 +1,47 @@
+/* Presupuesto y factura de cliente. Verdes del logo de Home Glass, no los colores de DESIGN.md.
+   El motor de PDF es un WebKit antiguo: sin flex, grid ni variables CSS. */
+
+.hg-doc { font-size: 13px; color: #222222; }
+
+.hg-doc .hg-header { width: 100%; border-bottom: 3px solid #58a038; }
+.hg-doc .hg-header td { padding: 0 0 8px 0; vertical-align: bottom; }
+.hg-doc .hg-header img { height: 88px; }
+.hg-doc .hg-company { text-align: right; font-size: 12px; line-height: 1.45; color: #555555; }
+.hg-doc .hg-company strong { font-size: 14px; color: #206830; }
+
+/* Cliente a la derecha y título a la izquierda, a la misma altura */
+.hg-doc .hg-client { float: right; width: 45%; margin: 12px 0 18px 0; padding: 8px 14px; border-left: 3px solid #c0d050; }
+.hg-doc .hg-client .row { display: block; margin: 0; }
+.hg-doc .hg-client .row > div { max-width: none; width: auto; margin: 0; padding: 0; }
+.hg-doc .hg-client address { margin: 0; }
+.hg-doc .hg-label { font-size: 11px; color: #206830; font-weight: bold; }
+.hg-doc .page h2 { margin: 18px 0 0 0; padding: 0; font-size: 24px; line-height: 1.3; font-weight: bold; color: #206830; }
+
+.hg-doc #informations { clear: both; display: table; table-layout: fixed; width: 100%; margin: 0 0 18px 0 !important; }
+.hg-doc #informations > div { display: table-cell; width: auto; max-width: none; padding: 0; vertical-align: top; }
+.hg-doc #informations strong { display: block; padding: 5px 10px; background: #206830; color: #ffffff; font-size: 12px; white-space: nowrap; }
+.hg-doc #informations p { margin: 0; padding: 6px 10px; font-weight: bold; }
+
+.hg-doc .o_main_table { width: 100%; margin-bottom: 14px; border-bottom: 2px solid #206830; }
+.hg-doc .o_main_table thead th { padding: 6px 10px; border: 0; background: #206830; color: #ffffff; font-size: 12px; white-space: nowrap; }
+.hg-doc .o_main_table tbody td { padding: 9px 10px; border: 0; border-top: 1px solid #dfe5da; vertical-align: top; }
+.hg-doc .o_main_table tbody tr:first-child td { border-top: 0; }
+.hg-doc .o_main_table tr { page-break-inside: avoid; }
+.hg-doc .o_line_section td { background: #eef4e4; color: #206830; font-weight: bold; }
+.hg-doc .hg-line-title { font-weight: bold; }
+.hg-doc .hg-line-text { margin-top: 2px; font-size: 12px; line-height: 1.4; color: #4a4a4a; }
+
+.hg-doc #total { page-break-inside: avoid; }
+.hg-doc #total table { margin-bottom: 8px; background: #f3f7ea; }
+.hg-doc #total td { padding: 6px 12px; border: 0; }
+.hg-doc #total tr.o_total td { background: #206830; color: #ffffff; font-size: 16px; font-weight: bold; }
+.hg-doc .hg-tax-note { text-align: right; font-size: 11px; color: #555555; }
+
+.hg-doc .hg-block { margin-top: 16px; page-break-inside: avoid; }
+.hg-doc .hg-block h4 { margin: 0 0 6px 0; padding-bottom: 3px; border-bottom: 1px solid #58a038; font-size: 14px; font-weight: bold; color: #206830; }
+.hg-doc .hg-block p { margin: 0 0 6px 0; font-size: 12px; line-height: 1.45; }
+.hg-doc .hg-bank { display: block; margin-top: 2px; font-size: 13px; }
+.hg-doc .hg-legal { margin-top: 16px; font-size: 10px; line-height: 1.4; color: #666666; white-space: pre-line; }
+
+.hg-doc .hg-footer { padding-top: 6px; border-top: 1px solid #58a038; text-align: center; font-size: 11px; color: #666666; }
+.hg-doc .hg-footer p { margin: 0; }

@@ -48,10 +48,12 @@
                                         <h3 t-esc="pack.name"/>
                                     </div>
                                     <p class="hg-pack-desc" t-esc="pack.description or 'Servicio de reforma'"/>
-                                    <!-- <div class="hg-pack-price">
-                                        <span class="price-label">Desde</span>
-                                        <span class="price-value" t-esc="'%.2f' % pack.list_price + '€'"/>
-                                    </div> -->
+                                    <div t-if="prices[pack.id]" class="hg-pack-price">
+                                        <span t-if="not pack.fixed_price" class="price-label">Desde</span>
+                                        <span class="price-value" t-esc="prices[pack.id]"
+                                              t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                        <span class="price-label">IVA incluido</span>
+                                    </div>
                                     <a t-att-href="'/reformas/packs/%s' % pack.id"
                                        class="hg-btn hg-btn-primary">
                                         Seleccionar
@@ -90,6 +92,11 @@
                         <!-- El contenido se renderiza desde JavaScript -->
                     </div>
                 </main>
+
+                <!-- Aviso que selector.js copia bajo el total del resumen -->
+                <div id="hg-reduced-vat" style="display:none;">
+                    <t t-call="selector_packs.reduced_vat_text"/>
+                </div>
 
                 <!-- Productos como JSON en data attribute -->
                 <div id="hg-products-data" style="display:none;">

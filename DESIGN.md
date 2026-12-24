@@ -378,6 +378,9 @@ components:
     padding: "{spacing.xl}"
 ---
 
+> **Excepción:** el presupuesto y la factura en PDF no siguen este sistema, sino los verdes del logo de Home Glass, como los presupuestos originales (spec 1.1/06, `selector_packs/static/src/css/report.css`).
+
+
 ## Overview
 
 MiniMax stages itself as a Chinese AI infrastructure brand with a sophisticated dual identity. Marketing surfaces and platform pages anchor in stark white canvas with deep-black typographic emphasis — the brand voice is confident, technical, almost editorial. But each model release gets its own vibrant gradient identity card: M2.7 in volcanic coral-red, Music 2.6 in magenta-pink, Hailuo in deep blue, Speech 2.8 in saturated orange-purple. Together these vibrant tiles read like album covers laid out on the homepage — each one declaring its own product personality.

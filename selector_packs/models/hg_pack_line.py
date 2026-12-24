@@ -56,3 +56,21 @@ class HgPackLine(models.Model):
         """Valores de un atributo del producto que se ofrecen en este pack"""
         self.ensure_one()
         return attribute_line.value_ids & self.allowed_value_ids or attribute_line.value_ids
+
+    def _get_cheapest_variant(self):
+        """Variante más barata de las que ofrece este pack, o vacío si no hay ninguna"""
+        self.ensure_one()
+        template = self.product_tmpl_id
+        offered = self.env['product.template.attribute.value']
+        cheapest = self.env['product.template.attribute.value']
+        for attribute_line in template.attribute_line_ids:
+            values = attribute_line.product_template_value_ids.filtered(
+                lambda v: v.ptav_active and v.product_attribute_value_id in self._get_offered_values(attribute_line))
+            offered |= values
+            cheapest |= values.sorted('price_extra')[:1]
+        variant = template._get_variant_for_combination(cheapest)
+        if variant.active:
+            return variant
+        # Esa combinación no existe: hay que mirar todas las variantes, que pueden ser cientos
+        variants = template.product_variant_ids.filtered(lambda v: v.product_template_attribute_value_ids <= offered)
+        return variants.sorted('lst_price')[:1]

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Facturas y abonos de cliente con el diseño del presupuesto. Se hereda la plantilla de Odoo
+         para conservar sus datos legales; las facturas de proveedor siguen con el formato estándar. -->
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document">
+        <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+            <attribute name="t-call">{{'selector_packs.hg_report_layout' if o.is_sale_document(include_receipts=True) else 'web.external_layout'}}</attribute>
+        </xpath>
+        <xpath expr="//td[@name='account_invoice_line_name']/span" position="attributes">
+            <attribute name="t-if">not o.is_sale_document(include_receipts=True)</attribute>
+        </xpath>
+        <xpath expr="//td[@name='account_invoice_line_name']/span" position="after">
+            <t t-else="" t-call="selector_packs.hg_report_line_name"/>
+        </xpath>
+    </template>
+</odoo>

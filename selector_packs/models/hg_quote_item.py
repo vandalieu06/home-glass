@@ -38,7 +38,7 @@ class HgQuoteItem(models.AbstractModel):
         :param included: textos de lo elegido en los pasos incluidos en este concepto
         """
         self.ensure_one()
-        name = self.quote_title or variant.product_tmpl_id.name
+        name = title = self.quote_title or variant.product_tmpl_id.name
         detail = ''
         if values is not None:
             detail = self._get_choice_text(variant, values, fixed_price, with_product=bool(self.quote_title))
@@ -48,6 +48,7 @@ class HgQuoteItem(models.AbstractModel):
             name = f'{name} ({self.quote_reference})'
         return {
             'product': variant,
+            'title': title,
             'detail': detail,
             'name': '\n'.join(filter(None, [name, detail, self.quote_description])),
             'quantity': quantity,

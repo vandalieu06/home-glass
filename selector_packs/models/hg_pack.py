@@ -103,6 +103,19 @@ class HgPack(models.Model):
             lines.append(step._prepare_quote_line(variant, 1, self.fixed_price, values))
         return lines
 
+    def _get_web_price(self):
+        """Total con IVA de la tarjeta de la web. Sin precio cerrado, el de la elección más barata"""
+        self.ensure_one()
+        if self.fixed_price:
+            return self.amount_total
+        choices = []
+        for step in self._get_visible_steps():
+            variants = [variant for variant in map(lambda l: l._get_cheapest_variant(), step._get_lines()) if variant]
+            if not variants:
+                return 0.0
+            choices.append((step, min(variants, key=lambda v: v.lst_price), self.env['product.attribute.value']))
+        return self._get_quote_totals(self._get_quote_lines(choices))['amount_total']
+
     def _get_quote_totals(self, lines):
         """Base, IVA y total, con el mismo cálculo que el pedido de venta"""
         currency = self.env.company.currency_id

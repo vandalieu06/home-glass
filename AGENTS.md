@@ -19,6 +19,7 @@
 
 - `server/prod.sh` (`history`, `inspect`, `backup`) se conecta a **producción** y pide la contraseña por terminal: lo ejecuta el usuario.
 - La imagen `odoo:15.0` es amd64 y va emulada en Mac ARM. Por eso `limit_memory_soft` y `limit_memory_hard` están a 0 en `server/config/odoo.conf`: con límite, Odoo se reinicia en bucle.
+- `report.url` vale `http://localhost:8069` en la BD local: sin él, los PDF salen sin estilos. Ojo: al compilar los estilos de un PDF Odoo hace `commit`, también en `odoo shell`.
 - El código de Odoo está dentro del contenedor, en `/usr/lib/python3/dist-packages/odoo`. Leerlo antes de asumir comportamiento del core o de la API (es Odoo 15, no 16+).
 
 ## Interactuar con la instancia
@@ -45,10 +46,10 @@
   - Los pasos del selector se definen por pack: `hg.pack` (el pack; no es un producto), `hg.step` (tipos de paso), `hg.pack.step` (paso de un pack, con orden), `hg.pack.line` (producto de un paso) y `hg.pack.concept` (servicio siempre incluido). Se editan en Ventas > Packs web. Un paso vacío no sale en la web ni suma.
   - Precio: con «Precio cerrado» (`hg.pack.fixed_price`) se suman los importes de pasos y conceptos (`hg.quote.item`); sin él, los precios de los productos. Lo calcula siempre `hg.pack._get_quote_lines()` en el servidor, y `_get_choices()` del controller valida lo que envía el navegador.
   - Opciones por pack: en `hg.pack.line` (`allowed_value_ids`, `default_value_ids`, `info_text`); no hay nada por pack en el código. `is_published` decide qué packs salen en la web; los usuarios internos ven también los no publicados.
-  - Los datos iniciales de precios y opciones están en `data/08_*.xml` y `data/09_*.xml`; las migraciones cargan esos mismos archivos con `convert_file(..., mode="init")`.
+  - Los datos iniciales de precios y opciones están en `data/08_*.xml` a `data/11_*.xml` (los textos del presupuesto, en `11`); las migraciones cargan esos mismos archivos con `convert_file(..., mode="init")`.
   - Nada debe depender de nombres de productos o atributos: están traducidos a 3 idiomas.
 - `product_combo_pack`: módulo externo de Cybrosys **en retirada**. `selector_packs` ya no lo usa (spec 1.1/09). Su carpeta sigue en el repo solo hasta desinstalarlo en producción; no añadir nada que dependa de él.
-- `DESIGN.md` es el sistema de diseño (MiniMax) que aplican tanto `website.css` como el reporte PDF QWeb. Leerlo antes de cambiar estilos.
+- `DESIGN.md` es el sistema de diseño (MiniMax) de la web. El presupuesto y la factura usan los verdes del logo: piezas comunes en `views/report_layout.xml` y estilos en `static/src/css/report.css`. Leerlo antes de cambiar estilos.
 - i18n en `selector_packs/i18n/*.po` (es/ca/en); `translate_modules = ['all']` en `odoo.conf`.
 
 ## Convenciones

@@ -17,6 +17,8 @@ class SelectorPacksController(http.Controller):
 
         values = {
             'packs': packs,
+            'prices': {pack.id: pack._get_web_price() for pack in packs},
+            'currency': request.env.company.currency_id,
         }
         return request.render('selector_packs.packs_home', values)
 
@@ -30,7 +32,7 @@ class SelectorPacksController(http.Controller):
         categories_data = self._get_pack_categories(pack_id)
 
         labour_products = [
-            {'name': line['name'], 'price': line['price_unit'] * line['quantity']}
+            {'name': line['title'], 'price': line['price_unit'] * line['quantity']}
             for line in pack._get_quote_lines([])
         ]
 
@@ -199,8 +201,11 @@ class SelectorPacksController(http.Controller):
             'user_id': request.env.ref('base.user_admin').id,
         })
 
-        sale_order = request.env['sale.order'].sudo().create({
+        # Comercial de la oportunidad, sin otro aviso: por defecto quedaría «Public user»
+        SaleOrder = request.env['sale.order'].sudo().with_context(mail_auto_subscribe_no_notify=True)
+        sale_order = SaleOrder.create({
             'partner_id': partner.id,
+            'user_id': lead.user_id.id,
             'opportunity_id': lead.id,
             'origin': lead.name,
             'hg_pack_id': pack.id,
@@ -410,8 +415,7 @@ class SelectorPacksController(http.Controller):
 
         rows = ''
         for line in quote_lines:
-            title = line['name'].split('\n')[0]
-            rows += f'<li><b>{html_escape(title)}</b>'
+            rows += f"<li><b>{html_escape(line['title'])}</b>"
             if line['detail']:
                 rows += f": {html_escape(line['detail'])}"
             if not order.hg_pack_id.fixed_price:

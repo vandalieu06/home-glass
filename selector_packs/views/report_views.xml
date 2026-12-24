@@ -13,273 +13,108 @@
     <template id="report_presupuesto_template">
         <t t-call="web.html_container">
             <t t-foreach="docs.sudo()" t-as="o">
-                <t t-set="partner" t-value="o.partner_id.sudo()"/>
-                <t t-set="lines" t-value="o.order_line.sudo()"/>
-
-                <t t-call="web.basic_layout">
-                    <style>
-                        /* MiniMax-inspired design for PDF report */
-
-                        @page {
-                            margin: 20mm 15mm;
-                        }
-
-                        body {
-                            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-                            color: #222222;
-                            font-size: 10pt;
-                            line-height: 1.50;
-                            margin: 0;
-                            padding: 0;
-                        }
-
-                        .hg-report {
-                            max-width: 720px;
-                            margin: 0 auto;
-                        }
-
-                        /* Accent strip */
-                        .hg-report-accent {
-                            height: 4px;
-                            background: #ff5530;
-                            margin-bottom: 32px;
-                            border-radius: 2px;
-                        }
-
-                        /* Header */
-                        .hg-report-header {
-                            display: flex;
-                            justify-content: space-between;
-                            align-items: flex-start;
-                            margin-bottom: 32px;
-                            padding-bottom: 20px;
-                            border-bottom: 1px solid #e5e7eb;
-                        }
-
-                        .hg-report-title h1 {
-                            font-size: 24pt;
-                            font-weight: 600;
-                            color: #0a0a0a;
-                            margin: 0 0 4px 0;
-                            letter-spacing: -0.5px;
-                            line-height: 1.25;
-                        }
-
-                        .hg-report-title .hg-report-sub {
-                            font-size: 10pt;
-                            color: #5f5f5f;
-                            margin: 0;
-                        }
-
-                        .hg-report-meta {
-                            text-align: right;
-                        }
-
-                        .hg-report-meta p {
-                            margin: 2px 0;
-                            font-size: 9pt;
-                            color: #5f5f5f;
-                        }
-
-                        .hg-report-meta strong {
-                            color: #0a0a0a;
-                        }
-
-                        .hg-report-meta .hg-meta-value {
-                            color: #222222;
-                            font-weight: 500;
-                        }
-
-                        /* Section labels */
-                        .hg-section-label {
-                            font-size: 7pt;
-                            font-weight: 600;
-                            color: #a8aab2;
-                            text-transform: uppercase;
-                            letter-spacing: 1px;
-                            margin-bottom: 8px;
-                        }
-
-                        /* Client info card */
-                        .hg-client-card {
-                            background: #f7f8fa;
-                            border: 1px solid #e5e7eb;
-                            border-radius: 8px;
-                            padding: 16px 20px;
-                            margin-bottom: 28px;
-                        }
-
-                        .hg-client-card .hg-client-name {
-                            font-size: 12pt;
-                            font-weight: 600;
-                            color: #0a0a0a;
-                            margin: 0 0 4px 0;
-                        }
-
-                        .hg-client-card p {
-                            margin: 2px 0;
-                            font-size: 9pt;
-                            color: #45515e;
-                        }
-
-                        .hg-client-card .hg-client-label {
-                            color: #8e8e93;
-                        }
-
-                        /* Table styling */
-                        .hg-table-wrap {
-                            border: 1px solid #e5e7eb;
-                            border-radius: 8px;
-                            overflow: hidden;
-                            margin-bottom: 20px;
-                        }
-
-                        .hg-table {
-                            width: 100%;
-                            border-collapse: collapse;
-                            font-size: 9pt;
-                        }
-
-                        .hg-table thead th {
-                            background: #f7f8fa;
-                            color: #5f5f5f;
-                            font-size: 7pt;
-                            font-weight: 600;
-                            text-transform: uppercase;
-                            letter-spacing: 0.5px;
-                            padding: 10px 14px;
-                            text-align: left;
-                            border-bottom: 1px solid #e5e7eb;
-                        }
-
-                        .hg-table thead th.hg-text-right {
-                            text-align: right;
-                        }
-
-                        .hg-table tbody td {
-                            padding: 10px 14px;
-                            border-bottom: 1px solid #eaecf0;
-                            color: #222222;
-                            vertical-align: top;
-                        }
-
-                        .hg-table tbody tr:last-child td {
-                            border-bottom: none;
-                        }
-
-                        .hg-table .hg-text-right {
-                            text-align: right;
-                        }
-
-                        .hg-table .hg-prod-name {
-                            font-weight: 500;
-                            color: #0a0a0a;
-                        }
-
-                        .hg-table .hg-prod-variant {
-                            display: block;
-                            font-size: 8pt;
-                            color: #8e8e93;
-                            margin-top: 2px;
-                        }
-
-                        /* Total row */
-                        .hg-total-row td {
-                            padding: 12px 14px;
-                            background: #f7f8fa;
-                            font-weight: 600;
-                            font-size: 11pt;
-                            color: #0a0a0a;
-                            border-top: 1px solid #e5e7eb;
-                        }
-
-                        .hg-total-row .hg-text-right {
-                            text-align: right;
-                        }
-
-                        /* Empty variant label */
-                        /* Footer */
-                        .hg-report-footer {
-                            margin-top: 40px;
-                            padding-top: 16px;
-                            border-top: 1px solid #e5e7eb;
-                            text-align: center;
-                            font-size: 8pt;
-                            color: #a8aab2;
-                        }
-                    </style>
-
-                    <div class="hg-report">
-                        <div class="hg-report-accent"/>
-
-                        <div class="hg-report-header">
-                            <div class="hg-report-title">
-                                <h1>Presupuesto</h1>
-                                <p class="hg-report-sub">Referencia: <strong><span t-field="o.name"/></strong></p>
-                            </div>
-                            <div class="hg-report-meta">
-                                <p>Fecha: <span class="hg-meta-value"><span t-field="o.date_order" t-options='{"widget": "date"}'/></span></p>
-                                <p t-if="o.user_id">Comercial: <span class="hg-meta-value" t-field="o.user_id.name"/></p>
-                            </div>
-                        </div>
-
-                        <div t-if="o.origin" class="hg-client-card">
-                            <p><span class="hg-client-label">Pack:</span> <span t-field="o.origin"/></p>
-                        </div>
-
-                        <div class="hg-client-card">
-                            <p class="hg-client-name" t-field="partner.name"/>
-                            <p t-if="partner.email"><span class="hg-client-label">Email:</span> <span t-field="partner.email"/></p>
-                            <p t-if="partner.phone"><span class="hg-client-label">Teléfono:</span> <span t-field="partner.phone"/></p>
-                            <p t-if="partner.street"><span class="hg-client-label">Dirección:</span> <span t-field="partner.street"/></p>
-                        </div>
-
-                        <div class="hg-table-wrap">
-                            <table class="hg-table">
-                                <thead>
-                                    <tr>
-                                        <th>Producto</th>
-                                        <th class="hg-text-right">Cant.</th>
-                                        <th class="hg-text-right">Precio Ud.</th>
-                                        <th class="hg-text-right">Subtotal</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <t t-foreach="lines" t-as="line">
-                                        <t t-set="product" t-value="line.product_id.sudo()"/>
-                                        <tr>
-                                            <td>
-                                                <span class="hg-prod-name" t-field="line.name"/>
-                                                <!-- En los pedidos de la web, la elección ya va en el texto de la línea -->
-                                                <t t-if="not o.hg_pack_id and product.product_template_attribute_value_ids">
-                                                    <span class="hg-prod-variant">
-                                                        <t t-foreach="product.product_template_attribute_value_ids.sudo()" t-as="ptav">
-                                                            <span t-field="ptav.name"/><t t-if="not ptav_last">, </t>
-                                                        </t>
-                                                    </span>
-                                                </t>
-                                            </td>
-                                            <td class="hg-text-right"><span t-field="line.product_uom_qty"/></td>
-                                            <td class="hg-text-right"><span t-field="line.price_unit" t-options='{"digits": 2}'/> €</td>
-                                            <td class="hg-text-right"><span t-field="line.price_subtotal" t-options='{"digits": 2}'/></td>
-                                        </tr>
-                                    </t>
-                                </tbody>
-                                <tfoot>
-                                    <tr class="hg-total-row">
-                                        <td colspan="3">Total presupuesto</td>
-                                        <td class="hg-text-right"><span t-field="o.amount_total" t-options='{"digits": 2}'/> €</td>
-                                    </tr>
-                                </tfoot>
-                            </table>
-                        </div>
-
-                        <div class="hg-report-footer">
-                            Presupuesto generado el <span t-field="o.write_date" t-options='{"widget": "date"}'/> · Válido por 30 días
-                        </div>
-                    </div>
-                </t>
+                <t t-call="selector_packs.report_presupuesto_document" t-lang="o.partner_id.lang"/>
             </t>
+        </t>
+    </template>
+
+    <!-- Usa las mismas clases que la factura de Odoo, para compartir estilos con ella -->
+    <template id="report_presupuesto_document">
+        <t t-call="selector_packs.hg_report_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+            <t t-set="address">
+                <address t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["name", "address", "phone", "email"], "no_marker": True}'/>
+                <div t-if="o.partner_id.vat"><span>NIF:</span> <span t-field="o.partner_id.vat"/></div>
+            </t>
+            <div class="page">
+                <h2><span>Presupuesto</span> <span t-field="o.name"/></h2>
+
+                <div id="informations" class="row">
+                    <div class="col-auto">
+                        <strong>Fecha</strong>
+                        <p t-field="o.date_order" t-options='{"widget": "date"}'/>
+                    </div>
+                    <div class="col-auto" t-if="o.hg_pack_id">
+                        <strong>Pack</strong>
+                        <p t-field="o.hg_pack_id.name"/>
+                    </div>
+                    <div class="col-auto" t-if="o.partner_id.ref">
+                        <strong>Nº cliente</strong>
+                        <p t-field="o.partner_id.ref"/>
+                    </div>
+                    <div class="col-auto" t-if="o.validity_date">
+                        <strong>Válido hasta</strong>
+                        <p t-field="o.validity_date"/>
+                    </div>
+                </div>
+
+                <t t-set="display_discount" t-value="any(l.discount for l in o.order_line)"/>
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th>Nombre / Descripción</th>
+                            <th class="text-right">Cantidad</th>
+                            <th class="text-right">Importe/u.</th>
+                            <th t-if="display_discount" class="text-right">Dto.</th>
+                            <th>IVA</th>
+                            <th class="text-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.order_line" t-as="line"
+                            t-att-class="{'line_section': 'o_line_section', 'line_note': 'o_line_note'}.get(line.display_type)">
+                            <t t-if="line.display_type">
+                                <td colspan="99"><span t-field="line.name" t-options="{'widget': 'text'}"/></td>
+                            </t>
+                            <t t-else="">
+                                <td><t t-call="selector_packs.hg_report_line_name"/></td>
+                                <td class="text-right"><span t-field="line.product_uom_qty"/></td>
+                                <td class="text-right"><span class="text-nowrap" t-field="line.price_unit"/></td>
+                                <td t-if="display_discount" class="text-right">
+                                    <span t-if="line.discount" class="text-nowrap"><t t-esc="line.discount" t-options='{"widget": "float", "precision": 0 if line.discount == int(line.discount) else 2}'/>%</span>
+                                </td>
+                                <td>
+                                    <div t-foreach="line.tax_id" t-as="tax" class="text-nowrap">
+                                        <t t-if="tax.amount_type == 'percent'"><t t-esc="tax.amount" t-options='{"widget": "float", "precision": 0 if tax.amount == int(tax.amount) else 2}'/>%</t>
+                                        <t t-else="" t-esc="tax.description or tax.name"/>
+                                    </div>
+                                </td>
+                                <td class="text-right"><span class="text-nowrap" t-field="line.price_subtotal"/></td>
+                            </t>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div id="total" class="row">
+                    <div class="col-6 ml-auto">
+                        <table class="table table-sm">
+                            <t t-set="tax_totals" t-value="json.loads(o.tax_totals_json)"/>
+                            <t t-call="account.document_tax_totals"/>
+                        </table>
+                    </div>
+                </div>
+                <p class="hg-tax-note">En el momento de la emisión de la factura se aplicarán los impuestos vigentes.</p>
+
+                <div class="hg-block">
+                    <h4>Forma de pago</h4>
+                    <p>50% a la aceptación del pedido, 40% antes de la instalación y 10% a la finalización del trabajo, por transferencia bancaria.</p>
+                    <t t-set="bank_account" t-value="o.company_id.partner_id.bank_ids[:1]"/>
+                    <p t-if="bank_account">
+                        <span>Para su aceptación se requiere el anticipo indicado mediante transferencia bancaria al número de cuenta</span>
+                        <strong class="hg-bank" t-field="bank_account.acc_number"/>
+                    </p>
+                    <p><strong>Financiación a 12 meses sin intereses.</strong></p>
+                </div>
+
+                <div class="hg-block">
+                    <h4>Condiciones de aceptación</h4>
+                    <p>Con la firma del presente presupuesto, el cliente declara haber revisado y aceptado en su totalidad las condiciones aquí descritas, confirmando que las especificaciones indicadas (color, tipo de vidrio, medidas y demás características técnicas) corresponden fielmente a lo solicitado.</p>
+                    <p>Asimismo, la firma implica la conformidad con los términos económicos y de ejecución, quedando este documento como prueba del acuerdo entre ambas partes.</p>
+                    <t t-call="selector_packs.reduced_vat_text"/>
+                </div>
+
+                <p t-if="o.company_id.hg_quote_legal" class="hg-legal" t-field="o.company_id.hg_quote_legal"/>
+            </div>
         </t>
     </template>
 
