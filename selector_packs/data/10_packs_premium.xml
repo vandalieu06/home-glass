@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Packs PREMIUM (PRE/25705) y PREMIUM PLUS (PRE/25706). Se editan en Ventas > Packs web y -u no los pisa.
+         En bases ya instaladas los carga una vez la migración 15.0.1.1.3. -->
+    <data noupdate="1">
+        <record id="mano_obra_reforma_premium" model="product.template">
+            <field name="name">Reforma Premium</field>
+            <field name="type">service</field>
+            <field name="list_price">1440.00</field>
+            <field name="description">Quitar bañera actual e instalar plato de ducha nuevo.
+Colocación de alicatado en todo el perímetro de la ducha.
+Creación de base de mortero para la colocación del plato de ducha
+conectando válvula de desagüe a tubería de PVC existente.
+Subir grifo de bañera actual para altura de ducha.
+Incluye mortero y materiales de agarre y desescombro.</field>
+        </record>
+
+        <!-- ========== PREMIUM ========== -->
+        <record id="pack_reforma_premium" model="hg.pack" forcecreate="0">
+            <field name="name">Reforma PREMIUM</field>
+            <field name="description">Cambio de bañera por plato de ducha con grifo y alicatado en todo el perímetro</field>
+            <field name="sequence">30</field>
+            <field name="fixed_price" eval="True"/>
+            <field name="is_published" eval="True"/>
+            <!-- Los pasos se crean debajo, no los de por defecto -->
+            <field name="step_ids" eval="[]"/>
+        </record>
+        <record id="pack_reforma_premium_reforma" model="hg.pack.concept" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium"/>
+            <field name="product_tmpl_id" ref="mano_obra_reforma_premium"/>
+            <field name="sequence">10</field>
+            <field name="amount">1440.00</field>
+        </record>
+        <record id="pack_reforma_premium_materiales" model="hg.pack.concept" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium"/>
+            <field name="product_tmpl_id" ref="concepto_materiales_varios"/>
+            <field name="sequence">20</field>
+            <field name="amount">120.00</field>
+        </record>
+        <record id="pack_reforma_premium_step_plato" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium"/>
+            <field name="step_id" ref="step_plato"/>
+            <field name="sequence">10</field>
+            <field name="amount">285.00</field>
+        </record>
+        <record id="pack_reforma_premium_line_plato_nature" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_premium_step_plato"/>
+            <field name="product_tmpl_id" ref="plato_nature"/>
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_color_plato_blanco'),
+            ])]"/>
+        </record>
+        <record id="pack_reforma_premium_step_azulejo" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium"/>
+            <field name="step_id" ref="step_azulejo"/>
+            <field name="sequence">20</field>
+            <field name="included_concept_id" ref="pack_reforma_premium_materiales"/>
+        </record>
+        <record id="pack_reforma_premium_line_azulejo_30x60_brillo" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_premium_step_azulejo"/>
+            <field name="product_tmpl_id" ref="azulejo_30x60_brillo"/>
+        </record>
+        <record id="pack_reforma_premium_line_azulejo_30x60_mate" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_premium_step_azulejo"/>
+            <field name="product_tmpl_id" ref="azulejo_30x60_mate"/>
+        </record>
+        <record id="pack_reforma_premium_line_revestimiento_30x90_brillo" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_premium_step_azulejo"/>
+            <field name="product_tmpl_id" ref="revestimiento_30x90_brillo"/>
+        </record>
+        <record id="pack_reforma_premium_line_revestimiento_30x90_mate" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_premium_step_azulejo"/>
+            <field name="product_tmpl_id" ref="revestimiento_30x90_mate"/>
+        </record>
+        <record id="pack_reforma_premium_step_mampara" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium"/>
+            <field name="step_id" ref="step_mampara"/>
+            <field name="sequence">30</field>
+            <field name="amount">431.00</field>
+        </record>
+        <record id="pack_reforma_premium_line_mampara_a20" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_a20"/>
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_color_mampara_blanco'),
+                ref('attr_vidrio_transparente'),
+            ])]"/>
+        </record>
+        <record id="pack_reforma_premium_step_mueble" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium"/>
+            <field name="step_id" ref="step_mueble"/>
+            <field name="sequence">40</field>
+        </record>
+        <record id="pack_reforma_premium_step_grifo" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium"/>
+            <field name="step_id" ref="step_grifo"/>
+            <field name="sequence">50</field>
+            <field name="amount">182.00</field>
+        </record>
+        <record id="pack_reforma_premium_line_grifo_star" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_premium_step_grifo"/>
+            <field name="product_tmpl_id" ref="grifo_star"/>
+        </record>
+        <record id="pack_reforma_premium_step_sanitario" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium"/>
+            <field name="step_id" ref="step_sanitario"/>
+            <field name="sequence">60</field>
+        </record>
+
+        <!-- ========== PREMIUM PLUS ========== -->
+        <record id="pack_reforma_premium_plus" model="hg.pack" forcecreate="0">
+            <field name="name">Reforma PREMIUM PLUS</field>
+            <field name="description">Como el Premium, con más colores y azulejo a elegir</field>
+            <field name="sequence">40</field>
+            <field name="fixed_price" eval="True"/>
+            <field name="is_published" eval="True"/>
+            <!-- Los pasos se crean debajo, no los de por defecto -->
+            <field name="step_ids" eval="[]"/>
+        </record>
+        <record id="pack_reforma_premium_plus_reforma" model="hg.pack.concept" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium_plus"/>
+            <field name="product_tmpl_id" ref="mano_obra_reforma_premium"/>
+            <field name="sequence">10</field>
+            <field name="amount">1440.00</field>
+        </record>
+        <record id="pack_reforma_premium_plus_materiales" model="hg.pack.concept" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium_plus"/>
+            <field name="product_tmpl_id" ref="concepto_materiales_varios"/>
+            <field name="sequence">20</field>
+            <field name="amount">110.00</field>
+        </record>
+        <record id="pack_reforma_premium_plus_step_plato" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium_plus"/>
+            <field name="step_id" ref="step_plato"/>
+            <field name="sequence">10</field>
+            <field name="amount">360.00</field>
+            <field name="discount">18</field>
+        </record>
+        <record id="pack_reforma_premium_plus_line_plato_nature" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_premium_plus_step_plato"/>
+            <field name="product_tmpl_id" ref="plato_nature"/>
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_color_plato_blanco'),
+                ref('attr_color_plato_gris_perla'),
+                ref('attr_color_plato_grafito'),
+            ])]"/>
+        </record>
+        <record id="pack_reforma_premium_plus_step_azulejo" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium_plus"/>
+            <field name="step_id" ref="step_azulejo"/>
+            <field name="sequence">20</field>
+            <field name="included_concept_id" ref="pack_reforma_premium_plus_materiales"/>
+        </record>
+        <record id="pack_reforma_premium_plus_line_azulejo_a_elegir" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_premium_plus_step_azulejo"/>
+            <field name="product_tmpl_id" ref="azulejo_a_elegir"/>
+            <field name="info_text">No tienes que elegirlo ahora: lo veremos contigo cuando te contactemos.</field>
+        </record>
+        <record id="pack_reforma_premium_plus_step_mampara" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium_plus"/>
+            <field name="step_id" ref="step_mampara"/>
+            <field name="sequence">30</field>
+            <field name="amount">431.00</field>
+        </record>
+        <record id="pack_reforma_premium_plus_line_mampara_a20" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_premium_plus_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_a20"/>
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_color_mampara_blanco'),
+                ref('attr_color_mampara_negro'),
+                ref('attr_color_mampara_aluminio_brillo'),
+                ref('attr_vidrio_transparente'),
+            ])]"/>
+        </record>
+        <record id="pack_reforma_premium_plus_step_mueble" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium_plus"/>
+            <field name="step_id" ref="step_mueble"/>
+            <field name="sequence">40</field>
+        </record>
+        <record id="pack_reforma_premium_plus_step_grifo" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium_plus"/>
+            <field name="step_id" ref="step_grifo"/>
+            <field name="sequence">50</field>
+            <field name="amount">182.00</field>
+        </record>
+        <record id="pack_reforma_premium_plus_line_grifo_star" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_premium_plus_step_grifo"/>
+            <field name="product_tmpl_id" ref="grifo_star"/>
+        </record>
+        <record id="pack_reforma_premium_plus_step_sanitario" model="hg.pack.step" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_premium_plus"/>
+            <field name="step_id" ref="step_sanitario"/>
+            <field name="sequence">60</field>
+        </record>
+
+        <!-- Los integrales pasan detrás -->
+        <record id="pack_reforma_integral_basic" model="hg.pack" forcecreate="0">
+            <field name="sequence">50</field>
+        </record>
+        <record id="pack_reforma_integral_premium" model="hg.pack" forcecreate="0">
+            <field name="sequence">60</field>
+        </record>
+    </data>
+</odoo>

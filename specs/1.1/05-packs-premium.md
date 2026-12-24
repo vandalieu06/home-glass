@@ -1,6 +1,6 @@
 # 05 — Packs Premium y Premium Plus
 
-**Estado:** Confirmada
+**Estado:** Implementada
 
 ## Purpose
 Añadir los dos packs que faltan: Reforma PREMIUM (PRE/25705) y Reforma PREMIUM PLUS (PRE/25706).
@@ -17,7 +17,7 @@ Dos packs creados solo con datos, sobre las specs 03 y 04:
 |---|---|---|
 | Total con IVA | 2.974,18 € | 2.974,42 € |
 | Plato Nature | Blanco | Blanco, Gris Cemento, Gris Antracita |
-| Azulejo | Blanco mate o brillo, 30x60 o 30x90 | A elegir (máx. 25 €/m²) |
+| Azulejo | Blanco mate o brillo, 30x60 o 30x90 | A elegir por la propiedad (informativo) |
 | Grifo | STAR | STAR |
 | Mampara A20 transparente | Blanca | Blanca, negra, aluminio brillo |
 
@@ -31,8 +31,8 @@ Dos packs creados solo con datos, sobre las specs 03 y 04:
 - Usan la imagen de ejemplo hasta que la clienta suba las suyas (spec 1.0/09).
 
 ## Affected files
-- `selector_packs/data/05_productos_simples.xml`, `data/06_pack_reforma.xml`, `data/08_conceptos_pack.xml`
-- `selector_packs/i18n/*.po`, `migrations/<versión>/post-migrate.py` (orden de los 4 actuales)
+- `selector_packs/data/10_packs_premium.xml` (nuevo)
+- `selector_packs/i18n/*.po`, `migrations/15.0.1.1.3/post-migrate.py`
 - `docs/presupuestos/premium.md` y `premium_plus.md` (nuevos)
 
 ## Tests
@@ -42,3 +42,8 @@ Dos packs creados solo con datos, sobre las specs 03 y 04:
 
 ## Acceptance criteria
 - Los 6 packs están en la web con su precio y sus opciones.
+
+## Notas de implementación
+- Los dos packs están completos en `data/10_packs_premium.xml`: no ha hecho falta código.
+- La migración fija también el orden: los integrales pasan detrás. Si la clienta los había reordenado, tendrá que repetirlo.
+- Se publican directamente, con la imagen de ejemplo hasta que la clienta suba las suyas.

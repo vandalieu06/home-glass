@@ -21,6 +21,19 @@ AGREED = {
         'mampara_a20': dict(GLASS, attr_color_mampara=SCREEN_COLORS),
         'grifo_star': {},
     },
+    'pack_reforma_premium': {
+        'plato_nature': {'attr_color_plato': PLATE_COLORS[:1]},
+        'azulejo_30x60_brillo': {}, 'azulejo_30x60_mate': {},
+        'revestimiento_30x90_brillo': {}, 'revestimiento_30x90_mate': {},
+        'mampara_a20': dict(GLASS, attr_color_mampara=SCREEN_COLORS[:1]),
+        'grifo_star': {},
+    },
+    'pack_reforma_premium_plus': {
+        'plato_nature': {'attr_color_plato': PLATE_COLORS},
+        'azulejo_a_elegir': {},
+        'mampara_a20': dict(GLASS, attr_color_mampara=SCREEN_COLORS),
+        'grifo_star': {},
+    },
     'pack_reforma_integral_basic': {
         'plato_nature': {'attr_color_plato': PLATE_COLORS},
         'azulejo_a_elegir': {},
@@ -126,10 +139,16 @@ class TestOptions(SelectorCase):
         self.assertNotIn(url, self.url_open('/reformas/packs').text)
 
     def test_tile_to_be_chosen_later_is_only_informative(self):
-        for pack_name in ('pack_reforma_basic_plus', 'pack_reforma_integral_basic'):
+        for pack_name in ('pack_reforma_basic_plus', 'pack_reforma_premium_plus', 'pack_reforma_integral_basic'):
             pack, tile = self._ref(pack_name), self._ref('azulejo_a_elegir')
             product = self._products(pack)[tile.id]
             self.assertTrue(product['info_text'])
             self.assertFalse(product['attributes'])
             text = '\n'.join(self._order(self._create_lead(pack)).order_line.mapped('name'))
             self.assertIn('25 €/m²', text)
+
+    def test_packs_are_listed_in_the_agreed_order(self):
+        names = ('basic', 'basic_plus', 'premium', 'premium_plus', 'integral_basic', 'integral_premium')
+        packs = [self._ref(f'pack_reforma_{name}').id for name in names]
+        listed = [p['id'] for p in self._api('get_packs')['packs']]
+        self.assertEqual([i for i in listed if i in packs], packs)

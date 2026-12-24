@@ -6,6 +6,8 @@ from .common import SelectorCase
 AMOUNTS = {
     'pack_reforma_basic': (1494.00, 224.64, 1718.64),
     'pack_reforma_basic_plus': (1883.20, 395.47, 2278.67),
+    'pack_reforma_premium': (2458.00, 516.18, 2974.18),
+    'pack_reforma_premium_plus': (2458.20, 516.22, 2974.42),
     'pack_reforma_integral_basic': (5503.40, 1155.71, 6659.11),
 }
 

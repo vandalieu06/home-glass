@@ -2082,5 +2082,31 @@ msgstr "Gris Antracita"
 #. module: selector_packs
 #: model:hg.pack.line,info_text:selector_packs.pack_reforma_basic_plus_line_2
 #: model:hg.pack.line,info_text:selector_packs.pack_reforma_integral_basic_line_6
+#: model:hg.pack.line,info_text:selector_packs.pack_reforma_premium_plus_line_azulejo_a_elegir
 msgid "No tienes que elegirlo ahora: lo veremos contigo cuando te contactemos."
 msgstr "No cal que el triïs ara: ho veurem amb tu quan et contactem."
+
+#. module: selector_packs
+#: model:hg.pack,name:selector_packs.pack_reforma_premium
+msgid "Reforma PREMIUM"
+msgstr "Reforma PREMIUM"
+
+#. module: selector_packs
+#: model:hg.pack,name:selector_packs.pack_reforma_premium_plus
+msgid "Reforma PREMIUM PLUS"
+msgstr "Reforma PREMIUM PLUS"
+
+#. module: selector_packs
+#: model:hg.pack,description:selector_packs.pack_reforma_premium
+msgid "Cambio de bañera por plato de ducha con grifo y alicatado en todo el perímetro"
+msgstr "Canvi de banyera per plat de dutxa amb aixeta i enrajolat a tot el perímetre"
+
+#. module: selector_packs
+#: model:hg.pack,description:selector_packs.pack_reforma_premium_plus
+msgid "Como el Premium, con más colores y azulejo a elegir"
+msgstr "Com el Premium, amb més colors i rajola a triar"
+
+#. module: selector_packs
+#: model:product.template,name:selector_packs.mano_obra_reforma_premium
+msgid "Reforma Premium"
+msgstr "Reforma Premium"
