@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Opciones de los productos según los catálogos (spec 1.1/07) -->
+
+        <!-- Medidas de mampara, ordenadas. Las O10 y O15 van por tramos -->
+        <record id="attr_medida_mampara_67_5_a_68_5" model="product.attribute.value">
+            <field name="name">67,5-68,5</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">10</field>
+        </record>
+        <record id="attr_medida_mampara_67_5_a_70" model="product.attribute.value">
+            <field name="name">67,5-70</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">20</field>
+        </record>
+        <record id="attr_medida_mampara_70" model="product.attribute.value">
+            <field name="sequence">30</field>
+        </record>
+        <record id="attr_medida_mampara_70_a_71" model="product.attribute.value">
+            <field name="name">70-71</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">40</field>
+        </record>
+        <record id="attr_medida_mampara_70_a_72" model="product.attribute.value">
+            <field name="name">70-72</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">50</field>
+        </record>
+        <record id="attr_medida_mampara_72_5_a_73_5" model="product.attribute.value">
+            <field name="name">72,5-73,5</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">60</field>
+        </record>
+        <record id="attr_medida_mampara_72_5_a_75" model="product.attribute.value">
+            <field name="name">72,5-75</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">70</field>
+        </record>
+        <record id="attr_medida_mampara_75_a_76" model="product.attribute.value">
+            <field name="name">75-76</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">80</field>
+        </record>
+        <record id="attr_medida_mampara_75_a_77" model="product.attribute.value">
+            <field name="name">75-77</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">90</field>
+        </record>
+        <record id="attr_medida_mampara_77_5_a_78_5" model="product.attribute.value">
+            <field name="name">77,5-78,5</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">100</field>
+        </record>
+        <record id="attr_medida_mampara_77_5_a_80" model="product.attribute.value">
+            <field name="name">77,5-80</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">110</field>
+        </record>
+        <record id="attr_medida_mampara_80" model="product.attribute.value">
+            <field name="sequence">120</field>
+        </record>
+        <record id="attr_medida_mampara_80_a_81" model="product.attribute.value">
+            <field name="name">80-81</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">130</field>
+        </record>
+        <record id="attr_medida_mampara_80_a_82" model="product.attribute.value">
+            <field name="name">80-82</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">140</field>
+        </record>
+        <record id="attr_medida_mampara_82_5_a_85" model="product.attribute.value">
+            <field name="name">82,5-85</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">150</field>
+        </record>
+        <record id="attr_medida_mampara_90" model="product.attribute.value">
+            <field name="sequence">160</field>
+        </record>
+        <record id="attr_medida_mampara_100" model="product.attribute.value">
+            <field name="sequence">170</field>
+        </record>
+        <record id="attr_medida_mampara_110" model="product.attribute.value">
+            <field name="sequence">180</field>
+        </record>
+        <record id="attr_medida_mampara_120" model="product.attribute.value">
+            <field name="sequence">190</field>
+        </record>
+        <record id="attr_medida_mampara_130" model="product.attribute.value">
+            <field name="name">130</field>
+            <field name="attribute_id" ref="attr_medida_mampara"/>
+            <field name="sequence">200</field>
+        </record>
+        <record id="attr_medida_mampara_140" model="product.attribute.value">
+            <field name="sequence">210</field>
+        </record>
+        <record id="attr_medida_mampara_160" model="product.attribute.value">
+            <field name="sequence">220</field>
+        </record>
+        <record id="attr_medida_mampara_180" model="product.attribute.value">
+            <field name="sequence">230</field>
+        </record>
+        <record id="attr_medida_mampara_200" model="product.attribute.value">
+            <field name="sequence">240</field>
+        </record>
+        <record id="attr_medida_mampara_220" model="product.attribute.value">
+            <field name="sequence">250</field>
+        </record>
+        <record id="attr_medida_mampara_240" model="product.attribute.value">
+            <field name="sequence">260</field>
+        </record>
+        <record id="attr_medida_mampara_260" model="product.attribute.value">
+            <field name="sequence">270</field>
+        </record>
+
+        <!-- Muebles: acabados que faltaban. «Nogal Notte» es uno solo, no dos -->
+        <record id="attr_acabado_nogal_notte" model="product.attribute.value">
+            <field name="name">Nogal Notte</field>
+            <field name="attribute_id" ref="attr_acabado_mueble"/>
+        </record>
+        <record id="attr_acabado_terracota_pure" model="product.attribute.value">
+            <field name="name">Terracota Pure</field>
+            <field name="attribute_id" ref="attr_acabado_mueble"/>
+        </record>
+        <record id="attr_acabado_azul_talco_pure" model="product.attribute.value">
+            <field name="name">Azul Talco Pure</field>
+            <field name="attribute_id" ref="attr_acabado_mueble"/>
+        </record>
+
+        <!-- Muebles: modelos, por ancho -->
+        <record id="attr_modelo_mueble_set_45_1p" model="product.attribute.value">
+            <field name="sequence">10</field>
+        </record>
+        <record id="attr_modelo_mueble_set_50_1p" model="product.attribute.value">
+            <field name="sequence">20</field>
+        </record>
+        <record id="attr_modelo_mueble_set_50_1p_dch" model="product.attribute.value">
+            <field name="name">Set 50 1P dcha.</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">30</field>
+        </record>
+        <record id="attr_modelo_mueble_set_50_1p_izq" model="product.attribute.value">
+            <field name="name">Set 50 1P izq.</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">40</field>
+        </record>
+        <record id="attr_modelo_mueble_set_50_2c" model="product.attribute.value">
+            <field name="sequence">50</field>
+        </record>
+        <record id="attr_modelo_mueble_set_50_2p" model="product.attribute.value">
+            <field name="sequence">60</field>
+        </record>
+        <record id="attr_modelo_mueble_set_60_1c" model="product.attribute.value">
+            <field name="sequence">70</field>
+        </record>
+        <record id="attr_modelo_mueble_set_60_1c1h" model="product.attribute.value">
+            <field name="sequence">80</field>
+        </record>
+        <record id="attr_modelo_mueble_set_60_1c2p" model="product.attribute.value">
+            <field name="sequence">90</field>
+        </record>
+        <record id="attr_modelo_mueble_set_60_2c" model="product.attribute.value">
+            <field name="sequence">100</field>
+        </record>
+        <record id="attr_modelo_mueble_set_60_2p" model="product.attribute.value">
+            <field name="sequence">110</field>
+        </record>
+        <record id="attr_modelo_mueble_set_60_3c" model="product.attribute.value">
+            <field name="sequence">120</field>
+        </record>
+        <record id="attr_modelo_mueble_set_70_1c2p" model="product.attribute.value">
+            <field name="name">Set 70 1C2P</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">130</field>
+        </record>
+        <record id="attr_modelo_mueble_set_70_2c" model="product.attribute.value">
+            <field name="sequence">140</field>
+        </record>
+        <record id="attr_modelo_mueble_set_70_2p" model="product.attribute.value">
+            <field name="sequence">150</field>
+        </record>
+        <record id="attr_modelo_mueble_set_80_1c" model="product.attribute.value">
+            <field name="sequence">160</field>
+        </record>
+        <record id="attr_modelo_mueble_set_80_1c1h" model="product.attribute.value">
+            <field name="sequence">170</field>
+        </record>
+        <record id="attr_modelo_mueble_set_80_1c2p" model="product.attribute.value">
+            <field name="name">Set 80 1C2P</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">180</field>
+        </record>
+        <record id="attr_modelo_mueble_set_80_1p3c_dch" model="product.attribute.value">
+            <field name="name">Set 80 1P3C seno dcha.</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">190</field>
+        </record>
+        <record id="attr_modelo_mueble_set_80_2c" model="product.attribute.value">
+            <field name="sequence">200</field>
+        </record>
+        <record id="attr_modelo_mueble_set_80_2c1p_izq" model="product.attribute.value">
+            <field name="name">Set 80 2C1P seno izq.</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">210</field>
+        </record>
+        <record id="attr_modelo_mueble_set_80_2p" model="product.attribute.value">
+            <field name="sequence">220</field>
+        </record>
+        <record id="attr_modelo_mueble_set_80_3c" model="product.attribute.value">
+            <field name="sequence">230</field>
+        </record>
+        <record id="attr_modelo_mueble_set_80_3c1p_izq" model="product.attribute.value">
+            <field name="name">Set 80 3C1P seno izq.</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">240</field>
+        </record>
+        <record id="attr_modelo_mueble_set_90_2c" model="product.attribute.value">
+            <field name="sequence">250</field>
+        </record>
+        <record id="attr_modelo_mueble_set_90_2c1p_izq" model="product.attribute.value">
+            <field name="name">Set 90 2C1P seno izq.</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">260</field>
+        </record>
+        <record id="attr_modelo_mueble_set_100_1c" model="product.attribute.value">
+            <field name="sequence">270</field>
+        </record>
+        <record id="attr_modelo_mueble_set_100_1p2c_dch" model="product.attribute.value">
+            <field name="name">Set 100 1P2C seno dcha.</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">280</field>
+        </record>
+        <record id="attr_modelo_mueble_set_100_2c" model="product.attribute.value">
+            <field name="sequence">290</field>
+        </record>
+        <record id="attr_modelo_mueble_set_100_2c1p_izq" model="product.attribute.value">
+            <field name="name">Set 100 2C1P seno izq.</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">300</field>
+        </record>
+        <record id="attr_modelo_mueble_set_100_3c" model="product.attribute.value">
+            <field name="sequence">310</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_1p2c1p_centrado" model="product.attribute.value">
+            <field name="name">Set 120 1P2C1P seno centrado</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">320</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_2c" model="product.attribute.value">
+            <field name="sequence">330</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_2c2p_doble" model="product.attribute.value">
+            <field name="name">Set 120 2C2P doble seno</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">340</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_2c2p_izq" model="product.attribute.value">
+            <field name="name">Set 120 2C2P seno izq.</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">350</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_2c4p" model="product.attribute.value">
+            <field name="name">Set 120 2C4P</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">360</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_2c_centrado" model="product.attribute.value">
+            <field name="name">Set 120 2C seno centrado</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">370</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_2c_doble" model="product.attribute.value">
+            <field name="name">Set 120 2C doble seno</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">380</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_2p2c_doble" model="product.attribute.value">
+            <field name="name">Set 120 2P2C doble seno</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">390</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_4c" model="product.attribute.value">
+            <field name="sequence">400</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_4p" model="product.attribute.value">
+            <field name="sequence">410</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_4p_doble" model="product.attribute.value">
+            <field name="name">Set 120 4P doble seno</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">420</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_4p_izq" model="product.attribute.value">
+            <field name="name">Set 120 4P seno izq.</field>
+            <field name="attribute_id" ref="attr_modelo_mueble"/>
+            <field name="sequence">430</field>
+        </record>
+        <record id="attr_modelo_mueble_set_120_6c" model="product.attribute.value">
+            <field name="sequence">440</field>
+        </record>
+
+        <!-- Muebles: qué incluye el precio -->
+        <record id="attr_tipo_mueble_mas_lavabo" model="product.attribute.value">
+            <field name="sequence">10</field>
+        </record>
+        <record id="attr_tipo_mueble_mas_encimera" model="product.attribute.value">
+            <field name="name">Mueble + Encimera</field>
+            <field name="attribute_id" ref="attr_tipo_mueble"/>
+            <field name="sequence">20</field>
+        </record>
+        <record id="attr_tipo_mueble_pack" model="product.attribute.value">
+            <field name="name">Pack con lavabo y espejo</field>
+            <field name="attribute_id" ref="attr_tipo_mueble"/>
+            <field name="sequence">30</field>
+        </record>
+        <record id="attr_tipo_mueble_conjunto_basic" model="product.attribute.value">
+            <field name="name">Conjunto Basic</field>
+            <field name="attribute_id" ref="attr_tipo_mueble"/>
+            <field name="sequence">40</field>
+        </record>
+        <record id="attr_tipo_mueble_conjunto_completo" model="product.attribute.value">
+            <field name="sequence">50</field>
+        </record>
+        <record id="attr_tipo_mueble_conjunto_premium" model="product.attribute.value">
+            <field name="sequence">60</field>
+        </record>
+
+        <!-- Mamparas con medidas incompletas -->
+        <record id="mampara_o10_attr_medida" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_medida_mampara_67_5_a_70'), ref('attr_medida_mampara_70_a_72'), ref('attr_medida_mampara_72_5_a_75'), ref('attr_medida_mampara_75_a_77'), ref('attr_medida_mampara_77_5_a_80'), ref('attr_medida_mampara_80_a_82'), ref('attr_medida_mampara_82_5_a_85')])]"/>
+        </record>
+        <record id="mampara_o11_attr_medida" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_medida_mampara_100'), ref('attr_medida_mampara_110'), ref('attr_medida_mampara_120'), ref('attr_medida_mampara_130'), ref('attr_medida_mampara_140')])]"/>
+        </record>
+        <record id="mampara_o15_attr_medida" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_medida_mampara_67_5_a_68_5'), ref('attr_medida_mampara_70_a_71'), ref('attr_medida_mampara_72_5_a_73_5'), ref('attr_medida_mampara_75_a_76'), ref('attr_medida_mampara_77_5_a_78_5'), ref('attr_medida_mampara_80_a_81')])]"/>
+        </record>
+
+        <!-- Muebles: acabados, modelos y presentaciones de cada uno -->
+        <record id="mueble_vora_enzo_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_hickory_nature'), ref('attr_acabado_nogal_notte'), ref('attr_acabado_blanco_mate'), ref('attr_acabado_verde_mineral'), ref('attr_acabado_arena_mate'), ref('attr_acabado_habana_mate')])]"/>
+        </record>
+        <record id="mueble_vora_enzo_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_1c'), ref('attr_modelo_mueble_set_80_1c'), ref('attr_modelo_mueble_set_100_1c'), ref('attr_modelo_mueble_set_120_2c'), ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c'), ref('attr_modelo_mueble_set_120_4c')])]"/>
+        </record>
+        <record id="mueble_vora_enzo_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_vora_cairo_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_hickory_nature'), ref('attr_acabado_nogal_notte'), ref('attr_acabado_blanco_mate'), ref('attr_acabado_verde_mineral'), ref('attr_acabado_arena_mate'), ref('attr_acabado_habana_mate')])]"/>
+        </record>
+        <record id="mueble_vora_cairo_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_1c'), ref('attr_modelo_mueble_set_80_1c'), ref('attr_modelo_mueble_set_100_1c'), ref('attr_modelo_mueble_set_120_2c'), ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c'), ref('attr_modelo_mueble_set_120_4c')])]"/>
+        </record>
+        <record id="mueble_vora_cairo_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_vora_encimera_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_hickory_nature'), ref('attr_acabado_nogal_notte'), ref('attr_acabado_blanco_mate'), ref('attr_acabado_verde_mineral'), ref('attr_acabado_arena_mate'), ref('attr_acabado_habana_mate')])]"/>
+        </record>
+        <record id="mueble_vora_encimera_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_1c'), ref('attr_modelo_mueble_set_80_1c'), ref('attr_modelo_mueble_set_100_1c'), ref('attr_modelo_mueble_set_120_2c'), ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c'), ref('attr_modelo_mueble_set_120_4c')])]"/>
+        </record>
+        <record id="mueble_vora_encimera_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_encimera'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_win_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_roble_vulcano'), ref('attr_acabado_roble_colonial'), ref('attr_acabado_nogal_artico'), ref('attr_acabado_blanco_pure')])]"/>
+        </record>
+        <record id="mueble_win_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_70_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_90_2c'), ref('attr_modelo_mueble_set_100_2c'), ref('attr_modelo_mueble_set_120_4c'), ref('attr_modelo_mueble_set_80_2c1p_izq'), ref('attr_modelo_mueble_set_90_2c1p_izq'), ref('attr_modelo_mueble_set_100_2c1p_izq')])]"/>
+        </record>
+        <record id="mueble_win_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo')])]"/>
+        </record>
+        <record id="mueble_win_1c2p_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_roble_vulcano'), ref('attr_acabado_roble_colonial'), ref('attr_acabado_nogal_artico'), ref('attr_acabado_blanco_pure')])]"/>
+        </record>
+        <record id="mueble_win_1c2p_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_1c2p'), ref('attr_modelo_mueble_set_70_1c2p'), ref('attr_modelo_mueble_set_80_1c2p'), ref('attr_modelo_mueble_set_120_2c4p')])]"/>
+        </record>
+        <record id="mueble_win_1c2p_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo')])]"/>
+        </record>
+        <record id="mueble_logika_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_nogal_artico'), ref('attr_acabado_blanco_pure'), ref('attr_acabado_verde_pure'), ref('attr_acabado_azul_talco_pure')])]"/>
+        </record>
+        <record id="mueble_logika_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c'), ref('attr_modelo_mueble_set_120_2c_centrado'), ref('attr_modelo_mueble_set_120_2c_doble')])]"/>
+        </record>
+        <record id="mueble_logika_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_vitale_enzo_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_blanco_nature'), ref('attr_acabado_beige_nature'), ref('attr_acabado_hickory_nature'), ref('attr_acabado_verde_mineral'), ref('attr_acabado_arena_mate'), ref('attr_acabado_blanco_brillo'), ref('attr_acabado_blanco_mate'), ref('attr_acabado_azul_navy_mate')])]"/>
+        </record>
+        <record id="mueble_vitale_enzo_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c'), ref('attr_modelo_mueble_set_120_4c')])]"/>
+        </record>
+        <record id="mueble_vitale_enzo_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_vitale_cairo_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_blanco_nature'), ref('attr_acabado_beige_nature'), ref('attr_acabado_hickory_nature'), ref('attr_acabado_verde_mineral'), ref('attr_acabado_arena_mate'), ref('attr_acabado_blanco_brillo'), ref('attr_acabado_blanco_mate'), ref('attr_acabado_azul_navy_mate')])]"/>
+        </record>
+        <record id="mueble_vitale_cairo_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c'), ref('attr_modelo_mueble_set_120_4c')])]"/>
+        </record>
+        <record id="mueble_vitale_cairo_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_vitale_suelo_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_blanco_nature'), ref('attr_acabado_beige_nature'), ref('attr_acabado_hickory_nature'), ref('attr_acabado_verde_mineral'), ref('attr_acabado_arena_mate'), ref('attr_acabado_blanco_brillo'), ref('attr_acabado_blanco_mate'), ref('attr_acabado_azul_navy_mate')])]"/>
+        </record>
+        <record id="mueble_vitale_suelo_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_3c'), ref('attr_modelo_mueble_set_80_3c'), ref('attr_modelo_mueble_set_100_3c'), ref('attr_modelo_mueble_set_120_6c')])]"/>
+        </record>
+        <record id="mueble_vitale_suelo_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo')])]"/>
+        </record>
+        <record id="mueble_vitale_reducido_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_blanco_nature'), ref('attr_acabado_beige_nature'), ref('attr_acabado_hickory_nature'), ref('attr_acabado_verde_mineral'), ref('attr_acabado_arena_mate'), ref('attr_acabado_blanco_brillo'), ref('attr_acabado_blanco_mate'), ref('attr_acabado_azul_navy_mate')])]"/>
+        </record>
+        <record id="mueble_vitale_reducido_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_60_3c'), ref('attr_modelo_mueble_set_80_3c')])]"/>
+        </record>
+        <record id="mueble_vitale_reducido_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo')])]"/>
+        </record>
+        <record id="mueble_alfa_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_blanco_nature'), ref('attr_acabado_beige_nature'), ref('attr_acabado_hickory_nature'), ref('attr_acabado_verde_mineral'), ref('attr_acabado_arena_mate'), ref('attr_acabado_blanco_mate')])]"/>
+        </record>
+        <record id="mueble_alfa_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c'), ref('attr_modelo_mueble_set_90_2c1p_izq'), ref('attr_modelo_mueble_set_100_2c1p_izq'), ref('attr_modelo_mueble_set_100_1p2c_dch'), ref('attr_modelo_mueble_set_120_1p2c1p_centrado'), ref('attr_modelo_mueble_set_120_2c2p_doble'), ref('attr_modelo_mueble_set_120_2c2p_izq')])]"/>
+        </record>
+        <record id="mueble_alfa_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_dai_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_roble_nordico'), ref('attr_acabado_fresno_samara'), ref('attr_acabado_arena_mate'), ref('attr_acabado_blanco_brillo')])]"/>
+        </record>
+        <record id="mueble_dai_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c')])]"/>
+        </record>
+        <record id="mueble_dai_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_dai_encimera_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_roble_nordico'), ref('attr_acabado_fresno_samara'), ref('attr_acabado_arena_mate'), ref('attr_acabado_blanco_brillo')])]"/>
+        </record>
+        <record id="mueble_dai_encimera_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c')])]"/>
+        </record>
+        <record id="mueble_dai_encimera_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_encimera'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_urban_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_blanco_nature'), ref('attr_acabado_beige_nature'), ref('attr_acabado_gris_nature'), ref('attr_acabado_blanco_mate')])]"/>
+        </record>
+        <record id="mueble_urban_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c'), ref('attr_modelo_mueble_set_120_2c'), ref('attr_modelo_mueble_set_120_4c')])]"/>
+        </record>
+        <record id="mueble_urban_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_urban_suelo_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_blanco_nature'), ref('attr_acabado_beige_nature'), ref('attr_acabado_gris_nature'), ref('attr_acabado_blanco_mate')])]"/>
+        </record>
+        <record id="mueble_urban_suelo_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_3c'), ref('attr_modelo_mueble_set_80_3c'), ref('attr_modelo_mueble_set_100_3c'), ref('attr_modelo_mueble_set_120_6c')])]"/>
+        </record>
+        <record id="mueble_urban_suelo_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_completo')])]"/>
+        </record>
+        <record id="mueble_sansa_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_gris_arenado'), ref('attr_acabado_roble_colonial'), ref('attr_acabado_nogal_arenado'), ref('attr_acabado_blanco_brillo')])]"/>
+        </record>
+        <record id="mueble_sansa_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_70_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c'), ref('attr_modelo_mueble_set_120_4c'), ref('attr_modelo_mueble_set_60_2p'), ref('attr_modelo_mueble_set_70_2p'), ref('attr_modelo_mueble_set_80_2p'), ref('attr_modelo_mueble_set_120_4p_doble'), ref('attr_modelo_mueble_set_120_4p_izq'), ref('attr_modelo_mueble_set_90_2c1p_izq'), ref('attr_modelo_mueble_set_120_2p2c_doble'), ref('attr_modelo_mueble_set_120_2c2p_doble'), ref('attr_modelo_mueble_set_120_2c2p_izq')])]"/>
+        </record>
+        <record id="mueble_sansa_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo')])]"/>
+        </record>
+        <record id="mueble_sansa_encimera_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_gris_arenado'), ref('attr_acabado_roble_colonial'), ref('attr_acabado_nogal_arenado'), ref('attr_acabado_blanco_brillo')])]"/>
+        </record>
+        <record id="mueble_sansa_encimera_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c'), ref('attr_modelo_mueble_set_120_4c')])]"/>
+        </record>
+        <record id="mueble_sansa_encimera_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_encimera'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo')])]"/>
+        </record>
+        <record id="mueble_sansa_suelo_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_gris_arenado'), ref('attr_acabado_roble_colonial'), ref('attr_acabado_nogal_arenado'), ref('attr_acabado_blanco_brillo')])]"/>
+        </record>
+        <record id="mueble_sansa_suelo_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_3c'), ref('attr_modelo_mueble_set_80_3c'), ref('attr_modelo_mueble_set_100_3c'), ref('attr_modelo_mueble_set_120_6c'), ref('attr_modelo_mueble_set_80_3c1p_izq'), ref('attr_modelo_mueble_set_80_1p3c_dch')])]"/>
+        </record>
+        <record id="mueble_sansa_suelo_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo')])]"/>
+        </record>
+        <record id="mueble_sansa_reducido_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_gris_arenado'), ref('attr_acabado_roble_colonial'), ref('attr_acabado_nogal_arenado'), ref('attr_acabado_blanco_brillo')])]"/>
+        </record>
+        <record id="mueble_sansa_reducido_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_2c'), ref('attr_modelo_mueble_set_80_2c')])]"/>
+        </record>
+        <record id="mueble_sansa_reducido_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo')])]"/>
+        </record>
+        <record id="mueble_niwa_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_blanco_nature'), ref('attr_acabado_gris_nature'), ref('attr_acabado_blanco_brillo')])]"/>
+        </record>
+        <record id="mueble_niwa_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_60_1c1h'), ref('attr_modelo_mueble_set_80_1c1h')])]"/>
+        </record>
+        <record id="mueble_niwa_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic')])]"/>
+        </record>
+        <record id="mueble_mio_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_roble_blanco'), ref('attr_acabado_arena_mate'), ref('attr_acabado_blanco_mate')])]"/>
+        </record>
+        <record id="mueble_mio_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c')])]"/>
+        </record>
+        <record id="mueble_mio_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_vida_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_gris_arenado'), ref('attr_acabado_nogal_arenado'), ref('attr_acabado_roble_eternity'), ref('attr_acabado_verde_pure'), ref('attr_acabado_blanco_brillo'), ref('attr_acabado_blanco_mate'), ref('attr_acabado_azul_navy_mate'), ref('attr_acabado_antracita_brillo'), ref('attr_acabado_negro_mate')])]"/>
+        </record>
+        <record id="mueble_vida_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c')])]"/>
+        </record>
+        <record id="mueble_vida_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_wave_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_blanco_nature'), ref('attr_acabado_beige_nature'), ref('attr_acabado_arena_mate'), ref('attr_acabado_blanco_mate')])]"/>
+        </record>
+        <record id="mueble_wave_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_80_1c'), ref('attr_modelo_mueble_set_100_1c'), ref('attr_modelo_mueble_set_80_2c'), ref('attr_modelo_mueble_set_100_2c')])]"/>
+        </record>
+        <record id="mueble_wave_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_essence_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_beige_nature'), ref('attr_acabado_blanco_mate')])]"/>
+        </record>
+        <record id="mueble_essence_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_80_1c'), ref('attr_modelo_mueble_set_100_1c')])]"/>
+        </record>
+        <record id="mueble_essence_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_lavabo'), ref('attr_tipo_mueble_conjunto_basic'), ref('attr_tipo_mueble_conjunto_completo'), ref('attr_tipo_mueble_conjunto_premium')])]"/>
+        </record>
+        <record id="mueble_bassi_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_blanco_pure'), ref('attr_acabado_terracota_pure'), ref('attr_acabado_azul_talco_pure'), ref('attr_acabado_verde_pure'), ref('attr_acabado_nogal_artico'), ref('attr_acabado_roble_eternity'), ref('attr_acabado_blanco_mate'), ref('attr_acabado_arena_mate')])]"/>
+        </record>
+        <record id="mueble_bassi_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_50_1p_izq'), ref('attr_modelo_mueble_set_50_1p_dch')])]"/>
+        </record>
+        <record id="mueble_bassi_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_mas_encimera'), ref('attr_tipo_mueble_conjunto_basic')])]"/>
+        </record>
+        <record id="mueble_street_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_gris_arenado'), ref('attr_acabado_nogal_arenado'), ref('attr_acabado_roble_colonial'), ref('attr_acabado_roble_vulcano'), ref('attr_acabado_blanco_brillo'), ref('attr_acabado_antracita_brillo')])]"/>
+        </record>
+        <record id="mueble_street_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_50_2p'), ref('attr_modelo_mueble_set_50_2c')])]"/>
+        </record>
+        <record id="mueble_street_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_pack')])]"/>
+        </record>
+        <record id="mueble_enjoy_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_roble_nordico'), ref('attr_acabado_fresno_samara'), ref('attr_acabado_blanco_brillo')])]"/>
+        </record>
+        <record id="mueble_enjoy_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_45_1p')])]"/>
+        </record>
+        <record id="mueble_enjoy_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_pack')])]"/>
+        </record>
+        <record id="mueble_elegance_attr_acabado" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_acabado_gris_arenado'), ref('attr_acabado_nogal_arenado'), ref('attr_acabado_blanco_brillo'), ref('attr_acabado_galet_brillo'), ref('attr_acabado_antracita_brillo')])]"/>
+        </record>
+        <record id="mueble_elegance_attr_modelo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_modelo_mueble_set_45_1p')])]"/>
+        </record>
+        <record id="mueble_elegance_attr_tipo" model="product.template.attribute.line" forcecreate="0">
+            <field name="value_ids" eval="[(6, 0, [ref('attr_tipo_mueble_pack')])]"/>
+        </record>
+    </data>
+</odoo>

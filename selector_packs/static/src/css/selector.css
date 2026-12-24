@@ -190,25 +190,6 @@
   flex: 1;
 }
 
-.hg-pack-price {
-  margin-bottom: var(--mm-space-md);
-}
-
-.hg-pack-price .price-label {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.50;
-  color: var(--mm-steel);
-  margin-right: var(--mm-space-xxs);
-}
-
-.hg-pack-price .price-value {
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.40;
-  color: var(--mm-ink);
-}
-
 /* ============================================
    BUTTON SYSTEM (MiniMax pill-shaped)
    ============================================ */

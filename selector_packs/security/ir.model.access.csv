@@ -1,4 +1,6 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hg_catalog_price_user,hg.catalog.price user,model_hg_catalog_price,base.group_user,1,0,0,0
+access_hg_catalog_price_manager,hg.catalog.price sale manager,model_hg_catalog_price,sales_team.group_sale_manager,1,1,1,1
 access_hg_step_user,hg.step user,model_hg_step,base.group_user,1,0,0,0
 access_hg_step_manager,hg.step sale manager,model_hg_step,sales_team.group_sale_manager,1,1,1,1
 access_hg_pack_user,hg.pack user,model_hg_pack,base.group_user,1,0,0,0

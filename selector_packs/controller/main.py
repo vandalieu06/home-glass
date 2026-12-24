@@ -17,8 +17,6 @@ class SelectorPacksController(http.Controller):
 
         values = {
             'packs': packs,
-            'prices': {pack.id: pack._get_web_price() for pack in packs},
-            'currency': request.env.company.currency_id,
         }
         return request.render('selector_packs.packs_home', values)
 
@@ -163,6 +161,11 @@ class SelectorPacksController(http.Controller):
             'is_preselected': bool(line.default_value_ids),
             'preselected_values': {v.attribute_id.id: v.id for v in line.default_value_ids},
             'info_text': line.info_text or '',
+            # Con tarifa, solo existen estas combinaciones. El precio solo se envía si influye en el pack
+            'catalog': [
+                dict({'values': row.value_ids.ids}, **({} if line.pack_id.fixed_price else {'price': row.price}))
+                for row in line._get_catalog_prices()
+            ],
         }
 
     def _get_category_products_with_attributes(self, pack_id, category_key):
@@ -260,12 +263,14 @@ class SelectorPacksController(http.Controller):
 
     def _get_line_data(self, line):
         product = line.product_tmpl_id
+        catalog_prices = line._get_catalog_prices().mapped('price')
         return {
             'id': line.id,
             'name': product.name,
             'base_product_id': product.id,
             'category': str(line.pack_step_id.step_id.id),
-            'price': product.list_price or 0.0,
+            # Con tarifa, el más bajo: el exacto depende de lo que elija. Lo incluido en un concepto no suma
+            'price': 0.0 if line.pack_step_id.included_concept_id else min(catalog_prices, default=product.list_price),
             'image': f'/homeglass/image/{product.id}/image_1024' if product.image_1024 else False,
         }
 
@@ -360,9 +365,10 @@ class SelectorPacksController(http.Controller):
                 combination |= value
 
             variant = template._get_variant_for_combination(combination)
-            if not variant.active:
+            values = combination.product_attribute_value_id
+            if not variant.active or template.hg_catalog_price_ids and not template._get_catalog_price(values):
                 raise UserError(_('Esa combinación de «%s» no está disponible.', template.name))
-            choices.append((step, variant, combination.product_attribute_value_id))
+            choices.append((step, variant, values))
         if not choices:
             raise UserError(_('Este pack todavía no tiene productos.'))
         return choices

@@ -32,6 +32,11 @@ class HgQuoteItem(models.AbstractModel):
         options = ', '.join(f'{v.attribute_id.name}: {v._get_pack_name(fixed_price)}' for v in values)
         return '. '.join(filter(None, [with_product and variant.product_tmpl_id.name, options]))
 
+    def _get_product_price(self, variant, values):
+        """Precio de catálogo de lo elegido; sin tarifa, el de venta del producto"""
+        row = values and variant.product_tmpl_id._get_catalog_price(values)
+        return row.price if row else variant.lst_price
+
     def _prepare_quote_line(self, variant, quantity, fixed_price, values=None, included=None):
         """Línea de presupuesto de este concepto o paso.
         :param values: product.attribute.value elegidos por el cliente
@@ -52,7 +57,7 @@ class HgQuoteItem(models.AbstractModel):
             'detail': detail,
             'name': '\n'.join(filter(None, [name, detail, self.quote_description])),
             'quantity': quantity,
-            'price_unit': self.amount if fixed_price else variant.lst_price,
+            'price_unit': self.amount if fixed_price else self._get_product_price(variant, values),
             'discount': self.discount if fixed_price else 0.0,
             'taxes': self._get_quote_taxes(variant),
         }

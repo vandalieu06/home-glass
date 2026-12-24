@@ -1,6 +1,6 @@
 # 07 — Integral Premium: precios de catálogo por medida
 
-**Estado:** Confirmada
+**Estado:** Implementada
 
 ## Purpose
 Que plato, mampara y mueble se cobren al precio del catálogo según medida, vidrio o conjunto, y que no se ofrezcan combinaciones que no se fabrican.
@@ -30,7 +30,7 @@ Que plato, mampara y mueble se cobren al precio del catálogo según medida, vid
 | Sanitario: inodoro Dessin | 289,00 € |
 
 5. STAR y los 4 azulejos blancos dejan de ofrecerse como productos aparte en este pack.
-6. La web actualiza el precio al elegir medida. «Desde X €» es la combinación más barata que existe.
+6. La web actualiza el precio del producto al elegir medida; antes de elegir, «Desde» con el más bajo.
 7. En packs cerrados, la tarifa solo sirve para ocultar medidas inexistentes; el precio no cambia.
 
 ## Technical decision
@@ -41,8 +41,8 @@ Que plato, mampara y mueble se cobren al precio del catálogo según medida, vid
 
 ## Affected files
 - `selector_packs/models/hg_catalog_price.py` (nuevo), `security/ir.model.access.csv`
-- `selector_packs/controller/main.py`, `static/src/js/selector.js`, `views/product_pack_views.xml`
-- `selector_packs/data/09_tarifas_catalogo.xml` (nuevo), `data/01_atributos.xml`, `data/06_pack_reforma.xml`, `data/08_conceptos_pack.xml`
+- `selector_packs/controller/main.py`, `static/src/js/selector.js`, `views/product_views.xml`, `views/hg_pack_views.xml`, `views/res_company_views.xml`
+- `selector_packs/data/12_opciones_catalogo.xml`, `13_tarifas_catalogo.xml` y `14_integral_premium.xml` (nuevos), `data/06_pack_reforma.xml`
 - `selector_packs/migrations/<versión>/post-migrate.py`
 
 ## Tests
@@ -52,6 +52,19 @@ Que plato, mampara y mueble se cobren al precio del catálogo según medida, vid
 4. Pack con Nature 180x70, A40 de 180 transparente y Sansa 80 2C completo: 5.569,90 € de base y 6.739,58 € con IVA.
 5. El precio de la web coincide con el del PDF en 5 combinaciones distintas.
 6. El paso de muebles carga con fluidez en móvil.
+
+## Notas de implementación
+- 911 precios: 217 de platos, 278 de mamparas y 416 de muebles. Si el acabado cambia el precio o la disponibilidad (Bassi, Dai, un modelo de Sansa), también forma parte de la fila.
+- Se comparan con el catálogo con un script aparte del que los genera. `docs/` no va en el módulo, así que las pruebas automáticas comprueban una muestra.
+- **Muebles:** se ofrecen 28. Las diferencias encontradas y lo que queda por aclarar están en `docs/productos/revision_muebles.md`. En una fila dudosa se retira solo la fila, no el producto: Logika Set 80 2C con lavabo y Nature de 120 de ancho.
+- **Sansa en Integral BASIC:** pasa a los 4 acabados que se fabrican; Arena Mate y Gris Mate eran un error de transcripción.
+- **Materiales (895 €) e iluminación (150 €)** se cobran al precio de su servicio, porque este pack no es de precio cerrado. En la ventana del concepto se ve ese precio en vez del importe y el descuento, que ahí no se aplican.
+- «Incluido en» se aplica también en packs sin precio cerrado: el azulejo va dentro de «Materiales varios».
+- Cada opción muestra solo lo compatible con las anteriores. Al cambiar una, se quita lo que deje de existir.
+- La tarifa solo actúa en los packs web. Si se añade un plato a mano en un pedido, Odoo sigue proponiendo su precio de venta.
+- El pie de página de los PDF se edita ahora junto al aviso legal, en la ficha de la compañía.
+
+- Al revisarla se decidió **no enseñar precios en las tarjetas** de `/reformas/packs`. Se quita también su cálculo («Desde» del pack, spec 06).
 
 ## Acceptance criteria
 - Ninguna combinación se cobra a un precio distinto del catálogo.

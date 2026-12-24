@@ -270,31 +270,11 @@
             <field name="product_tmpl_id" ref="mampara_b90"/>
         </record>
         <!-- Grifos -->
-        <record id="pack_reforma_integral_premium_line_13" model="hg.pack.line" forcecreate="0">
-            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_grifo"/>
-            <field name="product_tmpl_id" ref="grifo_star"/>
-        </record>
         <record id="pack_reforma_integral_premium_line_14" model="hg.pack.line" forcecreate="0">
             <field name="pack_step_id" ref="pack_reforma_integral_premium_step_grifo"/>
             <field name="product_tmpl_id" ref="grifo_kappa"/>
         </record>
         <!-- Azulejos -->
-        <record id="pack_reforma_integral_premium_line_15" model="hg.pack.line" forcecreate="0">
-            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_azulejo"/>
-            <field name="product_tmpl_id" ref="azulejo_30x60_brillo"/>
-        </record>
-        <record id="pack_reforma_integral_premium_line_16" model="hg.pack.line" forcecreate="0">
-            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_azulejo"/>
-            <field name="product_tmpl_id" ref="azulejo_30x60_mate"/>
-        </record>
-        <record id="pack_reforma_integral_premium_line_17" model="hg.pack.line" forcecreate="0">
-            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_azulejo"/>
-            <field name="product_tmpl_id" ref="revestimiento_30x90_brillo"/>
-        </record>
-        <record id="pack_reforma_integral_premium_line_18" model="hg.pack.line" forcecreate="0">
-            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_azulejo"/>
-            <field name="product_tmpl_id" ref="revestimiento_30x90_mate"/>
-        </record>
         <!-- Muebles -->
         <record id="pack_reforma_integral_premium_line_19" model="hg.pack.line" forcecreate="0">
             <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
@@ -319,18 +299,6 @@
         <record id="pack_reforma_integral_premium_line_24" model="hg.pack.line" forcecreate="0">
             <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
             <field name="product_tmpl_id" ref="mueble_logika"/>
-        </record>
-        <record id="pack_reforma_integral_premium_line_25" model="hg.pack.line" forcecreate="0">
-            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
-            <field name="product_tmpl_id" ref="mueble_logika_encimera"/>
-        </record>
-        <record id="pack_reforma_integral_premium_line_26" model="hg.pack.line" forcecreate="0">
-            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
-            <field name="product_tmpl_id" ref="mueble_econic"/>
-        </record>
-        <record id="pack_reforma_integral_premium_line_27" model="hg.pack.line" forcecreate="0">
-            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>
-            <field name="product_tmpl_id" ref="mueble_econic_encimera"/>
         </record>
         <record id="pack_reforma_integral_premium_line_28" model="hg.pack.line" forcecreate="0">
             <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mueble"/>

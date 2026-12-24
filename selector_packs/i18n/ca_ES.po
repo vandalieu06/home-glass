@@ -39,6 +39,7 @@ msgstr "120"
 
 #. module: selector_packs
 #: model:product.attribute.value,name:selector_packs.attr_largo_plato_130
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_130
 msgid "130"
 msgstr "130"
 
@@ -2082,6 +2083,7 @@ msgstr "Gris Antracita"
 #. module: selector_packs
 #: model:hg.pack.line,info_text:selector_packs.pack_reforma_basic_plus_line_2
 #: model:hg.pack.line,info_text:selector_packs.pack_reforma_integral_basic_line_6
+#: model:hg.pack.line,info_text:selector_packs.pack_reforma_integral_premium_line_azulejo_a_elegir
 #: model:hg.pack.line,info_text:selector_packs.pack_reforma_premium_plus_line_azulejo_a_elegir
 msgid "No tienes que elegirlo ahora: lo veremos contigo cuando te contactemos."
 msgstr "No cal que el triïs ara: ho veurem amb tu quan et contactem."
@@ -2140,6 +2142,7 @@ msgstr ""
 #: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_premium_materiales
 #: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_premium_plus_materiales
 #: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_integral_basic_materiales
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_integral_premium_materiales
 msgid "MATERIALES VARIOS"
 msgstr "MATERIALS DIVERSOS"
 
@@ -2292,6 +2295,7 @@ msgstr ""
 
 #. module: selector_packs
 #: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_integral_basic_materiales
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_integral_premium_materiales
 msgid ""
 "Azulejos para alicatado y solería.\n"
 "Incluye borada y material de agarre.\n"
@@ -2303,11 +2307,13 @@ msgstr ""
 
 #. module: selector_packs
 #: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_integral_basic_iluminacion
+#: model:hg.pack.concept,quote_title:selector_packs.pack_reforma_integral_premium_iluminacion
 msgid "ILUMINACIÓN PERIMETRAL MD-KLIMA"
 msgstr "IL·LUMINACIÓ PERIMETRAL MD-KLIMA"
 
 #. module: selector_packs
 #: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_integral_basic_iluminacion
+#: model:hg.pack.concept,quote_description:selector_packs.pack_reforma_integral_premium_iluminacion
 msgid "Conjunto de 2 enchufes + 2 interruptores + foco."
 msgstr "Conjunt de 2 endolls + 2 interruptors + focus."
 
@@ -2472,16 +2478,6 @@ msgid "En caso de tratarse de vivienda habitual, podríamos acogernos al IVA red
 msgstr "En cas de tractar-se de l'habitatge habitual, ens podríem acollir a l'IVA reduït del 10% sempre que s'estigui empadronat a l'habitatge i al DNI hi aparegui aquesta adreça (art. 91.Uno.2 10a de la Llei 37/1992, del 28 de desembre, de l'Impost sobre el Valor Afegit)."
 
 #. module: selector_packs
-#: model_terms:ir.ui.view,arch_db:selector_packs.packs_home
-msgid "Desde"
-msgstr "Des de"
-
-#. module: selector_packs
-#: model_terms:ir.ui.view,arch_db:selector_packs.packs_home
-msgid "<span class=\"price-label\">IVA incluido</span>"
-msgstr "<span class=\"price-label\">IVA inclòs</span>"
-
-#. module: selector_packs
 #: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
 msgid "<span>NIF:</span>"
 msgstr "<span>NIF:</span>"
@@ -2510,3 +2506,201 @@ msgstr "<span>Compte bancari:</span>"
 #: model_terms:ir.ui.view,arch_db:selector_packs.report_invoice_document
 msgid "<span>Referencia:</span>"
 msgstr "<span>Referència:</span>"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_67_5_a_68_5
+msgid "67,5-68,5"
+msgstr "67,5-68,5"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_67_5_a_70
+msgid "67,5-70"
+msgstr "67,5-70"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_70_a_71
+msgid "70-71"
+msgstr "70-71"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_70_a_72
+msgid "70-72"
+msgstr "70-72"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_72_5_a_73_5
+msgid "72,5-73,5"
+msgstr "72,5-73,5"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_72_5_a_75
+msgid "72,5-75"
+msgstr "72,5-75"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_75_a_76
+msgid "75-76"
+msgstr "75-76"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_75_a_77
+msgid "75-77"
+msgstr "75-77"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_77_5_a_78_5
+msgid "77,5-78,5"
+msgstr "77,5-78,5"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_77_5_a_80
+msgid "77,5-80"
+msgstr "77,5-80"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_80_a_81
+msgid "80-81"
+msgstr "80-81"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_80_a_82
+msgid "80-82"
+msgstr "80-82"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_medida_mampara_82_5_a_85
+msgid "82,5-85"
+msgstr "82,5-85"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_acabado_nogal_notte
+msgid "Nogal Notte"
+msgstr "Noguera Notte"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_acabado_terracota_pure
+msgid "Terracota Pure"
+msgstr "Terracota Pur"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_acabado_azul_talco_pure
+msgid "Azul Talco Pure"
+msgstr "Blau Talc Pur"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_50_1p_dch
+msgid "Set 50 1P dcha."
+msgstr "Set 50 1P dta."
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_50_1p_izq
+msgid "Set 50 1P izq."
+msgstr "Set 50 1P esq."
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_70_1c2p
+msgid "Set 70 1C2P"
+msgstr "Set 70 1C2P"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_80_1c2p
+msgid "Set 80 1C2P"
+msgstr "Set 80 1C2P"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_80_1p3c_dch
+msgid "Set 80 1P3C seno dcha."
+msgstr "Set 80 1P3C pica dta."
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_80_2c1p_izq
+msgid "Set 80 2C1P seno izq."
+msgstr "Set 80 2C1P pica esq."
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_80_3c1p_izq
+msgid "Set 80 3C1P seno izq."
+msgstr "Set 80 3C1P pica esq."
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_90_2c1p_izq
+msgid "Set 90 2C1P seno izq."
+msgstr "Set 90 2C1P pica esq."
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_100_1p2c_dch
+msgid "Set 100 1P2C seno dcha."
+msgstr "Set 100 1P2C pica dta."
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_100_2c1p_izq
+msgid "Set 100 2C1P seno izq."
+msgstr "Set 100 2C1P pica esq."
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_120_1p2c1p_centrado
+msgid "Set 120 1P2C1P seno centrado"
+msgstr "Set 120 1P2C1P pica centrada"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_120_2c2p_doble
+msgid "Set 120 2C2P doble seno"
+msgstr "Set 120 2C2P doble pica"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_120_2c2p_izq
+msgid "Set 120 2C2P seno izq."
+msgstr "Set 120 2C2P pica esq."
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_120_2c4p
+msgid "Set 120 2C4P"
+msgstr "Set 120 2C4P"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_120_2c_centrado
+msgid "Set 120 2C seno centrado"
+msgstr "Set 120 2C pica centrada"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_120_2c_doble
+msgid "Set 120 2C doble seno"
+msgstr "Set 120 2C doble pica"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_120_2p2c_doble
+msgid "Set 120 2P2C doble seno"
+msgstr "Set 120 2P2C doble pica"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_120_4p_doble
+msgid "Set 120 4P doble seno"
+msgstr "Set 120 4P doble pica"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_modelo_mueble_set_120_4p_izq
+msgid "Set 120 4P seno izq."
+msgstr "Set 120 4P pica esq."
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_tipo_mueble_mas_encimera
+msgid "Mueble + Encimera"
+msgstr "Moble + Taulell"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_tipo_mueble_pack
+msgid "Pack con lavabo y espejo"
+msgstr "Pack amb lavabo i mirall"
+
+#. module: selector_packs
+#: model:product.attribute.value,name:selector_packs.attr_tipo_mueble_conjunto_basic
+msgid "Conjunto Basic"
+msgstr "Conjunt Basic"
+
+#. module: selector_packs
+#: model:hg.pack.line,info_text:selector_packs.pack_reforma_integral_premium_line_22
+#: model:hg.pack.line,info_text:selector_packs.pack_reforma_integral_premium_line_43
+#: model:hg.pack.line,info_text:selector_packs.pack_reforma_integral_premium_line_45
+#: model:hg.pack.line,info_text:selector_packs.pack_reforma_integral_premium_line_49
+msgid "El precio no incluye el lavabo: lo elegiremos contigo cuando te contactemos."
+msgstr "El preu no inclou el lavabo: el triarem amb tu quan et contactem."

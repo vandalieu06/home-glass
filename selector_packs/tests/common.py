@@ -40,8 +40,10 @@ class SelectorCase(HttpCase):
         for step in self._api('get_pack_categories', pack_id=pack.id):
             product = self._api('get_category_products', pack_id=pack.id, category_key=step['key'])[index]
             selected[step['key']] = product['base_product_id']
+            catalog = product['catalog'][index]['values'] if product['catalog'] else []
             selections[str(product['base_product_id'])] = {
-                str(a['id']): a['values'][index]['id'] for a in product['attributes']}
+                str(a['id']): next((v['id'] for v in a['values'] if v['id'] in catalog), a['values'][index]['id'])
+                for a in product['attributes']}
         return {'selected_product': selected, 'selections': selections}
 
     def _create_lead(self, pack=None, choice=None, **contact):

@@ -10,7 +10,7 @@ Packs cerrados con precio fijo, dos packs nuevos y configuración desde el backo
 | [04](04-opciones-por-pack.md) | Opciones de cada pack configurables desde el backoffice | 03, 09 | Implementada | 90d84fc |
 | [05](05-packs-premium.md) | Packs Premium y Premium Plus | 03, 04 | Implementada | 114be25 |
 | [06](06-textos-web-pdf.md) | Precios en la web, y diseño y textos del presupuesto y la factura | 03 | Implementada | dc4ac18 |
-| [07](07-integral-premium.md) | Integral Premium: precios de catálogo por medida | 03, 04 | Confirmada | — |
+| [07](07-integral-premium.md) | Integral Premium: precios de catálogo por medida | 03, 04 | Implementada | — |
 | [08](08-guia-de-uso.md) | Guía de uso del backoffice para la clienta | 03 a 07 | Confirmada | — |
 | [09](09-modelo-propio-packs.md) | Modelo propio de packs, sin el módulo externo. **Va antes de la 03** | 02 | Implementada | 09d2fc3 |
 | [10](10-privacidad-y-seguridad.md) | Privacidad, eliminación de datos y protección del formulario. **Antes de publicar** | 06 | Pendiente de confirmar | — |
@@ -24,6 +24,7 @@ Packs cerrados con precio fijo, dos packs nuevos y configuración desde el backo
 | Azulejo de Integral Premium | Incluido en los 895 € de materiales | Cambiar el concepto |
 | Grifo y sanitario de Integral Premium | Los mismos que en Integral Basic | Cambiar las líneas del pack |
 | Instalación de mampara en Integral Premium | Incluida, sin coste añadido | Añadir un concepto |
+| Muebles y medidas por aclarar | No se ofrecen (`docs/productos/revision_muebles.md`) | Añadir sus precios y la línea del pack |
 | Cuenta bancaria del PDF | La primera de la empresa; las plantillas traen dos | Cambiarla en el backoffice |
 | Aviso de protección de datos | El de sus plantillas, que cita una ley sustituida (solo en local) | Cambiarlo en la ficha de la empresa |
 

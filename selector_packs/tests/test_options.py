@@ -41,8 +41,8 @@ AGREED = {
         'mueble_sansa': {
             'attr_modelo_mueble': ['attr_modelo_mueble_set_80_2c'],
             'attr_tipo_mueble': ['attr_tipo_mueble_conjunto_completo'],
-            'attr_acabado_mueble': ['attr_acabado_blanco_brillo', 'attr_acabado_arena_mate',
-                                    'attr_acabado_gris_mate', 'attr_acabado_nogal_arenado'],
+            'attr_acabado_mueble': ['attr_acabado_blanco_brillo', 'attr_acabado_gris_arenado',
+                                    'attr_acabado_roble_colonial', 'attr_acabado_nogal_arenado'],
         },
         'grifo_kappa': {}, 'grifo_kappa_micro': {}, 'grifo_kappa_redonda': {},
         'inodoro_sanitario': {},

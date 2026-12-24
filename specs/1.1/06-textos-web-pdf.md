@@ -14,7 +14,7 @@ Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos 
 
 ## Proposed change
 **Web**
-1. Tarjeta: total con IVA en packs cerrados y «Desde X €» en Integral Premium.
+1. Tarjeta: total con IVA en packs cerrados y «Desde X €» en Integral Premium. *Retirado en la spec 07: las tarjetas no enseñan precio.*
 2. Texto del IVA reducido bajo el total, en el resumen.
 
 **PDF**

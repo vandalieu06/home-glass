@@ -9,6 +9,7 @@
                 <page string="Presupuestos web" name="hg_quote">
                     <group>
                         <field name="hg_quote_legal"/>
+                        <field name="report_footer" string="Pie de página de los PDF"/>
                     </group>
                 </page>
             </page>

@@ -36,14 +36,14 @@
                         <field name="quote_reference"/>
                     </group>
                     <group attrs="{'invisible': [('included_concept_id', '!=', False)]}">
-                        <field name="amount"/>
-                        <field name="discount"/>
+                        <field name="amount" attrs="{'invisible': [('parent.fixed_price', '=', False)]}"/>
+                        <field name="discount" attrs="{'invisible': [('parent.fixed_price', '=', False)]}"/>
                         <field name="tax_id" options="{'no_create': True, 'no_open': True}"/>
                     </group>
                     <field name="quote_description" nolabel="1" colspan="2" attrs="{'invisible': [('included_concept_id', '!=', False)]}"
                            placeholder="Descripción: un renglón por cada cosa incluida. Sale en el presupuesto y en la factura."/>
                 </group>
-                <p class="text-muted">El importe solo se aplica si el pack tiene «Precio cerrado». Sin IVA indicado, se usa el del producto.</p>
+                <p class="text-muted">Si el pack no tiene «Precio cerrado», se cobra el precio del producto elegido. Sin IVA indicado, se usa el del producto.</p>
             </form>
         </field>
     </record>
@@ -64,13 +64,14 @@
                         <field name="quote_reference"/>
                     </group>
                     <group>
-                        <field name="amount"/>
-                        <field name="discount"/>
+                        <field name="amount" attrs="{'invisible': [('parent.fixed_price', '=', False)]}"/>
+                        <field name="discount" attrs="{'invisible': [('parent.fixed_price', '=', False)]}"/>
+                        <field name="service_price" attrs="{'invisible': [('parent.fixed_price', '=', True)]}"/>
                         <field name="tax_id" options="{'no_create': True, 'no_open': True}"/>
                     </group>
                     <field name="quote_description" nolabel="1" colspan="2" placeholder="Descripción: un renglón por cada cosa incluida. Sale en el presupuesto y en la factura."/>
                 </group>
-                <p class="text-muted">El importe solo se aplica si el pack tiene «Precio cerrado». Sin IVA indicado, se usa el del producto.</p>
+                <p class="text-muted">Si el pack no tiene «Precio cerrado», se cobra el precio del servicio, que se cambia en su ficha. Sin IVA indicado, se usa el del servicio.</p>
             </form>
         </field>
     </record>
@@ -103,7 +104,7 @@
                             <field name="sequence" widget="handle"/>
                             <field name="step_id"/>
                             <field name="products_summary"/>
-                            <field name="included_concept_id" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
+                            <field name="included_concept_id"/>
                             <field name="amount" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
                             <field name="discount" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
                             <field name="tax_id" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
@@ -118,6 +119,7 @@
                             <field name="quantity"/>
                             <field name="amount" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
                             <field name="discount" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
+                            <field name="service_price" attrs="{'column_invisible': [('parent.fixed_price', '=', True)]}"/>
                             <field name="tax_id" attrs="{'column_invisible': [('parent.fixed_price', '=', False)]}"/>
                         </tree>
                     </field>

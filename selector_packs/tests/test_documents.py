@@ -23,32 +23,12 @@ class TestDocuments(SelectorCase):
             'invoice_line_ids': [(0, 0, {'name': 'Título\nDetalle', 'price_unit': 100})],
         })
 
-    def test_fixed_pack_card_shows_the_quote_total(self):
-        for name in FIXED_PACKS:
-            pack = self.env.ref(f'selector_packs.pack_reforma_{name}')
-            self.assertEqual(pack._get_web_price(), pack.amount_total)
+    def test_pack_cards_do_not_show_prices(self):
         page = self.url_open('/reformas/packs', timeout=60).text  # la primera carga compila los estilos
-        self.assertIn('hg-pack-price', page)
-
-    def test_open_price_card_shows_the_cheapest_choice(self):
-        template = self.env['product.template'].create({'name': 'Plato de prueba', 'list_price': 100})
-        attribute = self.env['product.attribute'].create({
-            'name': 'Medida', 'value_ids': [(0, 0, {'name': n}) for n in ('S', 'M', 'L')]})
-        template.attribute_line_ids = [(0, 0, {
-            'attribute_id': attribute.id, 'value_ids': [(6, 0, attribute.value_ids.ids)]})]
-        for value, extra in zip(template.attribute_line_ids.product_template_value_ids, (0, 10, 20)):
-            value.price_extra = extra
-        small, medium, large = template.product_variant_ids
-        step = self.pack.step_ids[0]
-        step.line_ids = [(5, 0, 0), (0, 0, {'product_tmpl_id': template.id})]
-        self.assertEqual(step.line_ids._get_cheapest_variant(), small)
-        small.active = False
-        self.assertEqual(step.line_ids._get_cheapest_variant(), medium)
-        step.line_ids.allowed_value_ids = attribute.value_ids[2]
-        self.assertEqual(step.line_ids._get_cheapest_variant(), large)
-
-        total = self._order(self._create_lead(choice=self._choose(self.pack))).amount_total
-        self.assertAlmostEqual(self.pack._get_web_price(), total, 2)
+        cards = page.split('hg-pack-content')[1:]
+        self.assertTrue(cards)
+        for card in cards:
+            self.assertNotIn('€', card.split('</a>')[0])
 
     def test_every_fixed_pack_line_has_its_text(self):
         for name in FIXED_PACKS:

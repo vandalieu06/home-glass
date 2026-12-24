@@ -48,12 +48,6 @@
                                         <h3 t-esc="pack.name"/>
                                     </div>
                                     <p class="hg-pack-desc" t-esc="pack.description or 'Servicio de reforma'"/>
-                                    <div t-if="prices[pack.id]" class="hg-pack-price">
-                                        <span t-if="not pack.fixed_price" class="price-label">Desde</span>
-                                        <span class="price-value" t-esc="prices[pack.id]"
-                                              t-options="{'widget': 'monetary', 'display_currency': currency}"/>
-                                        <span class="price-label">IVA incluido</span>
-                                    </div>
                                     <a t-att-href="'/reformas/packs/%s' % pack.id"
                                        class="hg-btn hg-btn-primary">
                                         Seleccionar

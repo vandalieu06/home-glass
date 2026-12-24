@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Integral PREMIUM a precio de catálogo (spec 1.1/07) -->
+        <!-- Este pack no es de precio cerrado: suma el precio de estos servicios. En los demás manda el importe del pack -->
+        <record id="concepto_materiales_varios" model="product.template">
+            <field name="list_price">895.00</field>
+        </record>
+        <record id="concepto_iluminacion_perimetral" model="product.template">
+            <field name="list_price">150.00</field>
+        </record>
+        <record id="pack_reforma_integral_premium_line_51" model="hg.pack.concept" forcecreate="0">
+            <field name="sequence">10</field>
+        </record>
+        <record id="pack_reforma_integral_premium_materiales" model="hg.pack.concept" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_integral_premium"/>
+            <field name="product_tmpl_id" ref="concepto_materiales_varios"/>
+            <field name="sequence">20</field>
+            <field name="quote_title">MATERIALES VARIOS</field>
+            <field name="quote_description">Azulejos para alicatado y solería.
+Incluye borada y material de agarre.
+Envío de material no incluido.</field>
+        </record>
+        <record id="pack_reforma_integral_premium_iluminacion" model="hg.pack.concept" forcecreate="0">
+            <field name="pack_id" ref="pack_reforma_integral_premium"/>
+            <field name="product_tmpl_id" ref="concepto_iluminacion_perimetral"/>
+            <field name="sequence">30</field>
+            <field name="quote_title">ILUMINACIÓN PERIMETRAL MD-KLIMA</field>
+            <field name="quote_reference">ILUM-PER</field>
+            <field name="quote_description">Conjunto de 2 enchufes + 2 interruptores + foco.</field>
+        </record>
+        <record id="pack_reforma_integral_premium_step_azulejo" model="hg.pack.step" forcecreate="0">
+            <field name="included_concept_id" ref="pack_reforma_integral_premium_materiales"/>
+        </record>
+
+        <record id="pack_reforma_integral_premium_line_azulejo_a_elegir" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_azulejo"/>
+            <field name="product_tmpl_id" ref="azulejo_a_elegir"/>
+            <field name="info_text">No tienes que elegirlo ahora: lo veremos contigo cuando te contactemos.</field>
+        </record>
+        <record id="pack_reforma_integral_premium_line_kappa_micro" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_grifo"/>
+            <field name="product_tmpl_id" ref="grifo_kappa_micro"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_kappa_redonda" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_grifo"/>
+            <field name="product_tmpl_id" ref="grifo_kappa_redonda"/>
+        </record>
+
+        <!-- Mamparas que faltaban -->
+        <record id="pack_reforma_integral_premium_line_mampara_c20" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_c20"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_c40" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_c40"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_c25" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_c25"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_c90" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_c90"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_d20" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_d20"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_d40" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_d40"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_d25" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_d25"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_d90" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_d90"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_e20" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_e20"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_o00" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_o00"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_o10" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_o10"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_o11" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_o11"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_o15" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_o15"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_g01" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_g01"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_g02" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_g02"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_ag01" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_ag01"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_ag02" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_ag02"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_ag20" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_ag20"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_ag40" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_ag40"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_ag25" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_ag25"/>
+        </record>
+        <record id="pack_reforma_integral_premium_line_mampara_ag90" model="hg.pack.line" forcecreate="0">
+            <field name="pack_step_id" ref="pack_reforma_integral_premium_step_mampara"/>
+            <field name="product_tmpl_id" ref="mampara_ag90"/>
+        </record>
+
+        <!-- Muebles cuyo catálogo no incluye el lavabo -->
+        <record id="pack_reforma_integral_premium_line_22" model="hg.pack.line" forcecreate="0">
+            <field name="info_text">El precio no incluye el lavabo: lo elegiremos contigo cuando te contactemos.</field>
+        </record>
+        <record id="pack_reforma_integral_premium_line_43" model="hg.pack.line" forcecreate="0">
+            <field name="info_text">El precio no incluye el lavabo: lo elegiremos contigo cuando te contactemos.</field>
+        </record>
+        <record id="pack_reforma_integral_premium_line_45" model="hg.pack.line" forcecreate="0">
+            <field name="info_text">El precio no incluye el lavabo: lo elegiremos contigo cuando te contactemos.</field>
+        </record>
+        <record id="pack_reforma_integral_premium_line_49" model="hg.pack.line" forcecreate="0">
+            <field name="info_text">El precio no incluye el lavabo: lo elegiremos contigo cuando te contactemos.</field>
+        </record>
+
+        <!-- Sansa en Integral BASIC: los 4 acabados que se fabrican -->
+        <record id="pack_reforma_integral_basic_line_4" model="hg.pack.line" forcecreate="0">
+            <field name="allowed_value_ids" eval="[(6, 0, [
+                ref('attr_modelo_mueble_set_80_2c'),
+                ref('attr_tipo_mueble_conjunto_completo'),
+                ref('attr_acabado_gris_arenado'),
+                ref('attr_acabado_roble_colonial'),
+                ref('attr_acabado_nogal_arenado'),
+                ref('attr_acabado_blanco_brillo'),
+            ])]"/>
+        </record>
+    </data>
+</odoo>

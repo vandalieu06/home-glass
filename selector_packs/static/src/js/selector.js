@@ -89,7 +89,7 @@
     function formatPrice(value) {
         return parseNumber(value).toLocaleString('es-ES', {
             minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always',
-        }) + ' €';
+        }) + '\u00a0€';
     }
 
     function showLoading(container, message = 'Cargando...') {
@@ -370,25 +370,61 @@
         });
     }
 
-    // Atributos con un único valor permitido (restricción del pack): se seleccionan y guardan
-    // directamente en el estado, sin re-renderizar (selectAttribute re-renderiza).
-    function autoSelectSingleValues(productId, attributes) {
-        const intProductId = parseInt(productId);
+    // En el orden en que se eligen
+    function sortedAttributes(product) {
+        return [...(product.attributes || [])].sort((a, b) => (a.order || 999) - (b.order || 999));
+    }
+
+    // Combinaciones de la tarifa que encajan con lo elegido en esos atributos
+    function matchingCatalog(product, attributes, selection) {
+        return (product.catalog || []).filter(row => attributes.every(attr =>
+            !selection[attr.id]
+            || row.values.includes(selection[attr.id])
+            || !attr.values.some(v => row.values.includes(v.id))));
+    }
+
+    // Valores que se pueden elegir en cada atributo según lo elegido en los anteriores: con tarifa, solo lo que existe
+    function availableValues(product, attribute, selection) {
+        const values = attribute.values || [];
+        if (!(product.catalog || []).length) return values;
+        const attributes = sortedAttributes(product);
+        const previous = attributes.slice(0, attributes.findIndex(a => a.id === attribute.id));
+        const rows = matchingCatalog(product, previous, selection);
+        const free = rows.some(row => !values.some(v => row.values.includes(v.id)));
+        return free ? values : values.filter(v => rows.some(row => row.values.includes(v.id)));
+    }
+
+    // Quita lo elegido que ya no existe con el resto y marca los atributos con un único valor posible.
+    // Se guarda en el estado, sin re-renderizar (selectAttribute re-renderiza).
+    function normalizeSelection(product) {
+        const productId = product.base_product_id;
+        const selection = state.selections[productId] || {};
         let changed = false;
-        attributes.forEach(attr => {
-            const values = attr.values || [];
-            const current = state.selections[intProductId] && state.selections[intProductId][attr.id];
-            if (values.length === 1 && !current) {
-                if (!state.selections[intProductId]) {
-                    state.selections[intProductId] = {};
-                }
-                state.selections[intProductId][attr.id] = values[0].id;
+        sortedAttributes(product).forEach(attr => {
+            const values = availableValues(product, attr, selection);
+            const current = selection[attr.id] || null;
+            let next = values.some(v => v.id === current) ? current : null;
+            if (!next && values.length === 1) next = values[0].id;
+            if (next !== current) {
+                selection[attr.id] = next;
                 changed = true;
             }
         });
         if (changed) {
+            state.selections[productId] = selection;
             saveState();
         }
+    }
+
+    // Precio de lo elegido. Con opciones por elegir, el más bajo de las que quedan
+    function productPrice(product, selection) {
+        const prices = matchingCatalog(product, product.attributes || [], selection || {}).map(row => row.price);
+        return prices.length ? { value: Math.min(...prices), from: new Set(prices).size > 1 } : { value: product.price, from: false };
+    }
+
+    function priceText(product, selection) {
+        const price = productPrice(product, selection);
+        return price.value ? `${price.from ? 'Desde ' : ''}${formatPrice(price.value)}` : '';
     }
 
     function renderSingleProductInCategory(step, categoryProducts, selectedId, container) {
@@ -403,7 +439,7 @@
             state.selected_product[step.key] = productId;
         }
 
-        autoSelectSingleValues(productId, product.attributes || []);
+        normalizeSelection(product);
         const selection = state.selections[productId] || {};
         const attributes = product.attributes || [];
         const isPreselected = product.is_preselected || false;
@@ -430,13 +466,13 @@
                     </div>` : ''}
                     <div class="hg-product-info">
                         <h3>${escapeHtml(product.name)}</h3>
-                        ${state.fixed_price ? '' : `<p class="hg-product-price">${formatPrice(product.price)}</p>`}
+                        ${state.fixed_price ? '' : `<p class="hg-product-price">${priceText(product, selection)}</p>`}
                     </div>
                 </div>
 
                 ${isPreselected ? renderPreselectedInfo(product, product) : ''}
 
-                ${attributes.length ? `<div class="hg-attributes">${renderAttributesCascade(productId, attributes, selection)}</div>` : ''}
+                ${attributes.length ? `<div class="hg-attributes">${renderAttributesCascade(product, selection)}</div>` : ''}
 
                 ${renderInfoText(product)}
 
@@ -463,7 +499,7 @@
                 return;
             }
 
-            autoSelectSingleValues(selectedId, selectedProduct.attributes || []);
+            normalizeSelection(selectedProduct);
             if (!needsDetailView(selectedProduct)) {
                 state.product_detail_mode[step.key] = false;
                 saveState();
@@ -502,13 +538,13 @@
                     </div>` : ''}
                         <div class="hg-product-info">
                             <h3>${escapeHtml(selectedProduct.name)}</h3>
-                            ${state.fixed_price ? '' : `<p class="hg-product-price">${formatPrice(selectedProduct.price)}</p>`}
+                            ${state.fixed_price ? '' : `<p class="hg-product-price">${priceText(selectedProduct, selection)}</p>`}
                         </div>
                     </div>
 
                     ${selectedProduct.is_preselected ? renderPreselectedInfo(selectedProduct, selectedProduct) : ''}
 
-                    ${attributes.length ? `<div class="hg-attributes">${renderAttributesCascade(selectedId, attributes, selection)}</div>` : ''}
+                    ${attributes.length ? `<div class="hg-attributes">${renderAttributesCascade(selectedProduct, selection)}</div>` : ''}
 
                     ${renderInfoText(selectedProduct)}
 
@@ -543,7 +579,7 @@
                     </div>
                     <div class="hg-grid-info">
                         <h4>${escapeHtml(product.name)}</h4>
-                        ${state.fixed_price ? '' : `<span class="hg-grid-price">${formatPrice(product.price)}</span>`}
+                        ${state.fixed_price ? '' : `<span class="hg-grid-price">${priceText(product, state.selections[productId])}</span>`}
                     </div>
                     ${isSelected ? '<div class="hg-grid-check"><i class="fa fa-check-circle"></i></div>' : ''}
                 </div>
@@ -586,8 +622,8 @@
         `;
     }
 
-    function renderAttributesCascade(productId, attributes, selection) {
-        const sortedAttrs = [...attributes].sort((a, b) => (a.order || 999) - (b.order || 999));
+    function renderAttributesCascade(product, selection) {
+        const sortedAttrs = sortedAttributes(product);
 
         const rendered = [];
         const selectionCopy = { ...selection };
@@ -599,7 +635,7 @@
                 continue;
             }
 
-            rendered.push(renderAttributeSelector(productId, attr, selectionCopy));
+            rendered.push(renderAttributeSelector(product, attr, selectionCopy));
 
             const selectedValueId = selectionCopy[attr.id];
             if (selectedValueId) {
@@ -613,9 +649,9 @@
         return rendered.join('');
     }
 
-    function renderAttributeSelector(productId, attribute, selection) {
+    function renderAttributeSelector(product, attribute, selection) {
         const selectedValue = selection[attribute.id] || attribute.default_value || null;
-        const values = attribute.values || [];
+        const values = availableValues(product, attribute, selection);
 
         if (values.length === 0) return '';
 
@@ -625,7 +661,7 @@
             <div class="hg-attribute ${isDisabled ? 'hg-attribute-disabled' : ''}">
                 <label class="hg-attribute-label">${escapeHtml(attribute.name)}</label>
                 <select class="hg-attribute-select"
-                        onchange="selectAttribute('${escapeAttr(productId)}', ${attribute.id}, this.value)"
+                        onchange="selectAttribute('${product.base_product_id}', ${attribute.id}, this.value)"
                         ${isDisabled ? 'disabled' : ''}>
                     <option value="">Seleccionar...</option>
                     ${values.map(v => `
@@ -644,8 +680,16 @@
         return `<div class="hg-info-text"><i class="fa fa-info-circle"></i><span>${escapeHtml(product.info_text)}</span></div>`;
     }
 
+    // Opciones y precios salen de la API: tras recargar la página en el resumen aún no están
     function renderSummary(container) {
-        const priceCell = price => state.fixed_price ? '' : `<td>${formatPrice(price)}</td>`;
+        showLoading(container);
+        Promise.all(state.steps.map(step => loadCategoryProductsFromApi(step.key))).then(() => {
+            if (state.current_step === state.steps.length + 1) renderSummaryContent(container);
+        });
+    }
+
+    function renderSummaryContent(container) {
+        const priceCell = price => state.fixed_price ? '' : `<td>${price ? formatPrice(price) : 'Incluido'}</td>`;
         let labourRows = '';
         let categoryRows = '';
 
@@ -675,10 +719,12 @@
             const selection = state.selections[selectedProductId];
 
             let variants = '';
+            let price = product.price;
             if (selection) {
                 const cached = productAttributesCache[step.key];
                 if (cached && Array.isArray(cached)) {
                     const prodAttrs = cached.find(p => p.base_product_id === selectedProductId);
+                    if (prodAttrs) price = productPrice(prodAttrs, selection).value;
                     if (prodAttrs && prodAttrs.attributes) {
                         const parts = [];
                         for (const attr of prodAttrs.attributes) {
@@ -706,7 +752,7 @@
                         </div>
                     </td>
                     <td>${variants}</td>
-                    ${priceCell(product.price)}
+                    ${priceCell(price)}
                 </tr>
             `;
         });

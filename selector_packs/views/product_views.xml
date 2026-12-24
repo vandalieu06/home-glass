@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hg_product_template_form" model="ir.ui.view">
+        <field name="name">product.template.form.hg.catalog.price</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="hg_catalog_price" string="Tarifa de catálogo"
+                      attrs="{'invisible': [('attribute_line_ids', '=', [])]}">
+                    <p class="text-muted">Precio sin IVA de cada combinación en los packs web sin «Precio cerrado».<br/>
+                        Lo que no está en la lista no se ofrece en ningún pack. Con la lista vacía, se usa el precio de venta.</p>
+                    <field name="hg_catalog_price_ids" nolabel="1">
+                        <tree editable="bottom" limit="200">
+                            <field name="value_ids" widget="many2many_tags" options="{'no_create': True}"
+                                   domain="[('pav_attribute_line_ids.product_tmpl_id', '=', parent.id)]"/>
+                            <field name="price"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

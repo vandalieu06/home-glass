@@ -16,8 +16,7 @@ class HgPackStep(models.Model):
     # copy=False: hg.pack.copy() lo apunta al concepto del pack nuevo
     included_concept_id = fields.Many2one(
         'hg.pack.concept', string='Incluido en', copy=False, ondelete='set null',
-        help='Lo elegido en este paso sale como texto dentro del concepto, sin línea ni importe propios. '
-             'Solo se aplica si el pack tiene precio cerrado.')
+        help='Lo elegido en este paso sale como texto dentro del concepto, sin línea ni importe propios.')
     products_summary = fields.Char('Productos que se muestran', compute='_compute_products_summary')
 
     _sql_constraints = [

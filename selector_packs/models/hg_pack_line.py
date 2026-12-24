@@ -51,26 +51,17 @@ class HgPackLine(models.Model):
                 line._get_offered_values(attribute_line) for attribute_line in line.product_tmpl_id.attribute_line_ids])
             if defaults - offered:
                 raise ValidationError(_('En «%s» hay opciones marcadas de entrada que no se ofrecen.', name))
+            if line.product_tmpl_id.hg_catalog_price_ids and not line._get_catalog_prices():
+                raise ValidationError(_('Ninguna de las opciones que se ofrecen de «%s» está en su tarifa.', name))
 
     def _get_offered_values(self, attribute_line):
         """Valores de un atributo del producto que se ofrecen en este pack"""
         self.ensure_one()
         return attribute_line.value_ids & self.allowed_value_ids or attribute_line.value_ids
 
-    def _get_cheapest_variant(self):
-        """Variante más barata de las que ofrece este pack, o vacío si no hay ninguna"""
+    def _get_catalog_prices(self):
+        """Filas de la tarifa del producto que se pueden elegir en este pack"""
         self.ensure_one()
-        template = self.product_tmpl_id
-        offered = self.env['product.template.attribute.value']
-        cheapest = self.env['product.template.attribute.value']
-        for attribute_line in template.attribute_line_ids:
-            values = attribute_line.product_template_value_ids.filtered(
-                lambda v: v.ptav_active and v.product_attribute_value_id in self._get_offered_values(attribute_line))
-            offered |= values
-            cheapest |= values.sorted('price_extra')[:1]
-        variant = template._get_variant_for_combination(cheapest)
-        if variant.active:
-            return variant
-        # Esa combinación no existe: hay que mirar todas las variantes, que pueden ser cientos
-        variants = template.product_variant_ids.filtered(lambda v: v.product_template_attribute_value_ids <= offered)
-        return variants.sorted('lst_price')[:1]
+        offered = self.env['product.attribute.value'].union(*[
+            self._get_offered_values(attribute_line) for attribute_line in self.product_tmpl_id.attribute_line_ids])
+        return self.product_tmpl_id.hg_catalog_price_ids.filtered(lambda row: row.value_ids <= offered)
