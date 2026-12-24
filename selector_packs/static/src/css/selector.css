@@ -1123,3 +1123,39 @@
 .hg-info-text i {
   margin-top: 4px;
 }
+
+/* ============================================
+   PRIVACIDAD EN EL FORMULARIO
+   ============================================ */
+.hg-privacy {
+  margin: var(--mm-space-lg) 0;
+  font-size: 14px;
+  line-height: 1.50;
+  color: var(--mm-steel);
+}
+
+.hg-privacy-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--mm-ink);
+  cursor: pointer;
+}
+
+.hg-privacy-check input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+}
+
+.hg-privacy a {
+  text-decoration: underline;
+}
+
+/* Campo trampa: fuera de la pantalla, solo lo rellenan los robots */
+.hg-form-extra {
+  position: absolute;
+  left: -9999px;
+}

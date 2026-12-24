@@ -1,8 +1,16 @@
-from odoo import _, http
+from odoo import _, fields, http
 from odoo.http import request
 from odoo.exceptions import AccessError, UserError
-from odoo.tools import consteq, email_normalize, formatLang, html_escape, plaintext2html
+from odoo.tools import consteq, email_normalize, formatLang, hmac, html_escape, plaintext2html
+from datetime import timedelta
 import json
+import time
+
+
+# Protección del formulario, que es público
+MIN_FORM_SECONDS = 3
+MAX_QUOTES_PER_EMAIL = 5  # por hora
+MAX_QUOTES = 60  # por hora, entre todos
 
 
 class SelectorPacksController(http.Controller):
@@ -40,6 +48,7 @@ class SelectorPacksController(http.Controller):
             'labour_products': labour_products,
             'categories_data': categories_data,
             'total_steps': len(categories_data),
+            'form_token': self._get_form_token(),
         }
         return request.render('selector_packs.pack_selector', values)
 
@@ -185,6 +194,9 @@ class SelectorPacksController(http.Controller):
         contact = payload.get('contact') or {}
         if not contact.get('name') or not contact.get('email'):
             return {'error': _('Nombre y email son requeridos')}
+        error = self._check_form(contact, payload.get('form_token'))
+        if error:
+            return {'error': error}
 
         pack = self._get_pack(payload.get('pack_id'))
         try:
@@ -202,6 +214,7 @@ class SelectorPacksController(http.Controller):
             'phone': partner.phone,
             'team_id': self._get_sales_team(),
             'user_id': request.env.ref('base.user_admin').id,
+            'hg_privacy_date': fields.Datetime.now(),
         })
 
         # Comercial de la oportunidad, sin otro aviso: por defecto quedaría «Public user»
@@ -238,6 +251,38 @@ class SelectorPacksController(http.Controller):
     # ============================================
     # MÉTODOS AUXILIARES
     # ============================================
+
+    def _get_form_token(self):
+        """Hora de carga de la página, firmada para que el navegador no la pueda cambiar"""
+        now = str(int(time.time()))
+        return f"{now}-{hmac(request.env(su=True), 'hg_selector_form', now)}"
+
+    def _check_form(self, contact, token):
+        """Motivo por el que no se admite el envío, o None"""
+        if not contact.get('privacy'):
+            return _('Marca la casilla de la política de privacidad para continuar.')
+        email = email_normalize(contact.get('email'))
+        if not email:
+            return _('El email no es válido.')
+
+        loaded, _sep, signature = str(token or '').partition('-')
+        expected = hmac(request.env(su=True), 'hg_selector_form', loaded)
+        # «website» es un campo invisible: solo lo rellenan los robots
+        if contact.get('website') or not consteq(expected.encode(), signature.encode()):
+            return _('No se ha podido enviar. Recarga la página y vuelve a intentarlo.')
+        if time.time() - int(loaded) < MIN_FORM_SECONDS:
+            return _('Espera unos segundos y vuelve a intentarlo.')
+
+        Lead = request.env['crm.lead'].sudo().with_context(active_test=False)
+        recent = [('hg_privacy_date', '>=', fields.Datetime.now() - timedelta(hours=1))]
+        if Lead.search_count(recent + [('email_normalized', '=', email)]) >= MAX_QUOTES_PER_EMAIL:
+            return _('Has pedido varios presupuestos en la última hora. Inténtalo más tarde o llámanos.')
+        total = Lead.search_count(recent)
+        if total >= MAX_QUOTES:
+            return _('Ahora mismo no podemos crear más presupuestos. Inténtalo más tarde o llámanos.')
+        company = request.env.company.sudo()
+        if total == MAX_QUOTES - 1 and (company.hg_privacy_email or company.email):
+            request.env.ref('selector_packs.mail_template_form_limit').sudo().send_mail(company.id)
 
     def _get_web_packs(self):
         return request.env['hg.pack'].sudo().search([('is_published', '=', True)])

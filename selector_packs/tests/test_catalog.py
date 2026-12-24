@@ -49,9 +49,9 @@ class TestCatalog(SelectorCase):
 
     def test_catalog_price_reaches_the_quote(self):
         base = self._choose(self.premium)
-        for product_name, values, price in CATALOG:
+        for index, (product_name, values, price) in enumerate(CATALOG):
             choice = self._pick(self.premium, base, product_name, values)
-            order = self._order(self._create_lead(self.premium, choice))
+            order = self._order(self._create_lead(self.premium, choice, email=f'hg-test-{index}@example.com'))
             line = order.order_line.filtered(lambda l: l.product_id.product_tmpl_id == self._ref(product_name))
             self.assertEqual(line.price_unit, price, product_name)
             quote = self._api('validate_selections', pack_id=self.premium.id, **choice)

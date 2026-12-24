@@ -1,6 +1,8 @@
 import json
+import time
 
 from odoo.tests import HttpCase, new_test_user
+from odoo.tools import hmac
 
 API = '/homeglass/selector/api'
 
@@ -46,10 +48,17 @@ class SelectorCase(HttpCase):
                 for a in product['attributes']}
         return {'selected_product': selected, 'selections': selections}
 
-    def _create_lead(self, pack=None, choice=None, **contact):
+    def _form_token(self, seconds=60):
+        """El de una página cargada hace esos segundos"""
+        loaded = str(int(time.time()) - seconds)
+        return f"{loaded}-{hmac(self.env, 'hg_selector_form', loaded)}"
+
+    def _create_lead(self, pack=None, choice=None, form_token=None, **contact):
         pack = pack or self.pack
-        contact = dict({'name': 'Cliente Prueba', 'email': 'hg-test@example.com', 'phone': '612345678'}, **contact)
-        return self._api('create_lead', pack_id=pack.id, contact=contact, **(choice or self._choose(pack)))
+        contact = dict({'name': 'Cliente Prueba', 'email': 'hg-test@example.com', 'phone': '612345678', 'privacy': True}, **contact)
+        return self._api('create_lead', pack_id=pack.id, contact=contact,
+                         form_token=self._form_token() if form_token is None else form_token,
+                         **(choice or self._choose(pack)))
 
     def _order(self, result):
         self.assertNotIn('error', result)

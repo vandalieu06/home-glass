@@ -2704,3 +2704,449 @@ msgstr "Conjunt Basic"
 #: model:hg.pack.line,info_text:selector_packs.pack_reforma_integral_premium_line_49
 msgid "El precio no incluye el lavabo: lo elegiremos contigo cuando te contactemos."
 msgstr "El preu no inclou el lavabo: el triarem amb tu quan et contactem."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "1 año"
+msgstr "1 any"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "90 días"
+msgstr "90 dies"
+
+#. module: selector_packs
+#: model:mail.template,body_html:selector_packs.mail_template_data_confirm
+msgid "<div>\n    <p>Hola:</p>\n    <p>Alguien ha pedido en nuestra web que eliminemos los datos asociados a este email.</p>\n    <p>Si has sido tú, confírmalo en este enlace. Caduca en 24 horas.</p>\n    <p><a t-att-href=\"ctx.get('hg_url')\">Confirmar la solicitud</a></p>\n    <p>Si no has sido tú, ignora este mensaje: no se eliminará nada.</p>\n    <p t-out=\"object.company_id.name or ''\"/>\n</div>\n            "
+msgstr "<div>\n    <p>Hola:</p>\n    <p>Algú ha demanat al nostre web que eliminem les dades associades a aquest correu.</p>\n    <p>Si has estat tu, confirma-ho en aquest enllaç. Caduca en 24 hores.</p>\n    <p><a t-att-href=\"ctx.get('hg_url')\">Confirmar la sol·licitud</a></p>\n    <p>Si no has estat tu, ignora aquest missatge: no s'eliminarà res.</p>\n    <p t-out=\"object.company_id.name or ''\"/>\n</div>\n            "
+
+#. module: selector_packs
+#: model:mail.template,body_html:selector_packs.mail_template_data_done
+msgid "<div>\n    <p>Hola:</p>\n    <p>Hemos eliminado los datos personales que teníamos asociados a este email.</p>\n    <p t-if=\"ctx.get('hg_kept')\">Conservamos solo los pedidos y las facturas, con los datos fiscales que contienen, porque la ley nos obliga.</p>\n    <p>Si no estás de acuerdo, puedes responder a este mensaje o reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>\n    <p t-out=\"object.company_id.name or ''\"/>\n</div>\n            "
+msgstr "<div>\n    <p>Hola:</p>\n    <p>Hem eliminat les dades personals que teníem associades a aquest correu.</p>\n    <p t-if=\"ctx.get('hg_kept')\">Conservem només les comandes i les factures, amb les dades fiscals que contenen, perquè la llei ens hi obliga.</p>\n    <p>Si no hi estàs d'acord, pots respondre a aquest missatge o reclamar davant l'Agència Espanyola de Protecció de Dades (www.aepd.es).</p>\n    <p t-out=\"object.company_id.name or ''\"/>\n</div>\n            "
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Agencia Española de Protección de Datos"
+msgstr "Agència Espanyola de Protecció de Dades"
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "Ahora mismo no podemos crear más presupuestos. Inténtalo más tarde o llámanos."
+msgstr "Ara mateix no podem crear més pressupostos. Torna-ho a provar més tard o truca'ns."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+msgid "Al confirmar, recibiremos tu solicitud y eliminaremos tus datos en un mes como máximo. Te avisaremos por email."
+msgstr "En confirmar, rebrem la teva sol·licitud i eliminarem les teves dades en un mes com a màxim. T'avisarem per correu."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_legal
+msgid "Aviso legal"
+msgstr "Avís legal"
+
+#. module: selector_packs
+#: model:mail.template,subject:selector_packs.mail_template_data_confirm
+msgid "Confirma que quieres eliminar tus datos"
+msgstr "Confirma que vols eliminar les teves dades"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+msgid "Confirmar la solicitud"
+msgstr "Confirmar la sol·licitud"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Contar las visitas a la página de inicio y a la de contacto"
+msgstr "Comptar les visites a la pàgina d'inici i a la de contacte"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_legal
+msgid "Contenidos"
+msgstr "Continguts"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Cuánto dura"
+msgstr "Quant dura"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Cuánto tiempo los guardamos"
+msgstr "Quant temps les guardem"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Cómo borrarlas"
+msgstr "Com esborrar-les"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.legal_company
+msgid "Datos registrales:"
+msgstr "Dades registrals:"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.legal_company
+msgid "Dirección:"
+msgstr "Adreça:"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "El contrato"
+msgstr "El contracte"
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "El email no es válido."
+msgstr "El correu no és vàlid."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Eliminar mis datos"
+msgstr "Eliminar les meves dades"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+msgid "Email"
+msgstr "Correu"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.legal_company
+msgid "Email:"
+msgstr "Correu:"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_legal
+msgid "Enlaces a otras webs"
+msgstr "Enllaços a altres webs"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+msgid "Enviar enlace"
+msgstr "Enviar l'enllaç"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+msgid "Escribe el email que usaste con nosotros. Te enviaremos un enlace para confirmar que eres tú."
+msgstr "Escriu el correu que vas fer servir amb nosaltres. T'enviarem un enllaç per confirmar que ets tu."
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "Espera unos segundos y vuelve a intentarlo."
+msgstr "Espera uns segons i torna-ho a provar."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_legal
+msgid "Esta web muestra nuestros packs de reforma de baño y permite pedir un presupuesto. Al usarla te comprometes a dar datos verdaderos y a no hacer nada que impida su funcionamiento."
+msgstr "Aquest web mostra els nostres packs de reforma de bany i permet demanar un pressupost. En fer-lo servir et compromets a donar dades verdaderes i a no fer res que n'impedeixi el funcionament."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+msgid "Este enlace ya se ha usado o ha caducado."
+msgstr "Aquest enllaç ja s'ha fet servir o ha caducat."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Hacer la reforma y cobrarla"
+msgstr "Fer la reforma i cobrar-la"
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "Has pedido varios presupuestos en la última hora. Inténtalo más tarde o llámanos."
+msgstr "Has demanat diversos pressupostos en l'última hora. Torna-ho a provar més tard o truca'ns."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Hasta cerrar el navegador"
+msgstr "Fins que tanquis el navegador"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.contactus_privacy
+#: model_terms:ir.ui.view,arch_db:selector_packs.privacy_notice
+msgid "He leído la"
+msgstr "He llegit la"
+
+#. module: selector_packs
+#: model:mail.template,subject:selector_packs.mail_template_data_done
+msgid "Hemos eliminado tus datos"
+msgstr "Hem eliminat les teves dades"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+msgid "Hemos recibido tu solicitud. Te avisaremos por email cuando tus datos estén eliminados."
+msgstr "Hem rebut la teva sol·licitud. T'avisarem per correu quan les teves dades estiguin eliminades."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "La web carga su tipografía desde Google, que por ello recibe tu dirección IP y puede tratarla fuera de la Unión Europea."
+msgstr "El web carrega la tipografia des de Google, que per això rep la teva adreça IP i la pot tractar fora de la Unió Europea."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Las cookies son pequeños archivos que la web guarda en tu navegador. Todas las que usamos son nuestras; no hay cookies de publicidad."
+msgstr "Les galetes són petits arxius que el web guarda al teu navegador. Totes les que fem servir són nostres; no hi ha galetes de publicitat."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_legal
+msgid "Ley aplicable"
+msgstr "Llei aplicable"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Llevar la contabilidad y los impuestos"
+msgstr "Portar la comptabilitat i els impostos"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Lo que eliges en el selector"
+msgstr "El que tries al selector"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Los anteriores, dirección y NIF"
+msgstr "Les anteriors, adreça i NIF"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+msgid "Los pedidos y las facturas hay que conservarlos por ley. El resto se elimina en un mes como máximo."
+msgstr "Les comandes i les factures s'han de conservar per llei. La resta s'elimina en un mes com a màxim."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Los presupuestos no aceptados, mientras hagan falta para atenderte o hasta que pidas que los eliminemos. Los pedidos y las facturas, los años que exige la ley: seis según el Código de Comercio."
+msgstr "Els pressupostos no acceptats, mentre facin falta per atendre't o fins que demanis que els eliminem. Les comandes i les factures, els anys que exigeix la llei: sis segons el Codi de Comerç."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Los que constan en pedidos y facturas"
+msgstr "Les que consten a comandes i factures"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Los que escribas en el formulario de contacto"
+msgstr "Les que escriguis al formulari de contacte"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_legal
+msgid "Los textos, las imágenes y el diseño son de Home Glass o se usan con permiso de sus titulares. No se pueden copiar ni distribuir sin autorización."
+msgstr "Els textos, les imatges i el disseny són de Home Glass o es fan servir amb permís dels seus titulars. No es poden copiar ni distribuir sense autorització."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Mantener tu visita y la seguridad de los formularios"
+msgstr "Mantenir la teva visita i la seguretat dels formularis"
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "Marca la casilla de la política de privacidad para continuar."
+msgstr "Marca la casella de la política de privacitat per continuar."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.legal_company
+msgid "NIF:"
+msgstr "NIF:"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "No enviamos publicidad ni tomamos decisiones automáticas con tus datos."
+msgstr "No enviem publicitat ni prenem decisions automàtiques amb les teves dades."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "No los vendemos ni los cedemos, salvo obligación legal. Solo acceden a ellos las empresas que nos dan servicio informático, como el alojamiento de la web y el correo, siguiendo nuestras instrucciones."
+msgstr "No les venem ni les cedim, llevat d'obligació legal. Només hi accedeixen les empreses que ens donen servei informàtic, com l'allotjament del web i el correu, seguint les nostres instruccions."
+
+#. module: selector_packs
+#: code:addons/selector_packs/controller/main.py:0
+#, python-format
+msgid "No se ha podido enviar. Recarga la página y vuelve a intentarlo."
+msgstr "No s'ha pogut enviar. Torna a carregar la pàgina i prova-ho de nou."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Nombre"
+msgstr "Nom"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Nombre, email, teléfono, mensaje y productos elegidos"
+msgstr "Nom, correu, telèfon, missatge i productes triats"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Nos lo pides tú"
+msgstr "Ens ho demanes tu"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Nos lo pides tú antes de contratar"
+msgstr "Ens ho demanes tu abans de contractar"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Obligación legal"
+msgstr "Obligació legal"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Para eliminarlos, lo más rápido es pedirlo aquí:"
+msgstr "Per eliminar-les, el més ràpid és demanar-ho aquí:"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Para qué"
+msgstr "Per a què"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Para qué sirve"
+msgstr "Per a què serveix"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+msgid "Pedir otro enlace"
+msgstr "Demanar un altre enllaç"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Política de cookies"
+msgstr "Política de galetes"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Política de privacidad"
+msgstr "Política de privacitat"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Por qué podemos"
+msgstr "Per què podem"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Preparar tu presupuesto y contactar contigo"
+msgstr "Preparar el teu pressupost i contactar amb tu"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Puedes borrarlas o bloquearlas en los ajustes de tu navegador. Si bloqueas session_id, los formularios no funcionarán."
+msgstr "Les pots esborrar o bloquejar a la configuració del teu navegador. Si bloqueges session_id, els formularis no funcionaran."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Puedes pedir una copia de tus datos, corregirlos, eliminarlos, llevártelos a otra empresa, limitar su uso u oponerte a él. Escríbenos al email indicado arriba."
+msgstr "Pots demanar una còpia de les teves dades, corregir-les, eliminar-les, emportar-te-les a una altra empresa, limitar-ne l'ús o oposar-t'hi. Escriu-nos al correu indicat a dalt."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_legal
+msgid "Quién está detrás de esta web"
+msgstr "Qui hi ha darrere d'aquest web"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Quién más puede verlos"
+msgstr "Qui més les pot veure"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Quién trata tus datos"
+msgstr "Qui tracta les teves dades"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Qué datos"
+msgstr "Quines dades"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Qué datos usamos y para qué"
+msgstr "Quines dades fem servir i per a què"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Recordar el idioma"
+msgstr "Recordar l'idioma"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Responder a tus consultas"
+msgstr "Respondre les teves consultes"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Saber desde qué enlace has llegado, solo si el enlace lo indica"
+msgstr "Saber des de quin enllaç has arribat, només si l'enllaç ho indica"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_legal
+msgid "Se aplica la ley española. Si eres consumidor, puedes reclamar ante los juzgados de tu domicilio."
+msgstr "S'aplica la llei espanyola. Si ets consumidor, pots reclamar davant els jutjats del teu domicili."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Si crees que no los tratamos bien, puedes reclamar ante la"
+msgstr "Si creus que no les tractem bé, pots reclamar davant l'"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_legal
+msgid "Si enlazamos a webs de terceros, no somos responsables de sus contenidos."
+msgstr "Si enllacem a webs de tercers, no som responsables dels seus continguts."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+msgid "Si tenemos datos con ese email, recibirás un enlace en unos minutos. Caduca en 24 horas."
+msgstr "Si tenim dades amb aquest correu, rebràs un enllaç en uns minuts. Caduca en 24 hores."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.legal_company
+msgid "Teléfono:"
+msgstr "Telèfon:"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Tus derechos"
+msgstr "Els teus drets"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+msgid "Tus elecciones se guardan solo en tu navegador, para que no las pierdas si sales de la página. Se borran al empezar una nueva selección."
+msgstr "Les teves eleccions es guarden només al teu navegador, perquè no les perdis si surts de la pàgina. S'esborren en començar una nova selecció."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.contactus_privacy
+msgid "Usaremos tus datos solo para responderte. Puedes consultarlos, corregirlos o pedir que se eliminen cuando quieras."
+msgstr "Farem servir les teves dades només per respondre't. Les pots consultar, corregir o demanar que s'eliminin quan vulguis."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_legal
+msgid "Uso de la web"
+msgstr "Ús del web"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.contactus_privacy
+#: model_terms:ir.ui.view,arch_db:selector_packs.privacy_notice
+msgid "política de privacidad"
+msgstr "política de privacitat"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.privacy_notice
+msgid "usará tus datos solo para preparar el presupuesto y contactar contigo. Puedes consultarlos, corregirlos o pedir que se eliminen cuando quieras."
+msgstr "farà servir les teves dades només per preparar el pressupost i contactar amb tu. Les pots consultar, corregir o demanar que s'eliminin quan vulguis."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.data_erase_form
+msgid "¿No te llega? Mira en el correo no deseado."
+msgstr "No t'arriba? Mira al correu brossa."
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_cookies
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_legal
+#: model_terms:ir.ui.view,arch_db:selector_packs.page_privacy
+msgid "Última actualización: diciembre de 2026"
+msgstr "Última actualització: desembre de 2026"

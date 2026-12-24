@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Borradores: los textos debe revisarlos la asesoría de Home Glass antes de publicar -->
+
+    <template id="legal_company" name="Datos del titular">
+        <ul>
+            <li><strong t-esc="res_company.name"/></li>
+            <li t-if="res_company.vat">NIF: <span t-esc="res_company.vat"/></li>
+            <li t-if="res_company.street">Dirección: <span t-esc="', '.join(filter(None, [res_company.street, res_company.street2, ' '.join(filter(None, [res_company.zip, res_company.city]))]))"/></li>
+            <li t-if="res_company.email">Email: <a t-attf-href="mailto:{{ res_company.email }}" t-esc="res_company.email"/></li>
+            <li t-if="res_company.phone">Teléfono: <span t-esc="res_company.phone"/></li>
+            <li t-if="res_company.company_registry">Datos registrales: <span t-esc="res_company.company_registry"/></li>
+        </ul>
+    </template>
+
+    <!-- Aviso y casilla de los formularios -->
+    <template id="privacy_notice" name="Aviso de privacidad del formulario">
+        <div class="hg-privacy">
+            <p>
+                <strong t-esc="res_company.name"/> usará tus datos solo para preparar el presupuesto y contactar contigo. Puedes consultarlos, corregirlos o pedir que se eliminen cuando quieras.
+            </p>
+            <label class="hg-privacy-check">
+                <input type="checkbox" name="privacy" required="required"/>
+                <span>He leído la <a href="/privacy" target="_blank">política de privacidad</a> *</span>
+            </label>
+        </div>
+    </template>
+
+    <template id="contactus_privacy" inherit_id="website.contactus" name="Privacidad en el formulario de contacto">
+        <xpath expr="//div[hasclass('s_website_form_submit')]" position="before">
+            <div class="form-group col-12 s_website_form_field s_website_form_custom s_website_form_required" data-type="boolean" data-name="Field">
+                <div class="row s_col_no_resize s_col_no_bgcolor">
+                    <div class="s_website_form_label" style="width: 200px"/>
+                    <div class="col-sm">
+                        <p class="small text-muted mb-2">Usaremos tus datos solo para responderte. Puedes consultarlos, corregirlos o pedir que se eliminen cuando quieras.</p>
+                        <div class="form-check">
+                            <input type="checkbox" value="Yes" class="s_website_form_input form-check-input" name="Política de privacidad leída" id="hg_contact_privacy" required="1"/>
+                            <label class="form-check-label" for="hg_contact_privacy">He leído la <a href="/privacy" target="_blank">política de privacidad</a> *</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="page_legal" name="Aviso legal - Home Glass">
+        <t t-call="website.layout">
+            <div id="wrap" class="hg-legal-page">
+                <div class="hg-container">
+                    <h1>Aviso legal</h1>
+                    <p class="hg-legal-date">Última actualización: diciembre de 2026</p>
+
+                    <h2>Quién está detrás de esta web</h2>
+                    <t t-call="selector_packs.legal_company"/>
+
+                    <h2>Uso de la web</h2>
+                    <p>Esta web muestra nuestros packs de reforma de baño y permite pedir un presupuesto. Al usarla te comprometes a dar datos verdaderos y a no hacer nada que impida su funcionamiento.</p>
+
+                    <h2>Contenidos</h2>
+                    <p>Los textos, las imágenes y el diseño son de Home Glass o se usan con permiso de sus titulares. No se pueden copiar ni distribuir sin autorización.</p>
+
+                    <h2>Enlaces a otras webs</h2>
+                    <p>Si enlazamos a webs de terceros, no somos responsables de sus contenidos.</p>
+
+                    <h2>Ley aplicable</h2>
+                    <p>Se aplica la ley española. Si eres consumidor, puedes reclamar ante los juzgados de tu domicilio.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="page_privacy" name="Política de privacidad - Home Glass">
+        <t t-call="website.layout">
+            <div id="wrap" class="hg-legal-page">
+                <div class="hg-container">
+                    <h1>Política de privacidad</h1>
+                    <p class="hg-legal-date">Última actualización: diciembre de 2026</p>
+
+                    <h2>Quién trata tus datos</h2>
+                    <t t-call="selector_packs.legal_company"/>
+
+                    <h2>Qué datos usamos y para qué</h2>
+                    <table class="hg-legal-table">
+                        <thead><tr><th>Para qué</th><th>Qué datos</th><th>Por qué podemos</th></tr></thead>
+                        <tbody>
+                            <tr><td>Preparar tu presupuesto y contactar contigo</td><td>Nombre, email, teléfono, mensaje y productos elegidos</td><td>Nos lo pides tú antes de contratar</td></tr>
+                            <tr><td>Responder a tus consultas</td><td>Los que escribas en el formulario de contacto</td><td>Nos lo pides tú</td></tr>
+                            <tr><td>Hacer la reforma y cobrarla</td><td>Los anteriores, dirección y NIF</td><td>El contrato</td></tr>
+                            <tr><td>Llevar la contabilidad y los impuestos</td><td>Los que constan en pedidos y facturas</td><td>Obligación legal</td></tr>
+                        </tbody>
+                    </table>
+                    <p>No enviamos publicidad ni tomamos decisiones automáticas con tus datos.</p>
+
+                    <h2>Cuánto tiempo los guardamos</h2>
+                    <p>Los presupuestos no aceptados, mientras hagan falta para atenderte o hasta que pidas que los eliminemos. Los pedidos y las facturas, los años que exige la ley: seis según el Código de Comercio.</p>
+
+                    <h2>Quién más puede verlos</h2>
+                    <p>No los vendemos ni los cedemos, salvo obligación legal. Solo acceden a ellos las empresas que nos dan servicio informático, como el alojamiento de la web y el correo, siguiendo nuestras instrucciones.</p>
+                    <p>La web carga su tipografía desde Google, que por ello recibe tu dirección IP y puede tratarla fuera de la Unión Europea.</p>
+
+                    <h2>Tus derechos</h2>
+                    <p>Puedes pedir una copia de tus datos, corregirlos, eliminarlos, llevártelos a otra empresa, limitar su uso u oponerte a él. Escríbenos al email indicado arriba.</p>
+                    <p>Para eliminarlos, lo más rápido es pedirlo aquí:</p>
+                    <p><a href="/eliminar-mis-datos" class="hg-btn hg-btn-secondary">Eliminar mis datos</a></p>
+                    <p>Si crees que no los tratamos bien, puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="page_cookies" name="Política de cookies - Home Glass">
+        <t t-call="website.layout">
+            <div id="wrap" class="hg-legal-page">
+                <div class="hg-container">
+                    <h1>Política de cookies</h1>
+                    <p class="hg-legal-date">Última actualización: diciembre de 2026</p>
+                    <p>Las cookies son pequeños archivos que la web guarda en tu navegador. Todas las que usamos son nuestras; no hay cookies de publicidad.</p>
+
+                    <table class="hg-legal-table">
+                        <thead><tr><th>Nombre</th><th>Para qué sirve</th><th>Cuánto dura</th></tr></thead>
+                        <tbody>
+                            <tr><td>session_id</td><td>Mantener tu visita y la seguridad de los formularios</td><td>90 días</td></tr>
+                            <tr><td>frontend_lang</td><td>Recordar el idioma</td><td>Hasta cerrar el navegador</td></tr>
+                            <tr><td>visitor_uuid</td><td>Contar las visitas a la página de inicio y a la de contacto</td><td>1 año</td></tr>
+                            <tr><td>utm_campaign, utm_source, utm_medium</td><td>Saber desde qué enlace has llegado, solo si el enlace lo indica</td><td>Hasta cerrar el navegador</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h2>Lo que eliges en el selector</h2>
+                    <p>Tus elecciones se guardan solo en tu navegador, para que no las pierdas si sales de la página. Se borran al empezar una nueva selección.</p>
+
+                    <h2>Cómo borrarlas</h2>
+                    <p>Puedes borrarlas o bloquearlas en los ajustes de tu navegador. Si bloqueas session_id, los formularios no funcionarán.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="data_erase_form" name="Eliminar mis datos">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Eliminar mis datos</t>
+            <div id="wrap" class="hg-legal-page">
+                <div class="hg-container">
+                    <h1>Eliminar mis datos</h1>
+                    <t t-if="step == 'ask'">
+                        <p>Escribe el email que usaste con nosotros. Te enviaremos un enlace para confirmar que eres tú.</p>
+                        <form method="post" action="/eliminar-mis-datos" class="hg-contact-form">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="hg-form-group">
+                                <label for="erase-email">Email</label>
+                                <input type="email" id="erase-email" name="email" required="required" autocomplete="email"/>
+                            </div>
+                            <button type="submit" class="hg-btn hg-btn-primary">Enviar enlace</button>
+                        </form>
+                        <p>Los pedidos y las facturas hay que conservarlos por ley. El resto se elimina en un mes como máximo.</p>
+                    </t>
+                    <t t-elif="step == 'sent'">
+                        <p>Si tenemos datos con ese email, recibirás un enlace en unos minutos. Caduca en 24 horas.</p>
+                        <p>¿No te llega? Mira en el correo no deseado.</p>
+                    </t>
+                    <t t-elif="step == 'confirm'">
+                        <p>Al confirmar, recibiremos tu solicitud y eliminaremos tus datos en un mes como máximo. Te avisaremos por email.</p>
+                        <form method="post">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <button type="submit" class="hg-btn hg-btn-primary">Confirmar la solicitud</button>
+                        </form>
+                    </t>
+                    <p t-elif="step == 'done'">Hemos recibido tu solicitud. Te avisaremos por email cuando tus datos estén eliminados.</p>
+                    <t t-else="">
+                        <p>Este enlace ya se ha usado o ha caducado.</p>
+                        <p><a href="/eliminar-mis-datos">Pedir otro enlace</a></p>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <record id="website_page_legal" model="website.page">
+        <field name="name">Aviso legal</field>
+        <field name="website_published">True</field>
+        <field name="url">/legal</field>
+        <field name="view_id" ref="page_legal"/>
+    </record>
+
+    <record id="website_page_privacy" model="website.page">
+        <field name="name">Política de privacidad</field>
+        <field name="website_published">True</field>
+        <field name="url">/privacy</field>
+        <field name="view_id" ref="page_privacy"/>
+    </record>
+
+    <record id="website_page_cookies" model="website.page">
+        <field name="name">Política de cookies</field>
+        <field name="website_published">True</field>
+        <field name="url">/cookies</field>
+        <field name="view_id" ref="page_cookies"/>
+    </record>
+
+</odoo>

@@ -1,6 +1,6 @@
 # 10 — Privacidad, eliminación de datos y protección del formulario
 
-**Estado:** Pendiente de confirmar
+**Estado:** Implementada. Los textos legales, pendientes de la asesoría de la clienta
 
 ## Purpose
 Que la web informe de cómo se usan los datos, que cualquier persona pueda pedir que se borren y Home Glass lo resuelva en un clic, y que el formulario público no se pueda usar para llenar Odoo de presupuestos falsos.
@@ -17,7 +17,7 @@ Que la web informe de cómo se usan los datos, que cualquier persona pueda pedir
 **Aviso en el formulario**
 1. Bajo los campos: quién trata los datos, para qué, qué derechos hay y enlace a la política de privacidad.
 2. Casilla obligatoria «He leído la política de privacidad». Se guarda la fecha en la oportunidad.
-3. No se envía publicidad: no hay casilla para ello y los textos legales no la mencionan. El aviso actual de sus presupuestos sí la menciona; hay que quitárselo.
+3. No se envía publicidad: no hay casilla para ello y los textos legales no la mencionan. El aviso actual de sus presupuestos sí la menciona: propuesta de texto nuevo en `docs/privado/preguntas_clienta.md`.
 4. Aviso y enlace también en `/contactus`.
 
 **Páginas legales**
@@ -40,7 +40,7 @@ Que la web informe de cómo se usan los datos, que cualquier persona pueda pedir
 | Situación | Qué se hace |
 |---|---|
 | Solo pidió presupuestos | Se borran contacto, oportunidades, presupuestos, PDF, mensajes y correos |
-| Tiene pedidos confirmados o facturas | Se conservan esos documentos y los datos fiscales; se borra el resto, incluidos email y teléfono, y se archiva el contacto |
+| Tiene pedidos confirmados o facturas | Se conservan esos documentos con sus archivos (PDF firmado, factura) y los datos fiscales; se borra el resto, incluidos email y teléfono, y se archiva el contacto |
 | Es usuario interno o la propia empresa | No se permite |
 
 13. Se avisa por correo del resultado. Queda registrado qué día y qué se hizo, sin datos personales.
@@ -62,13 +62,13 @@ Que la web informe de cómo se usan los datos, que cualquier persona pueda pedir
 ## Decisiones que faltan
 | Tema | Propuesta |
 |---|---|
-| ¿Cómo y quién recibe las solicitudes? | En Odoo, con un aviso por email a la persona que elijan |
+| ¿Cómo y quién recibe las solicitudes? | **Hecho:** en Odoo (Ventas > Solicitudes de datos) y con aviso al email de «Avisos de privacidad» de la ficha de la empresa; vacío, al de la empresa. Falta saber de quién |
 | ¿Borrar solos los presupuestos no aceptados pasado un tiempo? | Sí, a los 12 meses, en una spec posterior |
 | Textos legales | Borrador nuestro, revisado por su asesoría |
 
 ## Affected files
-- `selector_packs/models/hg_data_request.py` (nuevo), `security/ir.model.access.csv`, `data/12_privacidad.xml` (nuevo)
-- `selector_packs/controller/main.py`, `controller/privacy.py` (nuevo), `static/src/js/selector.js`
+- `selector_packs/models/hg_data_request.py` (nuevo), `security/ir.model.access.csv`, `data/15_privacidad.xml` (nuevo)
+- `selector_packs/controller/main.py`, `controller/privacy.py` (nuevo), `models/crm_lead.py` (nuevo), `models/res_company.py`, `static/src/js/selector.js`
 - `selector_packs/views/website_legal.xml`, `views/hg_data_request_views.xml` (nuevos), `views/templates.xml`, `i18n/*.po`
 
 ## Tests
@@ -79,6 +79,18 @@ Que la web informe de cómo se usan los datos, que cualquier persona pueda pedir
 5. Persona con dos contactos y solo presupuestos: no queda rastro de su nombre, email ni teléfono en la base de datos.
 6. Persona con factura: la factura se imprime igual que antes y el resto desaparece.
 7. El sexto presupuesto en una hora con el mismo email se rechaza con un mensaje claro.
+
+## Notas de implementación
+- **Sin migración:** todo son registros nuevos, que `-u` crea solo.
+- El borrado busca en contactos, direcciones, oportunidades, presupuestos, facturas, entregas, pagos, citas, mensajes, correos, SMS, cartas y visitas. La prueba recorre todas las tablas buscando nombre y teléfono.
+- La factura en borrador de un pedido confirmado se conserva: está por emitir.
+- Solo pueden cerrar solicitudes los responsables de ventas. «No procede» cierra sin avisar a la persona.
+- El registro guarda el número interno de los contactos borrados, para repetir el borrado si se restaura una copia.
+- El enlace del correo se confirma con un botón, porque algunos antivirus abren los enlaces solos. Máximo 3 enlaces por email y día.
+- Límites del formulario, al principio de `controller/main.py`: 3 segundos, 5 presupuestos por email y hora, 60 en total por hora. No afectan a `/contactus`.
+- Los datos de contacto ya no se quedan en el navegador después de enviar.
+- `/contactus` solo comprueba la casilla en el navegador: es el formulario estándar de Odoo.
+- **Cookie `visitor_uuid`:** Odoo la usa para contar visitas y dura 1 año. Está declarada, pero puede necesitar consentimiento. Decidir antes de publicar: desactivar el recuento o poner aviso de cookies.
 
 ## Acceptance criteria
 - Nadie deja sus datos sin saber quién los trata y cómo borrarlos.

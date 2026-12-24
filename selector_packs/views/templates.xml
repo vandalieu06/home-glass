@@ -73,6 +73,7 @@
                      t-att-data-pack-name="pack.name"
                      t-att-data-lang="request.env.context.get('lang')"
                      t-att-data-fixed-price="pack.fixed_price and '1' or ''"
+                     t-att-data-form-token="form_token"
                      t-att-data-total-steps="total_steps">
                     <aside class="hg-stepper">
                         <div class="hg-stepper-header">
@@ -90,6 +91,14 @@
                 <!-- Aviso que selector.js copia bajo el total del resumen -->
                 <div id="hg-reduced-vat" style="display:none;">
                     <t t-call="selector_packs.reduced_vat_text"/>
+                </div>
+
+                <!-- Aviso y casilla que selector.js copia en el formulario de contacto -->
+                <div id="hg-privacy-notice" style="display:none;">
+                    <t t-call="selector_packs.privacy_notice"/>
+                    <div class="hg-form-extra" aria-hidden="true">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off"/>
+                    </div>
                 </div>
 
                 <!-- Productos como JSON en data attribute -->

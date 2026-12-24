@@ -40,7 +40,7 @@ class TestPrices(SelectorCase):
                 choice = self._choose(pack, index)
                 quote = self._api('validate_selections', pack_id=pack.id, **choice)
                 self.assertEqual(self._amounts(quote), expected, f'{name}: web')
-                order = self._order(self._create_lead(pack, choice))
+                order = self._order(self._create_lead(pack, choice, email=f'hg-test-{name}@example.com'))
                 self.assertEqual(self._amounts(order), expected, f'{name}: pedido')
 
     def test_invoice_keeps_every_line_and_the_total(self):

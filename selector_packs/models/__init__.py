@@ -7,4 +7,6 @@ from . import hg_pack_step
 from . import hg_pack_line
 from . import hg_pack_concept
 from . import sale_order
+from . import crm_lead
+from . import hg_data_request
 from . import res_company

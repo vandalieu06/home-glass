@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="mail_template_data_confirm" model="mail.template">
+            <field name="name">Privacidad: confirmar solicitud</field>
+            <field name="model_id" ref="model_hg_data_request"/>
+            <field name="subject">Confirma que quieres eliminar tus datos</field>
+            <field name="email_from">{{ object.company_id.email_formatted }}</field>
+            <field name="email_to">{{ object.email }}</field>
+            <field name="lang">{{ object.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div>
+    <p>Hola:</p>
+    <p>Alguien ha pedido en nuestra web que eliminemos los datos asociados a este email.</p>
+    <p>Si has sido tú, confírmalo en este enlace. Caduca en 24 horas.</p>
+    <p><a t-att-href="ctx.get('hg_url')">Confirmar la solicitud</a></p>
+    <p>Si no has sido tú, ignora este mensaje: no se eliminará nada.</p>
+    <p t-out="object.company_id.name or ''"/>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_template_data_done" model="mail.template">
+            <field name="name">Privacidad: datos eliminados</field>
+            <field name="model_id" ref="model_hg_data_request"/>
+            <field name="subject">Hemos eliminado tus datos</field>
+            <field name="email_from">{{ object.company_id.email_formatted }}</field>
+            <field name="email_to">{{ object.email }}</field>
+            <field name="lang">{{ object.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div>
+    <p>Hola:</p>
+    <p>Hemos eliminado los datos personales que teníamos asociados a este email.</p>
+    <p t-if="ctx.get('hg_kept')">Conservamos solo los pedidos y las facturas, con los datos fiscales que contienen, porque la ley nos obliga.</p>
+    <p>Si no estás de acuerdo, puedes responder a este mensaje o reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+    <p t-out="object.company_id.name or ''"/>
+</div>
+            </field>
+        </record>
+
+        <!-- Avisos internos: sin datos de la persona -->
+        <record id="mail_template_data_notice" model="mail.template">
+            <field name="name">Privacidad: aviso de solicitud nueva</field>
+            <field name="model_id" ref="model_hg_data_request"/>
+            <field name="subject">Alguien ha pedido que se eliminen sus datos</field>
+            <field name="email_from">{{ object.company_id.email_formatted }}</field>
+            <field name="email_to">{{ object.company_id.hg_privacy_email or object.company_id.email }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div>
+    <p>Hay una solicitud nueva en Ventas &gt; Solicitudes de datos.</p>
+    <p>Fecha límite para resolverla: <strong t-out="format_date(object.date_deadline, lang_code='es_ES')"/>.</p>
+    <p><a t-attf-href="{{ object.get_base_url() }}/web#id={{ object.id }}&amp;model=hg.data.request&amp;view_type=form">Abrir la solicitud</a></p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_template_form_limit" model="mail.template">
+            <field name="name">Web: demasiados presupuestos en una hora</field>
+            <field name="model_id" ref="base.model_res_company"/>
+            <field name="subject">La web ha dejado de crear presupuestos durante un rato</field>
+            <field name="email_from">{{ object.email_formatted }}</field>
+            <field name="email_to">{{ object.hg_privacy_email or object.email }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div>
+    <p>La web ha llegado al máximo de presupuestos por hora. Puede ser un robot.</p>
+    <p>Volverá a admitirlos sola en menos de una hora. Revisa las últimas oportunidades del CRM y borra las falsas.</p>
+</div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,7 +1,9 @@
 {
     'name': 'Home Glass Selector Packs',
-    'version': '15.0.1.1.5',
-    'depends': ['base', 'web', 'website', 'product', 'account', 'crm', 'sale_management', 'stock', 'portal'],
+    'version': '15.0.1.1.6',
+    'depends': ['base', 'web', 'website', 'product', 'account', 'crm', 'sale_management', 'stock', 'portal',
+                # Odoo los instala solos; el borrado de datos personales busca en ellos
+                'sale_stock', 'website_crm', 'sms', 'snailmail'],
     'author': 'GSATEK',
     'category': 'Customizations',
     'description': """
@@ -25,15 +27,18 @@
         'data/12_opciones_catalogo.xml',
         'data/13_tarifas_catalogo.xml',
         'data/14_integral_premium.xml',
+        'data/15_privacidad.xml',
         'views/report_layout.xml',
         'views/templates.xml',
         'views/hg_pack_views.xml',
         'views/product_views.xml',
         'views/sale_order_views.xml',
         'views/website_pages.xml',
+        'views/website_legal.xml',
         'views/report_views.xml',
         'views/report_invoice.xml',
         'views/res_company_views.xml',
+        'views/hg_data_request_views.xml',
     ],
     'assets': {
         'web.assets_frontend': [

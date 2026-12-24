@@ -11,3 +11,4 @@ access_hg_pack_line_user,hg.pack.line user,model_hg_pack_line,base.group_user,1,
 access_hg_pack_line_manager,hg.pack.line sale manager,model_hg_pack_line,sales_team.group_sale_manager,1,1,1,1
 access_hg_pack_concept_user,hg.pack.concept user,model_hg_pack_concept,base.group_user,1,0,0,0
 access_hg_pack_concept_manager,hg.pack.concept sale manager,model_hg_pack_concept,sales_team.group_sale_manager,1,1,1,1
+access_hg_data_request_manager,hg.data.request sale manager,model_hg_data_request,sales_team.group_sale_manager,1,1,1,0

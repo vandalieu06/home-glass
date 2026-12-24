@@ -11,10 +11,10 @@
     const STORAGE_KEY = "hg_selector_state_v2";
     const SESSION_KEY = "hg_selector_session_v2";
     const API_TIMEOUT = 15000;
-    const DEBUG = true;
+    const DEBUG = false;
 
     // Placeholder por defecto
-    const DEFAULT_PLACEHOLDER = "https://placehold.co/600x400?text=Producto";
+    const DEFAULT_PLACEHOLDER = "/selector_packs/static/src/img/web/sin_imagen.svg";
 
     // ============================================
     // ESTADO
@@ -852,6 +852,8 @@
                                   placeholder="Comentarios adicionales...">${escapeAttr(c.message)}</textarea>
                     </div>
 
+                    ${document.getElementById('hg-privacy-notice')?.innerHTML || ''}
+
                     <div class="hg-actions">
                         <button type="button" class="hg-btn hg-btn-secondary" onclick="prevStep()">Atrás</button>
                         <button type="submit" class="hg-btn hg-btn-primary">Solicitar Presupuesto</button>
@@ -1026,6 +1028,8 @@
             email: form.email.value,
             phone: form.phone.value,
             message: form.message.value,
+            privacy: form.privacy.checked,
+            website: form.website.value,
         };
 
         saveState();
@@ -1038,6 +1042,7 @@
             selections: state.selections,
             selected_product: state.selected_product,
             contact: state.contact,
+            form_token: document.getElementById('hg-selector').dataset.formToken,
         })
         .then(data => {
             if (data && data.error) {
@@ -1050,6 +1055,8 @@
             state.lead_id = data.lead_id;
             state.sale_order_id = data.sale_order_id;
             state.pdf_url = data.pdf_url;
+            // Ya enviados: no hace falta que sigan guardados en el navegador
+            state.contact = { name: '', email: '', phone: '', message: '' };
             state.current_step = state.total_steps + 3;
             saveState();
             render();
