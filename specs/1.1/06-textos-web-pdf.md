@@ -95,5 +95,6 @@ Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos 
 - El precio «Desde» es el total de la combinación más barata que ofrece el pack, con el mismo cálculo que el presupuesto.
 - El presupuesto se imprime en el idioma del contacto. Ya no muestra comercial ni «Válido por 30 días», que no estaban en los originales; si el pedido tiene fecha de validez, sale.
 - **Anticipos:** en el primero hay que indicar el IVA en el asistente de Odoo; vacío, la factura sale sin IVA. En Integral Basic, dos mitades suman 6.659,12 €, 1 céntimo más, porque cada factura redondea su IVA. Ambas cosas van en la guía (spec 08).
-- El presupuesto que se envía con «Enviar por correo electrónico» desde el pedido sigue siendo el estándar de Odoo; no está en esta spec.
+- **Correo, menú Imprimir y portal** usan también este diseño (añadido tras la revisión). Si el pedido está confirmado, el título es «Pedido». Conserva las notas y la firma del portal; los productos opcionales de Odoo no se imprimen. La factura proforma no cambia.
+- **Pie de página:** los datos registrales van en el campo estándar «Pie de página» de los documentos y salen en cada página del presupuesto y la factura. El aviso legal largo sale una vez, al final del presupuesto.
 - Si los PDF salen sin estilos, el servidor no llega a su propia URL: hay que definir el parámetro `report.url`.

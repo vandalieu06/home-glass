@@ -9,7 +9,7 @@ Packs cerrados con precio fijo, dos packs nuevos y configuración desde el backo
 | [03](03-precio-fijo-conceptos.md) | Precio fijo por conceptos, IVA y validación en el servidor | 09 | Implementada | 87837e4 |
 | [04](04-opciones-por-pack.md) | Opciones de cada pack configurables desde el backoffice | 03, 09 | Implementada | 90d84fc |
 | [05](05-packs-premium.md) | Packs Premium y Premium Plus | 03, 04 | Implementada | 114be25 |
-| [06](06-textos-web-pdf.md) | Precios en la web, y diseño y textos del presupuesto y la factura | 03 | Implementada | — |
+| [06](06-textos-web-pdf.md) | Precios en la web, y diseño y textos del presupuesto y la factura | 03 | Implementada | dc4ac18 |
 | [07](07-integral-premium.md) | Integral Premium: precios de catálogo por medida | 03, 04 | Confirmada | — |
 | [08](08-guia-de-uso.md) | Guía de uso del backoffice para la clienta | 03 a 07 | Confirmada | — |
 | [09](09-modelo-propio-packs.md) | Modelo propio de packs, sin el módulo externo. **Va antes de la 03** | 02 | Implementada | 09d2fc3 |

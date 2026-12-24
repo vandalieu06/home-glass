@@ -41,6 +41,7 @@
 .hg-doc .hg-block h4 { margin: 0 0 6px 0; padding-bottom: 3px; border-bottom: 1px solid #58a038; font-size: 14px; font-weight: bold; color: #206830; }
 .hg-doc .hg-block p { margin: 0 0 6px 0; font-size: 12px; line-height: 1.45; }
 .hg-doc .hg-bank { display: block; margin-top: 2px; font-size: 13px; }
+.hg-doc .hg-signature img { max-height: 90px; max-width: 300px; }
 .hg-doc .hg-legal { margin-top: 16px; font-size: 10px; line-height: 1.4; color: #666666; white-space: pre-line; }
 
 .hg-doc .hg-footer { padding-top: 6px; border-top: 1px solid #58a038; text-align: center; font-size: 11px; color: #666666; }

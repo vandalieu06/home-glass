@@ -2485,3 +2485,13 @@ msgstr "<span class=\"price-label\">IVA inclòs</span>"
 #: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
 msgid "<span>NIF:</span>"
 msgstr "<span>NIF:</span>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "Pedido"
+msgstr "Comanda"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
+msgid "Firma"
+msgstr "Signatura"

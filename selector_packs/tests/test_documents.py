@@ -93,3 +93,13 @@ class TestDocuments(SelectorCase):
         html = self._invoice_html(self._create_move('in_invoice'))
         self.assertNotIn('hg-doc', html)
         self.assertNotIn('hg-line-title', html)
+
+    def test_standard_order_report_uses_the_design_but_pro_forma_does_not(self):
+        order = self._order(self._create_lead())
+        order.note = '<p>Nota del pedido</p>'
+        html = self.env.ref('sale.action_report_saleorder')._render_qweb_html(order.ids)[0].decode()
+        self.assertIn('hg-doc', html)
+        self.assertIn('hg-reduced-vat', html)
+        self.assertIn('Nota del pedido', html)
+        html = self.env.ref('sale.action_report_pro_forma_invoice')._render_qweb_html(order.ids)[0].decode()
+        self.assertNotIn('hg-doc', html)
