@@ -69,3 +69,4 @@ Que las opciones de cada pack sean las acordadas y que la clienta pueda crear o 
 - Datos en `data/09_opciones_pack.xml`; la migración `15.0.1.1.2` lo carga en bases ya instaladas y publica los packs activos.
 - Web: las fotos de la rejilla se ven enteras, porque recortadas no se distinguían las tres KAPPA. Un producto sin foto ya no muestra un recuadro gris.
 - «Azulejo a elegir» no tiene foto; se puede añadir en el producto.
+- En la rejilla, un producto sin nada que elegir ni aviso se queda marcado en ella; la ficha individual solo se abre cuando aporta algo. Se avanza siempre con «Siguiente».

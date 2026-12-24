@@ -448,6 +448,11 @@
         `;
     }
 
+    // La ficha individual solo aporta algo si hay opciones que elegir o un aviso que leer
+    function needsDetailView(product) {
+        return Boolean(product.info_text) || (product.attributes || []).some(attr => (attr.values || []).length > 1);
+    }
+
     function renderProductGridInCategory(step, categoryProducts, selectedId, container) {
         const inDetailMode = state.product_detail_mode && state.product_detail_mode[step.key];
 
@@ -459,6 +464,13 @@
             }
 
             autoSelectSingleValues(selectedId, selectedProduct.attributes || []);
+            if (!needsDetailView(selectedProduct)) {
+                state.product_detail_mode[step.key] = false;
+                saveState();
+                renderProductGridInCategory(step, categoryProducts, selectedId, container);
+                return;
+            }
+
             const selection = state.selections[selectedId] || {};
             const attributes = selectedProduct.attributes || [];
 
