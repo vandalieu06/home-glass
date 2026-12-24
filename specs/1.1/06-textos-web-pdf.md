@@ -90,7 +90,7 @@ Que web y PDF muestren el mismo total con IVA, y que el PDF contenga los textos 
 
 ## Notas de implementación
 - **Datos que hay que rellenar en cada base** (Ajustes > Empresas): logo, nombre fiscal, dirección, teléfono, email y NIF; y la cuenta bancaria en el contacto de la empresa. Lo que falte no se imprime.
-- **Cuenta bancaria:** se usa la primera de la empresa. Las plantillas traen dos distintas (PRE/25704 lleva otra); falta que la clienta confirme cuál.
+- **Cuenta bancaria:** se elige en cada presupuesto («Cuenta para el pago») y pasa a sus facturas, donde se puede cambiar en borrador («Banco destinatario»). Vacía, se usa la primera de la empresa. La factura la imprime con texto propio, porque la traducción española de Odoo la omite. Las plantillas traen dos distintas (PRE/25704 lleva otra); falta que la clienta confirme cuál.
 - **Aviso legal:** campo «Aviso legal del presupuesto» en la empresa. Vacío, no aparece.
 - El precio «Desde» es el total de la combinación más barata que ofrece el pack, con el mismo cálculo que el presupuesto.
 - El presupuesto se imprime en el idioma del contacto. Ya no muestra comercial ni «Válido por 30 días», que no estaban en los originales; si el pedido tiene fecha de validez, sale.

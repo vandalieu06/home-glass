@@ -7,6 +7,7 @@
         <field name="arch" type="xml">
             <field name="partner_shipping_id" position="after">
                 <field name="hg_pack_id" options="{'no_open': True}" attrs="{'invisible': [('hg_pack_id', '=', False)]}"/>
+                <field name="hg_bank_id" options="{'no_open': True, 'no_create': True}"/>
             </field>
         </field>
     </record>

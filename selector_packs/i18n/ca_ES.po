@@ -2495,3 +2495,18 @@ msgstr "Comanda"
 #: model_terms:ir.ui.view,arch_db:selector_packs.report_presupuesto_document
 msgid "Firma"
 msgstr "Signatura"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_invoice_document
+msgid "Datos para el pago"
+msgstr "Dades per al pagament"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_invoice_document
+msgid "<span>Cuenta bancaria:</span>"
+msgstr "<span>Compte bancari:</span>"
+
+#. module: selector_packs
+#: model_terms:ir.ui.view,arch_db:selector_packs.report_invoice_document
+msgid "<span>Referencia:</span>"
+msgstr "<span>Referència:</span>"

@@ -102,7 +102,7 @@
                 <div class="hg-block">
                     <h4>Forma de pago</h4>
                     <p>50% a la aceptación del pedido, 40% antes de la instalación y 10% a la finalización del trabajo, por transferencia bancaria.</p>
-                    <t t-set="bank_account" t-value="o.company_id.partner_id.bank_ids[:1]"/>
+                    <t t-set="bank_account" t-value="o._get_quote_bank()"/>
                     <p t-if="bank_account">
                         <span>Para su aceptación se requiere el anticipo indicado mediante transferencia bancaria al número de cuenta</span>
                         <strong class="hg-bank" t-field="bank_account.acc_number"/>

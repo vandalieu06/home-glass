@@ -13,6 +13,7 @@ Packs cerrados con precio fijo, dos packs nuevos y configuración desde el backo
 | [07](07-integral-premium.md) | Integral Premium: precios de catálogo por medida | 03, 04 | Confirmada | — |
 | [08](08-guia-de-uso.md) | Guía de uso del backoffice para la clienta | 03 a 07 | Confirmada | — |
 | [09](09-modelo-propio-packs.md) | Modelo propio de packs, sin el módulo externo. **Va antes de la 03** | 02 | Implementada | 09d2fc3 |
+| [10](10-privacidad-y-seguridad.md) | Privacidad, eliminación de datos y protección del formulario. **Antes de publicar** | 06 | Pendiente de confirmar | — |
 
 ## Decisiones provisionales, pendientes de la clienta
 
@@ -23,8 +24,8 @@ Packs cerrados con precio fijo, dos packs nuevos y configuración desde el backo
 | Azulejo de Integral Premium | Incluido en los 895 € de materiales | Cambiar el concepto |
 | Grifo y sanitario de Integral Premium | Los mismos que en Integral Basic | Cambiar las líneas del pack |
 | Instalación de mampara en Integral Premium | Incluida, sin coste añadido | Añadir un concepto |
-| Cuenta bancaria del PDF | La acabada en 8881 | Cambiarla en el backoffice |
-| Aviso de protección de datos | No se imprime hasta tener un texto actualizado | Añadir el texto |
+| Cuenta bancaria del PDF | La primera de la empresa; las plantillas traen dos | Cambiarla en el backoffice |
+| Aviso de protección de datos | El de sus plantillas, que cita una ley sustituida (solo en local) | Cambiarlo en la ficha de la empresa |
 
 ## Despliegue
 

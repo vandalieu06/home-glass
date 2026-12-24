@@ -27,7 +27,7 @@ class TestDocuments(SelectorCase):
         for name in FIXED_PACKS:
             pack = self.env.ref(f'selector_packs.pack_reforma_{name}')
             self.assertEqual(pack._get_web_price(), pack.amount_total)
-        page = self.url_open('/reformas/packs').text
+        page = self.url_open('/reformas/packs', timeout=60).text  # la primera carga compila los estilos
         self.assertIn('hg-pack-price', page)
 
     def test_open_price_card_shows_the_cheapest_choice(self):
@@ -103,3 +103,26 @@ class TestDocuments(SelectorCase):
         self.assertIn('Nota del pedido', html)
         html = self.env.ref('sale.action_report_pro_forma_invoice')._render_qweb_html(order.ids)[0].decode()
         self.assertNotIn('hg-doc', html)
+
+    def test_bank_account_can_be_chosen_per_quote_and_reaches_its_invoices(self):
+        company = self.env.company
+        company.partner_id.bank_ids.unlink()
+        first, second = self.env['res.partner.bank'].create([
+            {'acc_number': number, 'partner_id': company.partner_id.id} for number in ('CUENTA-1', 'CUENTA-2')])
+        langs = [code for code, _name in self.env['res.lang'].get_installed()]
+        for chosen, bank, other in ((False, first, second), (second, second, first)):
+            order = self._order(self._create_lead())
+            order.hg_bank_id = chosen
+            order.action_confirm()
+            context = {'active_model': 'sale.order', 'active_ids': order.ids, 'active_id': order.id}
+            self.env['sale.advance.payment.inv'].with_context(**context).create({
+                'advance_payment_method': 'percentage', 'amount': 50}).create_invoices()
+            advance = order.invoice_ids
+            invoices = advance | order._create_invoices(final=True)
+            self.assertEqual(len(invoices), 2)
+            self.assertEqual(invoices.partner_bank_id, bank)
+            for lang in langs:
+                order.partner_id.lang = lang
+                for html in (self._quote_html(order), self._invoice_html(advance)):
+                    self.assertIn(bank.acc_number, html)
+                    self.assertNotIn(other.acc_number, html)
